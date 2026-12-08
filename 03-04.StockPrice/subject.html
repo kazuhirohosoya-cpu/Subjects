@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<title>Financial Resources</title>
+	<link rel="icon" href="favicon.png" type="image/png">
+	<style>
+		:root {
+			--theme-1-color: #384D98;/*群青色*/
+			--theme-2-color: #3D6569;/*御納戸茶*/
+			--theme-3-color: #C2BD3D;/*鶸色*/
+		}
+		body {
+			background-image: url('https://thumbs.dreamstime.com/b/seamless-monochrome-pattern-28999593.jpg?w=768');
+			background-repeat: repeat;
+			background-size: 6% auto;
+			margin: 0;
+			padding: 20px;
+			font-family: sans-serif;
+			color: #000;
+		}
+		.glass-layer {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			/* すりガラス効果 */
+			backdrop-filter: blur(0.5px);
+			/* ガラスの質感用（半透明の白） */
+			background-color: rgba(255, 255, 255, 0.2);
+			/* 枠線をつけるとよりガラスっぽくなります */
+			border: 1px solid rgba(255, 255, 255, 0.3);
+		}
+		.content {
+			margin: 0 auto;
+			padding: 20px 0;
+			border-radius: 4px;
+		}
+		.content-title {
+			font-weight: bold;
+			letter-spacing: 0.2em;
+		}
+		.c1 .content-title {color: var(--theme-1-color);}
+		.c2 .content-title {color: var(--theme-2-color);}
+		.c3 .content-title {color: var(--theme-3-color);}
+		.section-header {
+			color: #fff;
+			padding: 5px 10px;
+			font-weight: bold;
+			margin-top: 20px;
+			margin-bottom: 10px;
+		}
+		.c1 .section-header {background-color: var(--theme-1-color);}
+		.c2 .section-header {background-color: var(--theme-2-color);}
+		.c3 .section-header {background-color: var(--theme-3-color);}
+		ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			margin-left: 26px;
+		}
+		li {
+			margin-bottom: 8px;
+		}
+		a {
+			text-decoration: none;
+			color: #0000ee;
+			display: flex;
+			align-items: center;
+		}
+		a:visited {
+			color: #551a8b;
+		}
+		a:hover {
+			text-decoration: underline;
+		}
+		/* アイコンのスタイル */
+		.favicon {
+			width: 24px;
+			height: 24px;
+			margin-right: 10px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="glass-layer">
+		<div class="content c1">
+			<span class="content-title">株価</span>
+			<div class="section-header">速報</div>
+			<ul>
+				<li><a href="http://sekai-kabuka.com/" target="_blank"><img src="http://sekai-kabuka.com/favicon.ico" class="favicon" alt="">世界の株価と個人投資家ニュース</a></li>
+				<li><a href="http://chartpark.com/world.html" target="_blank"><img src="https://chartpark.com/img2/favicon.ico" class="favicon" alt="">世界の株価指数チャート</a></li>
+				<li><a href="http://finviz.com/" target="_blank"><img src="http://finviz.com/favicon.ico" class="favicon" alt="">Stock Screener</a></li>
+				<li><a href="http://www.morningstar.co.jp/" target="_blank"><img src="https://ibbotson.co.jp/wp-content/themes/ibboston/images/morningstar-favicon.ico" class="favicon" alt="">投資信託のモーニングスター</a></li>
+				<li><a href="http://finance.yahoo.co.jp/" target="_blank"><img src="http://finance.yahoo.co.jp/favicon.ico" class="favicon" alt="">Yahoo!ファイナンス</a></li>
+				<li><a href="http://www.jpx.co.jp/" target="_blank"><img src="http://www.jpx.co.jp/favicon.ico" class="favicon" alt="">日本取引所グループ</a></li>
+				<li><a href="http://www.nasdaq.com/" target="_blank"><img src="http://www.nasdaq.com/favicon.ico" class="favicon" alt="">NASDAQ Stock Market</a></li>
+			</ul>
+		</div>
+		<div class="content c2">
+			<span class="content-title">データマイニング</span>
+			<div class="section-header">テクニカル</div>
+			<ul>
+				<li><a href="http://www.moneypartners.co.jp/support/tech/macd.html" target="_blank"><img src="http://www.moneypartners.co.jp/favicon.ico" class="favicon" alt="">テクニカル分析辞典</a></li>
+				<li><a href="https://peakyfx.blogspot.com/p/technical-lecture.html" target="_blank"><img src="http://peakyfx.blogspot.jp/favicon.ico" class="favicon" alt="">医学的FX: テクニカル講座</a></li>
+				<li><a href="http://kabu.com/investment/guide/technical/13.html?gclid=CjwKEAjwh8exBRDyyqqH9pvf1ncSJAAu4OE3R-D4w9EGa56PZrLeE-2umJMVl8CzcBxCBh6GFo4ivxoCF87w_wcB" target="_blank"><img src="http://kabu.com/favicon.ico" class="favicon" alt="">テクニカル分析ABC</a></li>
+			</ul>
+			<div class="section-header">統計</div>
+			<ul>
+				<li><a href="https://www.kamishima.net/archive/datamining.pdf" target="_blank"><img src="http://matome.naver.jp/favicon.ico" class="favicon" alt="">統計・機械学習・データマイニングの無料で読めるPDF資料</a></li>
+				<li><a href="http://b.hatena.ne.jp/sanryuu/%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92/" target="_blank"><img src="http://b.hatena.ne.jp/favicon.ico" class="favicon" alt="">機械学習に関するsanryuuのはてなブックマーク</a></li>
+				<li><a href="http://b.hatena.ne.jp/ixi193/%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92/" target="_blank"><img src="http://b.hatena.ne.jp/favicon.ico" class="favicon" alt="">機械学習に関するixi193のはてなブックマーク</a></li>
+			</ul>
+			<div class="section-header">書籍</div>
+			<ul>
+				<li><a href="http://www.amazon.co.jp/%E5%AE%9F%E8%B7%B5%E3%83%87%E3%83%BC%E3%82%BF%E3%83%9E%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E2%80%95%E9%87%91%E8%9E%8D%E3%83%BB%E7%AB%B6%E9%A6%AC%E4%BA%88%E6%B8%AC%E3%81%AE%E7%A7%91%E5%AD%A6-%E6%9C%88%E6%9C%AC-%E6%B4%8B/dp/4274078922" target="_blank"><img src="http://www.amazon.co.jp/favicon.ico" class="favicon" alt="">実践データマイニング―金融・競馬予測の科学</a></li>
+			</ul>
+		</div>
+		<div class="content c3">
+			<span class="content-title">システム</span>
+			<div class="section-header">システム テーマ</div>
+			<ul>
+				<li><a href="https://www.google.co.jp/search?hl=ja&amp;q=%E6%A0%AA%E4%BE%A1%E4%BA%88%E6%83%B3%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0&amp;revid=1615054393&amp;sa=X&amp;ved=0CGQQ1QIoBmoVChMIi7HEnZ7OxwIVCS6UCh1SHwCc&amp;biw=1760&amp;bih=852" target="_blank"><img src="https://www.google.co.jp/favicon.ico" class="favicon" alt="">株価予想プログラム</a></li>
+				<li><a href="http://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12128994622" target="_blank"><img src="http://detail.chiebukuro.yahoo.co.jp/favicon.ico" class="favicon" alt="">株価の分析のフリーソフトを検討</a></li>
+				<li><a href="https://www.google.co.jp/search?q=%E3%82%AB%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%95%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%AB%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F+%E6%A0%AA%E4%BE%A1%E3%81%AE%E5%88%86%E6%9E%90%E3%83%BB%E4%BA%88%E6%B8%AC&amp;ie=utf-8&amp;oe=utf-8&amp;hl=ja#hl=ja&amp;q=%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%A3%B2%E8%B2%B7" target="_blank"><img src="https://www.google.co.jp/favicon.ico" class="favicon" alt="">システム売買</a></li>
+				<li><a href="https://www.google.co.jp/#safe=active&amp;q=python+%E8%87%AA%E5%8B%95%E5%A3%B2%E8%B2%B7" target="_blank"><img src="https://www.google.co.jp/favicon.ico" class="favicon" alt="">python 自動売買</a></li>
+				<li><a href="https://www.google.co.jp/search?q=%E3%82%AB%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%95%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%AB%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F+%E6%A0%AA%E4%BE%A1%E3%81%AE%E5%88%86%E6%9E%90%E3%83%BB%E4%BA%88%E6%B8%AC&amp;ie=utf-8&amp;oe=utf-8&amp;hl=ja" target="_blank"><img src="https://www.google.co.jp/favicon.ico" class="favicon" alt="">カオス・フラクタルを用いた 株価の分析・予測</a></li>
+			</ul>
+			<div class="section-header">Google Cloud Platform</div>
+			<ul>
+				<li><a href="https://cloud.google.com/learn/what-is-predictive-analytics?hl=ja" target="_blank"><img src="https://www.gstatic.com/cgc/supercloud_favicon.ico" class="favicon" alt="">Cloud Machine Learning Engine</a></li>
+				<li><a href="https://cloud.google.com/?hl=ja" target="_blank"><img src="https://www.gstatic.com/cgc/supercloud_favicon.ico" class="favicon" alt="">クラウド コンピューティング サービス | Google Cloud</a></li>
+				<li><a href="http://japan.zdnet.com/article/35071885/" target="_blank"><img src="http://japan.zdnet.com/favicon.ico" class="favicon" alt="">ビジネスでの活用進む機械学習--MSやグーグル、アマゾンら各社サービスの特徴は？</a></li>
+			</ul>
+			<div class="section-header">プログラム （株価予測）スクレイピングなど</div>
+			<ul>
+				<li><a href="http://qiita.com/ynakayama/items/6a472e5ebbe9365186bd" target="_blank"><img src="https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico" class="favicon" alt="">機械学習で未来を予測する - scikit-learn の決定木で未来の株価を予測</a></li>
+				<li><a href="http://qiita.com/ynakayama/items/420ebe206e34f9941e51" target="_blank"><img src="https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico" class="favicon" alt="">過去のデータからビッグデータ分析で株価を予測</a></li>
+				<li><a href="http://tatabox.hatenablog.com/archive/category/pandas" target="_blank"><img src="https://tatabox.hatenablog.com/icon/favicon" class="favicon" alt="">pandas カテゴリーの記事一覧</a></li>
+				<li><a href="http://blog.livedoor.jp/regular_bound/archives/54728707.html" target="_blank"><img src="https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico" class="favicon" alt="">neka-nat×株ロボ : jsmとTA-Libでテクニカル分析</a></li>
+			</ul>
+			<div class="section-header">プログラム （自動売買）</div>
+			<ul>
+				<li><a href="https://qiita.com/tags/%E8%87%AA%E5%8B%95%E5%A3%B2%E8%B2%B7" target="_blank"><img src="https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico" class="favicon" alt="">自動売買に関する3件の投稿</a></li>
+			</ul>
+		</div>
+	</div>
+</body>
+
+</html>

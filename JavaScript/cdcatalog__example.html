@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+https://www.w3schools.com/xml/xsl_client.asp
+-->
+<html>
+<head>
+	<script type="text/javascript" charset="utf-8" src="../../library/fileLoad/httpRequest.js"></script>
+	<script type="text/javascript" charset="utf-8" src="XlstHtmlclass.js"></script>
+	<script type="text/javascript" charset="utf-8" src="XlstHtmlproc.js"></script>
+
+<script>
+
+	window.addEventListener('load', function() {
+		var	xsltpp = new XlstHtml.proc("cdcatalog.xml", "cdcatalog.xsl");
+		xsltpp.done(function() {
+			this.disp(document.getElementById("example"));
+			console.log(JSON.stringify(this.xml.children[0].innerHTML));
+		}.bind(xsltpp));
+	});
+
+</script>
+</head>
+<body>
+
+<div id="example"/>
+
+</body>
+</html>

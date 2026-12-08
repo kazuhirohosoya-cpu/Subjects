@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湿潤断熱減率の導出解説</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #16a085;
+        }
+        p {
+            margin-bottom: 1.5em;
+        }
+        .highlight {
+            background-color: #f1c40f;
+            padding: 2px 5px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+        .equation-box {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        math {
+            font-size: 1.2em;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 0.5em;
+        }
+        .note {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #2980b9;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>湿潤断熱減率 <math><msub><mi>Γ</mi><mi>m</mi></msub></math> の導出プロセス解説</h1>
+    <p>飽和した大気（雲の中など）が上昇するとき、温度低下に伴って水蒸気が凝結し、潜熱（凝結熱）を放出します。この影響で、乾燥した大気が上昇するとき（乾燥断熱減率 <math><msub><mi>Γ</mi><mi>d</mi></msub></math>）よりも温度の下がり方が緩やかになります。この数式展開のプロセスをステップごとに解説します。</p>
+
+    <h2>1. 前提となる定義（式 3.45）</h2>
+    <p>水蒸気が飽和している大気の<strong>飽和混合比 <math><msub><mi>w</mi><mi>s</mi></msub></math></strong> は、大気圧 <math><mi>p</mi></math> と飽和水蒸気圧 <math><msub><mi>e</mi><mi>s</mi></msub></math> を用いて次のように定義されます。</p>
+    <div class="equation-box">
+        <math display="block">
+            <msub><mi>w</mi><mi>s</mi></msub>
+            <mo>≃</mo>
+            <mi>ε</mi>
+            <mfrac>
+                <msub><mi>e</mi><mi>s</mi></msub>
+                <mi>p</mi>
+            </mfrac>
+            <mspace width="2em"/>
+            <mtext>(式 3.45)</mtext>
+        </math>
+    </div>
+    <p>ここで、<math><mi>ε</mi><mo>≈</mo><mn>0.622</mn></math> は「水蒸気の分子量」と「乾燥空気の平均分子量」の比（18.016 / 28.966）です。</p>
+
+    <h2>2. 数式の変形プロセス</h2>
+
+    <h3>Step 1: 断熱上昇による微小変化と近似（式 3.51）</h3>
+    <p>空気塊が高さ <math><mi>Δ</mi><mi>z</mi></math> だけ上昇すると、圧力が <math><mi>p</mi><mo>→</mo><mi>p</mi><mo>+</mo><mi>Δ</mi><mi>p</mi></math>、温度が <math><mi>T</mi><mo>→</mo><mi>T</mi><mo>+</mo><mi>Δ</mi><mi>T</mi></math>、飽和混合比が <math><msub><mi>w</mi><mi>s</mi></msub><mo>→</mo><msub><mi>w</mi><mi>s</mi></msub><mo>+</mo><mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub></math> に変化します。変化後の状態を式(3.45)に代入します。</p>
+    <div class="equation-box">
+        <math display="block">
+            <msub><mi>w</mi><mi>s</mi></msub><mo>+</mo><mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub>
+            <mo>=</mo>
+            <mi>ε</mi>
+            <mfrac>
+                <mrow><msub><mi>e</mi><mi>s</mi></msub><mo>+</mo><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow>
+                <mrow><mi>p</mi><mo>+</mo><mi>Δ</mi><mi>p</mi></mrow>
+            </mfrac>
+        </math>
+    </div>
+    <p>分子・分母からそれぞれ <math><msub><mi>e</mi><mi>s</mi></msub></math> と <math><mi>p</mi></math> を因数分解して外に引っ張り出します。</p>
+    <div class="equation-box">
+        <math display="block">
+            <msub><mi>w</mi><mi>s</mi></msub><mo>+</mo><mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub>
+            <mo>=</mo>
+            <mi>ε</mi>
+            <mfrac>
+                <mrow><msub><mi>e</mi><mi>s</mi></msub><mo><mo>(</mo></mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow><msub><mi>e</mi><mi>s</mi></msub></mfrac><mo><mo>)</mo></mo></mrow>
+                <mrow><mi>p</mi><mo><mo>(</mo></mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>Δ</mi><mi>p</mi></mrow><mi>p</mi></mfrac><mo><mo>)</mo></mo></mrow>
+            </mfrac>
+        </math>
+    </div>
+    <p>ここで、分母の項に対して一次近似の公式 <span class="highlight">1 / (1 + x) ≒ 1 - x</span> を適用します。分子は因数分解しただけなのでプラスのまま、分母が分子に上がってきたためマイナスに変わります。</p>
+    <div class="equation-box">
+        <math display="block">
+            <msub><mi>w</mi><mi>s</mi></msub><mo>+</mo><mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub>
+            <mo>≃</mo>
+            <mi>ε</mi>
+            <mfrac>
+                <msub><mi>e</mi><mi>s</mi></msub>
+                <mi>p</mi>
+            </mfrac>
+            <mo><mo>(</mo></mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow><msub><mi>e</mi><mi>s</mi></msub></mfrac><mo><mo>)</mo></mo>
+            <mo><mo>(</mo></mo><mn>1</mn><mo>-</mo><mfrac><mrow><mi>Δ</mi><mi>p</mi></mrow><mi>p</mi></mfrac><mo><mo>)</mo></mo>
+            <mspace width="2em"/>
+            <mtext>(式 3.51)</mtext>
+        </math>
+    </div>
+    <p>右辺を展開すると、<math><mi>ε</mi><mfrac><msub><mi>e</mi><mi>s</mi></msub><mi>p</mi></mfrac><mo>=</mo><msub><mi>w</mi><mi>s</mi></msub></math> より：</p>
+    <div class="equation-box">
+        <math display="block">
+            <msub><mi>w</mi><mi>s</mi></msub><mo>+</mo><mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub>
+            <mo>≃</mo>
+            <msub><mi>w</mi><mi>s</mi></msub>
+            <mo><mo>(</mo></mo>
+            <mn>1</mn><mo>+</mo><mfrac><mrow><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow><msub><mi>e</mi><mi>s</mi></msub></mfrac><mo>-</mo><mfrac><mrow><mi>Δ</mi><mi>p</mi></mrow><mi>p</mi></mfrac><mo>-</mo><mfrac><mrow><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow><msub><mi>e</mi><mi>s</mi></msub></mfrac><mfrac><mrow><mi>Δ</mi><mi>p</mi></mrow><mi>p</mi></mfrac>
+            <mo><mo>)</mo></mo>
+        </math>
+    </div>
+    <p>ここで、最後の項は「微小量 × 微小量」となり極めて小さいため無視します（2次の微小項の省略）。両辺から <math><msub><mi>w</mi><mi>s</mi></msub></math> を引くと、変化量 <math><mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub></math> の近似式が得られます。</p>
+    <div class="equation-box">
+        <math display="block">
+            <mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub>
+            <mo>=</mo>
+            <msub><mi>w</mi><mi>s</mi></msub>
+            <mo><mo>(</mo></mo>
+            <mfrac><mrow><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow><msub><mi>e</mi><mi>s</mi></msub></mfrac><mo>-</mo><mfrac><mrow><mi>Δ</mi><mi>p</mi></mrow><mi>p</mi></mfrac>
+            <mo><mo>)</mo></mo>
+        </math>
+    </div>
+
+    <h3>Step 2: 温度変化への書き換え（式 3.52）</h3>
+    <p>飽和水蒸気圧 <math><msub><mi>e</mi><mi>s</mi></msub></math> は<strong>温度 <math><mi>T</mi></math> のみによって決まる関数</strong>であるため、微分（チェインルール）を用いて <math><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mfrac><mi>Δ</mi><mi>T</mi></math> と書き換えることができます。これを代入します。</p>
+    <div class="equation-box">
+        <math display="block">
+            <mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub>
+            <mo>=</mo>
+            <msub><mi>w</mi><mi>s</mi></msub>
+            <mo><mo>(</mo></mo>
+            <mfrac><mn>1</mn><msub><mi>e</mi><mi>s</mi></msub></mfrac><mfrac><mrow><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mfrac><mi>Δ</mi><mi>T</mi><mo>-</mo><mfrac><mrow><mi>Δ</mi><mi>p</mi></mrow><mi>p</mi></mfrac>
+            <mo><mo>)</mo></mo>
+            <mspace width="2em"/>
+            <mtext>(式 3.52)</mtext>
+        </math>
+    </div>
+
+    <h3>Step 3: 熱力学第一法則への代入（式 3.53）</h3>
+    <p>大気の熱力学第一法則の式（<math><mi>Δ</mi><mi>Q</mi><mo>=</mo><msub><mi>C</mi><mi>p</mi></msub><mi>Δ</mi><mi>T</mi><mo>-</mo><mi>α</mi><mi>Δ</mi><mi>p</mi></math>）において、水蒸気が凝結して減った量（<math><mo>-</mo><mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub></math>）に潜熱 <math><mi>L</mi></math> をかけたものが加熱量となるため、<math><mi>Δ</mi><mi>Q</mi><mo>=</mo><mo>-</mo><mi>L</mi><mi>Δ</mi><msub><mi>w</mi><mi>s</mi></msub></math> とします。これに式(3.52)を代入し、第一項の <math><mfrac><msub><mi>w</mi><mi>s</mi></msub><msub><mi>e</mi><mi>s</mi></msub></mfrac></math> に式(3.45)の関係（<math><mfrac><msub><mi>w</mi><mi>s</mi></msub><msub><mi>e</mi><mi>s</mi></msub></mfrac><mo>≈</mo><mfrac><mi>ε</mi><mi>p</mi></mfrac></math>）を適用すると、式(3.53)が導かれます。</p>
+    <div class="equation-box">
+        <math display="block">
+            <mo>-</mo><mi>L</mi>
+            <mo><mo>(</mo></mo>
+            <mfrac><mi>ε</mi><mi>p</mi></mfrac><mfrac><mrow><mi>Δ</mi><msub><mi>e</mi><mi>s</mi></msub></mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mfrac><mi>Δ</mi><mi>T</mi><mo>-</mo><msub><mi>w</mi><mi>s</mi></msub><mfrac><mrow><mi>Δ</mi><mi>p</mi></mrow><mi>p</mi></mfrac>
+            <mo><mo>)</mo></mo>
+            <mo>=</mo>
+            <msub><mi>C</mi><mi>p</mi></msub><mi>Δ</mi><mi>T</mi><mo>-</mo><mi>α</mi><mi>Δ</mi><mi>p</mi>
+            <mspace width="2em"/>
+            <mtext>(式 3.53)</mtext>
+        </math>
+    </div>
+
+    <h3>Step 4: 湿潤断熱減率 <math><msub><mi>Γ</mi><mi>m</mi></msub></math> の完成（式 3.54）</h3>
+    <p><strong>静水圧平衡の式</strong>（<math><mi>Δ</mi><mi>p</mi><mo>=</mo><mo>-</mo><mi>ρ</mi><mi>g</mi><mi>Δ</mi><mi>z</mi></math>）と<strong>状態方程式</strong>から得られる比体積（<math><mi>α</mi><mo>=</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>d</mi></msub><mi>T</mi></mrow><mi>p</mi></mfrac></math>）を用いて、式(3.53)の右辺第二項を <math><mo>-</mo><mi>α</mi><mi>Δ</mi><mi>p</mi><mo>=</mo><mi>g</mi><mi>Δ</mi><mi>z</mi></math> と変形し、さらに左辺の <math><mi>Δ</mi><mi>p</mi></math> も <math><mi>Δ</mi><mi>z</mi></math> に書き換えて整理します。</p>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飽和水蒸気圧グラフ・混合比・図3.8計算図表</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax -->
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <main class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-blue-700 via-indigo-800 to-teal-800 text-white rounded-2xl p-6 sm:p-10 shadow-xl">
+            <div class="inline-block bg-blue-500/30 text-blue-100 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-3 backdrop-blur-sm">気象学・熱力学</div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">大気中の水分・飽和水蒸気圧グラフと計算図表</h1>
+        </header>
+
+        <!-- Section 1: 飽和水蒸気圧・密度グラフ (0〜50℃) -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold">1</span>
+                <h2 class="text-xl font-bold text-slate-900">飽和水蒸気圧・密度の特性（0℃〜50℃）</h2>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                温度の上昇とともに飽和水蒸気圧および密度は急激に増加します（約8℃上昇で約2倍）。
+            </p>
+            <div class="flex flex-wrap gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <button id="btnBoth" onclick="updateVaporChart('both')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm transition">両方表示</button>
+                <button id="btnPress" onclick="updateVaporChart('pressure')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">蒸気圧 (hPa)</button>
+                <button id="btnDens" onclick="updateVaporChart('density')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">密度 (g/m³)</button>
+            </div>
+            <div class="relative w-full h-80">
+                <canvas id="vaporChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Section 2: 混合比（Mixing Ratio）と問題3.8 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-100 text-teal-700 font-bold">2</span>
+                <h2 class="text-xl font-bold text-slate-900">混合比（Mixing Ratio）の定義と問題 3.8 の計算</h2>
+            </div>
+            
+            <p class="text-slate-600 text-sm leading-relaxed">
+                混合比 $w = \rho_v / \rho_d$ は水蒸気密度と乾燥空気密度の比であり、凝結や蒸発がない限り空気塊の上下動による圧力変化の影響を受けず値が保存される重要な物理量です。
+            </p>
+
+            <!-- 日常生活における混合比の目安 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                <strong class="text-slate-900 block font-bold text-sm">📊 日常生活における混合比の目安</strong>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                        <span class="text-blue-600 font-bold block">冬の晴れた日（非常に乾燥）</span>
+                        <span class="text-slate-800 font-mono font-semibold">約 1 〜 3 g/kg</span>
+                        <p class="text-slate-500 text-xs">気温が低く、空気中に存在できる水蒸気そのものが非常に少ない状態です。</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                        <span class="text-emerald-600 font-bold block">春・秋の快適な日</span>
+                        <span class="text-slate-800 font-mono font-semibold">約 5 〜 8 g/kg</span>
+                        <p class="text-slate-500 text-xs">肌寒くも暑くもない、人間にとって過ごしやすい標準的な湿度です。</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                        <span class="text-amber-600 font-bold block">夏のジメジメした日（蒸し暑い）</span>
+                        <span class="text-slate-800 font-mono font-semibold">約 15 〜 18 g/kg</span>
+                        <p class="text-slate-500 text-xs">気温・湿度ともに高く、不快指数が上がる日本の典型的な夏の空気です。</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                        <span class="text-rose-600 font-bold block">熱帯地方や台風周辺（極めて湿潤）</span>
+                        <span class="text-slate-800 font-mono font-semibold">20 g/kg 以上</span>
+                        <p class="text-slate-500 text-xs">熱帯夜やゲリラ豪雨、台風の発生源となるような、大量の水蒸気を含んだ空気塊です。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="bg-teal-500 text-white text-xs px-2 py-0.5 rounded font-mono">問題 3.8</span>
+                    <span class="text-xs text-slate-400">地上空気 ($p=1000\text{ hPa}, T=20^\circ\text{C}, RH=50\%$)</span>
+                </div>
+                
+                <p class="text-xs sm:text-sm text-slate-200">
+                    問題3.8の条件（気圧 1,000 hPa、温度 20℃、相対湿度 50%）における、乾燥空気の密度と水蒸気密度の目安は以下のようになります。
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                        <span class="text-slate-400 block text-xs mb-1">乾燥空気の密度 ($\rho_d$)</span>
+                        <p class="text-emerald-400 font-bold">約 $1.17\text{ kg/m}^3$ <span class="text-xs font-normal text-slate-300">（約 $1,170\text{ g/m}^3$）</span></p>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                        <span class="text-slate-400 block text-xs mb-1">水蒸気密度 ($\rho_v$)</span>
+                        <p class="text-emerald-400 font-bold">約 $0.0086\text{ kg/m}^3$ <span class="text-xs font-normal text-slate-300">（約 $8.6\text{ g/m}^3$）</span></p>
+                    </div>
+                </div>
+
+                <!-- 【計算の補足】 -->
+                <div class="bg-slate-800/90 p-4 rounded-lg border border-slate-700 text-xs text-slate-300 space-y-3 leading-relaxed">
+                    <strong class="text-emerald-400 block font-bold text-sm">【計算の補足】</strong>
+                    
+                    <div class="space-y-1">
+                        <p class="font-bold text-white">1. 飽和水蒸気圧と水蒸気分圧 ($e$):</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5 text-slate-300">
+                            <li>20℃のときの飽和水蒸気圧は約 $23.37\text{ hPa}$ です。</li>
+                            <li>相対湿度 50% であるため、水蒸気分圧 $e = 23.37 \times 0.5 \approx 11.69\text{ hPa}$ となります。これを国際単位系（Pa）に換算すると $1169\text{ Pa}$ となります。</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="font-bold text-white">2. 水蒸気密度（絶対湿度 $\rho_v$）の計算過程:</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5 text-slate-300">
+                            <li>絶対温度 $T = 20 + 273.15 = 293.15\text{ K}$ と水蒸気の気体定数 $R_v \approx 461.5\text{ J/(kg\cdot K)}$ を用い、状態方程式 $e = \rho_v R_v T$ を水蒸気密度 $\rho_v$ について解きます。</li>
+                            <li>$\rho_v = \frac{e}{R_v T} = \frac{1169\text{ Pa}}{461.5\text{ J/(kg\cdot K)} \times 293.15\text{ K}} \approx 0.00864\text{ kg/m}^3$ と求められます。</li>
+                            <li>これをグラムに換算すると約 $8.64\text{ g/m}^3$（約 $8.6\text{ g/m}^3$）になります。</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="font-bold text-white">3. 乾燥空気の密度（$\rho_d$）:</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5 text-slate-300">
+                            <li>乾燥空気の分圧 $p - e = 1000 - 11.69 = 988.31\text{ hPa}$（$98831\text{ Pa}$）から、乾燥空気の気体定数 $R_d = 287.05\text{ J/(kg\cdot K)}$ を用いて状態方程式 $\rho_d = \frac{p_d}{R_d T}$ から約 $1.17\text{ kg/m}^3$ となります。</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="font-bold text-white">4. 混合比 ($w$):</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5 text-slate-300">
+                            <li>これらから混合比を求めると $w = \frac{\rho_v}{\rho_d} \approx \frac{8.6\text{ g/m}^3}{1174\text{ g/m}^3} \approx 7.3 \times 10^{-3}\text{ kg kg}^{-1}$ となり、問題の解答（$7.3 \times 10^{-3}\text{ kg kg}^{-1}$）に一致します。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 図3.8 計算図表と問題3.9 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700 font-bold">3</span>
+                <h2 class="text-xl font-bold text-slate-900">図 3.8 計算図表とプール上がりの体感温度（問題 3.9）</h2>
+            </div>
+            
+            <p class="text-slate-600 text-sm leading-relaxed">
+                気温と相対湿度から<strong>湿球温度（$T_w$）</strong>を読み取る計算図表です。水泳後などに冷たく感じるのは、皮膚表面の水分が蒸発する際の潜熱冷却によって温度が湿球温度まで低下するためです。
+            </p>
+
+            <!-- Chart Container -->
+            <div class="relative w-full h-80 sm:h-[400px]">
+                <canvas id="psychrometricChart"></canvas>
+            </div>
+
+            <!-- 問題 3.9 解説ボックス -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="bg-indigo-500 text-white text-xs px-2 py-0.5 rounded font-mono">問題 3.9</span>
+                    <span class="text-xs text-slate-400">体感温度の比較</span>
+                </div>
+                <p class="text-sm font-medium">
+                    次の2つのうち、どちらの場合に余計冷たく感じるか？<br>
+                    (a) $T = 40^\circ\text{C}$ で相対湿度 = $10\%$<br>
+                    (b) $T = 25^\circ\text{C}$ で相対湿度 = $80\%$
+                </p>
+                <div class="bg-slate-800/80 p-3.5 rounded-lg text-xs sm:text-sm text-slate-300 space-y-2 border border-slate-700">
+                    <p><strong class="text-emerald-400">解答：(a) の方が余計に冷たく感じる</strong></p>
+                    <p class="text-xs text-slate-400">
+                        • 計算図表によれば、(a) の湿球温度は <span class="text-indigo-300">$T_w \approx 18.5^\circ\text{C}$</span>、(b) の湿球温度は <span class="text-indigo-300">$T_w \approx 22.5^\circ\text{C}$</span> となります。<br>
+                        • したがって、気温が $40^\circ\text{C}$ と高くても、乾燥していて蒸発が盛んに起これば、湿球温度が低い (a) の方により強い冷感を感じることになります。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Chart 1: 0℃〜50℃ 飽和水蒸気圧・密度グラフ
+        const chartData = [
+            { temp: 0, press: 6.105, dens: 4.85 }, { temp: 5, press: 8.72, dens: 6.80 },
+            { temp: 10, press: 12.28, dens: 9.41 }, { temp: 15, press: 17.05, dens: 12.83 },
+            { temp: 20, press: 23.37, dens: 17.31 }, { temp: 25, press: 31.67, dens: 23.05 },
+            { temp: 30, press: 42.43, dens: 30.4 }, { temp: 35, press: 56.23, dens: 39.6 },
+            { temp: 40, press: 73.7, dens: 51.2 }, { temp: 45, press: 95.8, dens: 65.7 }, { temp: 50, press: 123.3, dens: 82.1 }
+        ];
+        
+        let vaporChart = new Chart(document.getElementById('vaporChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: chartData.map(d => d.temp + '℃'),
+                datasets: [
+                    { label: '飽和水蒸気圧 (hPa)', data: chartData.map(d => d.press), borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, yAxisID: 'y' },
+                    { label: '飽和水蒸気密度 (g/m³)', data: chartData.map(d => d.dens), borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', fill: true, yAxisID: 'y1' }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { type: 'linear', display: true, position: 'left', title: { display: true, text: '水蒸気圧 (hPa)' } },
+                    y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: '水蒸気密度 (g/m³)' }, grid: { drawOnChartArea: false } }
+                }
+            }
+        });
+
+        function updateVaporChart(type) {
+            const btnBoth = document.getElementById('btnBoth');
+            const btnPress = document.getElementById('btnPress');
+            const btnDens = document.getElementById('btnDens');
+
+            [btnBoth, btnPress, btnDens].forEach(btn => {
+                btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+            });
+
+            if (type === 'both') {
+                btnBoth.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm transition";
+                vaporChart.data.datasets[0].hidden = false;
+                vaporChart.data.datasets[1].hidden = false;
+                vaporChart.options.scales.y.display = true;
+                vaporChart.options.scales.y1.display = true;
+            } else if (type === 'pressure') {
+                btnPress.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm transition";
+                vaporChart.data.datasets[0].hidden = false;
+                vaporChart.data.datasets[1].hidden = true;
+                vaporChart.options.scales.y.display = true;
+                vaporChart.options.scales.y1.display = false;
+            } else if (type === 'density') {
+                btnDens.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm transition";
+                vaporChart.data.datasets[0].hidden = true;
+                vaporChart.data.datasets[1].hidden = false;
+                vaporChart.options.scales.y.display = false;
+                vaporChart.options.scales.y1.display = true;
+            }
+            vaporChart.update();
+        }
+
+        // Chart 2: 図3.8 計算図表
+        const temps38 = Array.from({ length: 46 }, (_, i) => i - 5);
+        function calcTw(T, RH) {
+            const es = 6.1078 * Math.pow(10, (7.5 * T) / (237.3 + T));
+            const e = es * (RH / 100);
+            let Tw = T;
+            for (let i = 0; i < 20; i++) {
+                const ew = 6.1078 * Math.pow(10, (7.5 * Tw) / (237.3 + Tw));
+                const f = ew - 0.000662 * 1013.25 * (T - Tw) - e;
+                const df = ew * ((7.5 * 237.3 * Math.LN10) / Math.pow(237.3 + Tw, 2)) + 0.000662 * 1013.25;
+                Tw = Tw - f / df;
+            }
+            return +Tw.toFixed(2);
+        }
+
+        const datasets38 = [100, 80, 60, 40, 20, 10].map((rh, idx) => ({
+            label: `湿度 ${rh}%`,
+            data: temps38.map(t => ({ x: t, y: calcTw(t, rh) })),
+            borderColor: ['#000', '#2563eb', '#0284c7', '#059669', '#d97706', '#dc2626'][idx],
+            borderWidth: rh === 100 ? 2 : 1.5,
+            pointRadius: 0,
+            tension: 0.3
+        }));
+
+        datasets38.push({ label: '問題3.9 (a)', data: [{ x: 40, y: 18.5 }], backgroundColor: '#dc2626', pointRadius: 7, showLine: false });
+        datasets38.push({ label: '問題3.9 (b)', data: [{ x: 25, y: 22.5 }], backgroundColor: '#9333ea', pointRadius: 7, showLine: false });
+
+        new Chart(document.getElementById('psychrometricChart').getContext('2d'), {
+            type: 'line',
+            data: { datasets: datasets38 },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { type: 'linear', min: -5, max: 40, title: { display: true, text: '温度 T (°C)' } },
+                    y: { min: -10, max: 40, title: { display: true, text: '湿球温度 Tw (°C)' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

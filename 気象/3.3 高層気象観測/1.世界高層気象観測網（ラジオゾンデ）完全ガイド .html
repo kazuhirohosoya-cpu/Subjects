@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界高層気象観測網ラジオゾンデ完全ガイド</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .card-accent {
+            border-top-color: var(--accent-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .highlight-unit {
+            font-size: 1rem;
+            font-weight: normal;
+            color: var(--text-color);
+            margin-left: 5px;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        li strong {
+            color: var(--primary-color);
+        }
+
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .region-item {
+            background-color: #edf2f7;
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .region-count {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .map-section {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .map-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #718096;
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            .container { margin: 20px auto; }
+            header { padding: 30px 15px; }
+            header h1 { font-size: 1.6rem; }
+            .card { padding: 20px; }
+            .region-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <h1>世界高層気象観測網</h1>
+            <p>ラジオゾンデが繋ぐ地球規模の観測データ</p>
+        </header>
+
+        <!-- 観測網の全体像 ＆ 世界の観測点数 -->
+        <div class="grid-2">
+            <div class="card">
+                <h2>🌐 観測網の全体像</h2>
+                <p>世界気象機関（WMO）の計画に基づき、地球の大気状態を立体的に把握するため、全地球規模の緊密なネットワークが構築されています。高度約30kmまでの気温、湿度、気圧、風向・風速が同時に測定され、世界中の天気予報や気候変動予測の基礎データとして共有されています。</p>
+            </div>
+
+            <div class="card card-accent">
+                <h2>📊 世界の観測点数</h2>
+                <p>定常的にデータを報告しているアクティブな拠点は世界全体で次の規模に達します。</p>
+                <div class="highlight-number">800 〜 900<span class="highlight-unit">箇所</span></div>
+                <p style="font-size: 0.85rem; color: #718096; margin-top: 5px;">※移動船舶や歴史的な拠点、一時的なサイト等を含むWMO登録上の全Launch Siteは約1,300箇所にのぼります。</p>
+            </div>
+        </div>
+
+        <!-- 放球のタイミング -->
+        <div class="card" style="margin-bottom: 40px;">
+            <h2>⏰ 放球のタイミング</h2>
+            <p>地球全体の大気を一斉にシミュレーションするため、世界中の全拠点が<strong>完全に同期したタイミング</strong>で気球を放球します。</p>
+            <ul>
+                <li><strong>基準時刻（世界一斉）:</strong> 協定世界時（UTC）の <strong>00:00</strong> および <strong>12:00</strong> の<strong>1日2回（12時間置き）</strong></li>
+                <li><strong>日本時間（JST）の場合:</strong> 午前 <strong>09:00</strong> と 午後 <strong>21:00</strong></li>
+            </ul>
+        </div>
+
+        <!-- 地域別の主な内訳 -->
+        <div class="card card-accent" style="margin-bottom: 40px;">
+            <h2>🗺️ 地域別の主な内訳</h2>
+            <p>WMOの地域分類に基づいた、定期的に観測報告を行っているアクティブな観測所の数（目安）です。</p>
+            <div class="region-grid">
+                <div class="region-item"><span>アジア</span><span class="region-count">約300</span></div>
+                <div class="region-item"><span>北アメリカ・カリブ</span><span class="region-count">約150</span></div>
+                <div class="region-item"><span>ヨーロッパ</span><span class="region-count">約150</span></div>
+                <div class="region-item"><span>南西太平洋</span><span class="region-count">約90</span></div>
+                <div class="region-item"><span>南アメリカ</span><span class="region-count">約55</span></div>
+                <div class="region-item"><span>アフリカ</span><span class="region-count">約43</span></div>
+                <div class="region-item"><span>南極</span><span class="region-count">約15</span></div>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 20px; padding-top: 15px; border-top: 1px solid #edf2f7;">
+                📌 <strong>日本国内の状況:</strong> <a href="https://www.data.jma.go.jp/developer/weatherdataguide/appendix/1-2-a.html" target="_blank" style="color:var(--secondary-color); font-weight:600;">気象庁</a>は全国16か所の気象官署と、南極・昭和基地の計17拠点でこの定時観測を行っています。現在はより高精度なGPSゾンデが主流です。
+            </p>
+        </div>
+
+        <!-- 放球箇所に印をつけた地図 -->
+        <div class="map-section">
+            <h2>🗺️ 放球箇所に印をつけた地図はありますか？</h2>
+            <p>はい、リアルタイムに変動する世界規模の地図や、気象庁の公式観測網マップがインターネット上に公開されており、誰でも自由に閲覧できます。</p>
+            
+            <p><strong>1. 世界のリアルタイム放球マップ（SondeHub Tracker）</strong><br>
+            世界中の有志や気象機関のデータを集約した最も有名なライブ地図です。今まさに上空を飛行しているゾンデの軌跡や、世界中に点在する放球拠点（Launch Sites）のピンをインタラクティブに確認できます。</p>
+            
+            <p><strong>2. 日本国内の高層気象観測網マップ（気象庁）</strong><br>
+            気象庁の公式Webサイトでは、自動放球装置（ABL）を導入している全国16拠点の正確な位置が日本地図上にわかりやすくマッピングされています。</p>
+
+            <div class="map-buttons">
+                <a href="https://sondehub.org" target="_blank" class="btn">🌍 世界の放球マップ (SondeHub) を開く</a>
+                <a href="https://www.jma.go.jp/jma/kishou/know/upper/kaisetsu.html" target="_blank" class="btn btn-outline">🇯🇵 気象庁の観測網マップを開く</a>
+            </div>
+        </div>
+
+
+        <!-- 💡 新着セクション：海洋・山岳の観測の穴とデータ保管 -->
+        <div class="card card-accent" style="margin-bottom: 40px; border-top-color: var(--accent-color);">
+            <h2>💡 海洋や山岳の「観測の穴」を埋める仕組みとデータ保管</h2>
+            <p>ラジオゾンデの観測点は陸地に集中しており、広大な海洋や険しい山岳地帯にはどうしても「観測の空白域（穴）」が生じます。世界気象機関（WMO）と各国気象庁は、この課題を高度な代替技術と地球規模の通信ネットワークで解決しています。</p>
+            
+            <h3 style="color: var(--primary-color); font-size: 1.1rem; margin: 25px 0 10px 0; border-left: 4px solid var(--secondary-color); padding-left: 10px;">1. 観測の穴を埋める3つの代替システム</h3>
+            <p>宇宙、上空、海上の各レイヤーから多角的にデータを収集し、ゾンデのないエリアを補完しています。</p>
+            <ul>
+                <li><strong>気象衛星によるリモートセンシング:</strong> 「ひまわり」などの静止気象衛星や極軌道衛星が、24時間体制で地球全体の雲の動き、水蒸気量、大気温度の垂直分布を観測しています。</li>
+                <li><strong>民間航空機（AMDAR(アムダー)計画）:</strong> 世界中の旅客機が飛行中に気温や風向・風速を自動計測し、リアルタイムに報告しています。洋上や山岳の上空を飛ぶ機体が、実質的なゾンデの役割を果たします。</li>
+                <li><strong>海洋気象ブイ・観測船:</strong> 人が行けない絶海域には自動気象ブイを配置し、気圧や海水温、海上風を測定。専門の気象観測船も洋上からゾンデを放球しています。</li>
+            </ul>
+
+            <h3 style="color: var(--primary-color); font-size: 1.1rem; margin: 25px 0 10px 0; border-left: 4px solid var(--secondary-color); padding-left: 10px;">2. データの集約と超高速通信「WIS(ウィス) 2.0」</h3>
+            <p>収集された世界中のデータは、バラバラに保管されるのではなく、国際的な超高速ネットワークで一元管理されます。</p>
+            <ul>
+                <li><strong>国際気象通信網（WIS 2.0）:</strong> WMOが運用する次世代情報システムを介し、衛星や航空機のデータが1分分秒を争うスピードで世界中に瞬時に共有されます（日本の気象庁もアジアの基幹ハブとして貢献しています）。</li>
+            </ul>
+
+            <h3 style="color: var(--primary-color); font-size: 1.1rem; margin: 25px 0 10px 0; border-left: 4px solid var(--secondary-color); padding-left: 10px;">3. スパコンによる「データ同化」と半永久アーカイブ</h3>
+            <p>集められたデータは最新の科学技術で処理され、未来の気候研究のために厳重に蓄積されます。</p>
+            <ul>
+                <li><strong>データ同化（穴埋め技術）:</strong> 各国のスーパーコンピュータが、観測の穴があるエリアを「周囲の衛星データ」や「物理法則の数理計算」によって高精度に穴埋めし、地球全体が網羅された均一な大気データ（全球解析値）を作り出します。</li>
+                <li><strong>世界データセンターでの保管:</strong> 観測された生のデータと、スパコンが解析した地球全体の大気データは、米国環境情報センター（NCEI）や欧州中期気象予報センター（ECMWF）などの国際機関にバックアップされ、地球温暖化や気候変動予測のために半永久的に保存されています。</li>
+            </ul>
+        </div>
+
+
+            <h3 style="color: var(--primary-color); font-size: 1.1rem; margin: 25px 0 10px 0; border-left: 4px solid var(--secondary-color); padding-left: 10px;">4. 航空機が観測した経路を地図で確認する方法</h3>
+            <p>航空機が実際に気温や風向・風速を計測しながら飛んでいるルートや、リアルタイムの測定値は以下のオンライン地図で確認できます。
+<style>
+/* ==========================================================================
+   🔗 埋め込み参考リンク・ソースカード用エレガントCSS
+   ========================================================================== */
+
+/* 1. 外側のコンテナ（位置基準の設定） */
+.WBgIic.Wg1cdb {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+}
+
+/* 2. リンク全体を包むラッパー */
+.NMq1me {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+}
+
+/* 3. 背景に隠された透明なリンク（クリックエリアの拡張） */
+.PMDqCb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* 4. メインとなるボタン（カード）のスタイル */
+.vDOt8c.oy7Apc.qu4n2c {
+    display: inline-flex;
+    align-items: center;
+    background-color: #edf2f7; /* 薄いグレー */
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;       /* 丸みを持たせたエレガントな形状 */
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    position: relative;
+    z-index: 1;
+}
+
+/* ホバー・フォーカス時のインタラクション */
+.vDOt8c.oy7Apc.qu4n2c:hover {
+    background-color: #e2e8f0;
+    border-color: var(--secondary-color); /* 前のCSSのブルー */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(43, 108, 176, 0.15);
+}
+
+/* 5. アイコン画像コンテナ */
+.S9OuHf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    overflow: hidden;
+    border-radius: 50%; /* ロゴを丸くくり抜く */
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* アイコン画像本体 */
+.IpiY3d {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 6. テキスト装飾（ボタンの右側にWMOのラベルやアイコンを模したテキストを自動追加） */
+.vDOt8c.oy7Apc.qu4n2c::after {
+    content: "WMO 資料";
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-left: 6px;
+    white-space: nowrap;
+}
+
+</style>
+<span class="WBgIic Wg1cdb notranslate">
+	<span class="NMq1me">
+		<span>&nbsp;</span>
+		<a class="PMDqCb" target="_blank" rel="noopener" href="https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/wmo-iata-collaborative-amdar-programme/what-amdar"></a>
+		<button tabindex="0" class="vDOt8c oy7Apc qu4n2c">
+			<div class="S9OuHf">
+				<img id="img-kIqTaq-OCfWkvr0Piq3iUQ_4" class="IpiY3d" src="data:image/png;base64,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">
+				<span class="dNwgB">
+					<span class="QNca8b">World Meteorological Organization WMO</span>
+					<span class="OkUHJe">&nbsp;+1</span>
+				</span>
+			</div>
+			<span class="pxxQye oyi8eb T6UJT">
+			<div class="a14YJe">
+				<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="12px" viewBox="0 -960 960 960" width="12px">
+					<path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"></path>
+				</svg>
+			</div>
+			</span>
+			<div style="display: none;"></div>
+		</button>
+	</span>
+</span>
+
+            </p>
+            <ul>
+                <li><strong>個別フライトのリアルタイム計測値（Flightradar24）:</strong> <a href="https://www.flightradar24.com/" target="_blank" style="color:var(--secondary-color); font-weight:600;">Flightradar24</a> で飛行中の機体をタップすると、詳細パネルにその高度で自動計測された現在の「Wind（風）」や「Temperature（気温）」がリアルタイム表示されます。</li>
+                <li><strong>地球規模のデータ送信フライト分布図（WMO公式）:</strong> <a href="https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/aircraft-based-observations/aircraft-based-observations-data-statistics" target="_blank" style="color:var(--secondary-color); font-weight:600;">WMO観測データ統計ページ</a> では、世界中で気象データを報告している航空機の24時間の飛行経路を重ね合わせた、世界規模のAMDAR観測網マップを閲覧できます。</li>
+                <li><strong>絶海域の自動気象ブイ配置図（WMO OceanOPS）:</strong> <a href="https://oceanops.org" target="_blank" style="color:var(--secondary-color); font-weight:600;">OceanOPS 全球海洋観測マップ</a> では、人間が行けない外洋や極域の海に浮かぶ数千個の「漂流ブイ」や「係留ブイ」のリアルタイムな位置と、観測データを地球儀型の地図で網羅できます。</li>
+                <li><strong>日本周辺の海洋気象ブイ（気象庁）:</strong> <a href="https://www.data.jma.go.jp/kaiyou/db/vessel_obs/data-report/html/buoy/buoy.php" target="_blank" style="color:var(--secondary-color); font-weight:600;">気象庁 海洋気象ブイ観測データ</a> では、日本近海や南方海域に設置されたブイの現在地と、台風予測などに直結する最新の「気圧・風速・海水温」の推移グラフを確認できます。</li>
+            </ul>
+
+
+
+
+
+
+        <footer>
+            <p>データ提供・参考: 世界気象機関 (WMO) / 気象庁公式データ</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

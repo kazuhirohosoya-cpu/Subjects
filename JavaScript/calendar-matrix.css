@@ -1,0 +1,108 @@
+@charset "utf-8";
+/* ■==========================================================================
+	template : code for the exsample
+
+	+--<div class=calendar-day [calendar-Holy] [calendar-Sun calendar-Sat]>--+
+	|                                                                        |
+	|            +--<div class=calendar-date>------------------+             |
+	|            | 99                                          |             |
+	|            +---------------------------------------------+             |
+	|            +--<div class=calendar-moon>------------------+             |
+	|            |  +--<canvas class=calendar-moon-canvas>--+  |             |
+	|            |  |                _..._                  |  |             |
+	|            |  |              .'   `::.                |  |             |
+	|            |  |             :       :::               |  |             |
+	|            |  |             :       :::               |  |             |
+	|            |  |             `.     .::'               |  |             |
+	|            |  |               `-..:''                 |  |             |
+	|            |  +---------------------------------------+  |             |
+	|            +---------------------------------------------+             |
+	|            +--<div class=calendar-holiday>---------------+             |
+	|            | holiday string - 1                          |             |
+	|            | holiday string - 2                          |             |
+	|            +---------------------------------------------+             |
+	|            +--<div class=calendar-event>-----------------+             |
+	|            | event string - 1                            |             |
+	|            | event string - 2                            |             |
+	|            +---------------------------------------------+             |
+	|                                                                        |
+	+------------------------------------------------------------------------+
+=========================================================================== */
+
+/* ■==========================================================================
+	template : month calendar-matrix
+=========================================================================== */
+/*月の表*/
+table.calendar-matrix {
+	margin:10px;
+	padding:10px;
+	table-layout: fixed;
+	font-family: "Arial", "Helvetica", "sans-serif";
+}
+/*月のセル*/
+table.calendar-matrix>caption {
+	font-size:1.8em;
+	text-align:center;
+}
+/*曜日のセルの枠線*/
+ table.calendar-matrix>thead>tr>th {
+	border:1px solid #000000;
+	min-width : 79px;
+ 	height: 1.2em;
+}
+/*日付のセルの枠線*/
+ table.calendar-matrix>tbody>tr>td.calendar-month-out-day
+,table.calendar-matrix>tbody>tr>td.calendar-month-day {
+	border:1px solid #000000;
+	min-width : 79px;
+}
+/*日のセル*/
+ table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day>.calendar-date
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day>.calendar-date {
+	text-align: right;
+	font-size: 2em;
+}
+/*その月以外(前月、翌月)のセル*/
+table.calendar-matrix .calendar-month-out-day {
+	opacity: 0.3;
+}
+/*月イメージの横位置*/
+ table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day>.calendar-moon
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day>.calendar-moon {
+	text-align: center;
+}
+/* 月イメージの大きさ */
+ table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day>.calendar-moon>.calendar-moon-canvas
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day>.calendar-moon>.calendar-moon-canvas {
+	width : 60%;
+}
+/*今日のセル*/
+table.calendar-matrix>tbody>tr>td.calendar-month-today {
+	border: 3px solid #EB8400;	/*蜜柑色*/
+}
+/* 土曜の日付の色*/
+ table.calendar-matrix>thead>tr>th.calendar-week-Sat
+,table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day.calendar-Sat>.calendar-date
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day.calendar-Sat>.calendar-date {
+	color: #09F;
+}
+/* 日曜,祝日日の日付の色、祝日名の色*/
+ table.calendar-matrix>thead>tr>th.calendar-week-Sun
+,table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day.calendar-Holy>.calendar-date
+,table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day.calendar-Sun >.calendar-date
+,table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day.calendar-Holy>.calendar-holiday>.holiday-name
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day.calendar-Holy>.calendar-date
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day.calendar-Sun >.calendar-date
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day.calendar-Holy>.calendar-holiday>.holiday-name {
+	word-break:break-all;
+	overflow-wrap:break-word;
+	color: #F00;
+}
+/* 祝日名などの文字 */
+ table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day>.calendar-holiday
+,table.calendar-matrix>tbody>tr>td.calendar-month-day>.calendar-day>.calendar-event
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day>.calendar-holiday
+,table.calendar-matrix>tbody>tr>td.calendar-month-out-day>.calendar-day>.calendar-event {
+	text-align: right;
+	font-size: 0.7em;
+}

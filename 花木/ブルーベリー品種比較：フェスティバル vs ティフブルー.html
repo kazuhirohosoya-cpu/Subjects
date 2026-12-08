@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブルーベリー品種比較：フェスティバル vs ティフブルー</title>
+    <style>
+        :root {
+            --primary-color: #4a55a2;
+            --secondary-color: #7895cb;
+            --bg-light: #f3f8ff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+            width: 20%;
+        }
+
+        th.accent, td.accent {
+            background-color: var(--bg-light);
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fcfcfc;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .card {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .card ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        .card li:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+            th, td { padding: 10px 12px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 ブルーベリー品種比較（ベランダ栽培向け）</h2>
+    
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>項目</th>
+                    <th style="background-color: #5566c3;">フェスティバル</th>
+                    <th style="background-color: #6577d4;">ティフブルー</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="accent">品種・系統</td>
+                    <td>ラビットアイ系</td>
+                    <td>ラビットアイ系</td>
+                </tr>
+                <tr>
+                    <td class="accent">開花時期</td>
+                    <td><span class="highlight">4月上旬〜4月中旬</span></td>
+                    <td><span class="highlight">4月中旬〜4月下旬</span><br><small>（フェスティバルより数日遅い）</small></td>
+                </tr>
+                <tr>
+                    <td class="accent">収穫時期</td>
+                    <td>7月下旬〜8月上旬（晩生）</td>
+                    <td>8月中旬〜9月上旬（晩生〜極晩生）</td>
+                </tr>
+                <tr>
+                    <td class="accent">味の特徴</td>
+                    <td><strong>甘みが非常に強く</strong>、酸味は控えめ。</td>
+                    <td><strong>甘みと酸味のバランス</strong>が良い。<br><small>（未熟だと酸っぱい）</small></td>
+                </tr>
+                <tr>
+                    <td class="accent">果実サイズ</td>
+                    <td>中〜大粒</td>
+                    <td>中粒</td>
+                </tr>
+                <tr>
+                    <td class="accent">樹勢・樹形</td>
+                    <td>強健。枝が<strong>横に広がりやすい</strong>（開帳型）。</td>
+                    <td>非常に強健。枝が<strong>上へまっすぐ伸びる</strong>（直立型）。</td>
+                </tr>
+                <tr>
+                    <td class="accent">冬の剪定</td>
+                    <td><span class="highlight">1月〜2月</span>（落葉している休眠期）</td>
+                    <td><span class="highlight">1月〜2月</span>（落葉している休眠期）</td>
+                </tr>
+                <tr>
+                    <td class="accent">夏の剪定</td>
+                    <td>5月下旬〜6月（伸びすぎた枝の芯止め）</td>
+                    <td>5月下旬〜6月（伸びすぎた枝の芯止め）</td>
+                </tr>
+                <tr>
+                    <td class="accent">ベランダ工夫</td>
+                    <td>枝が横に広がるため、支柱で広がりを抑えたり、通路の邪魔にならないよう外側の枝をすっきり剪定します。</td>
+                    <td>樹高が高くなりやすいため、冬の剪定で芯（頂点）を止め、コンパクトに低く仕立てて強風対策をします。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>💡 ベランダ栽培での重要ポイント</h3>
+        <ul>
+            <li><strong>最高の受粉相性：</strong> 開花時期の満開タイミングがしっかり重なるため、隣同士に置いておくだけでお互いの実付きが良くなります。</li>
+            <li><strong>収穫リレー：</strong> フェスティバルからティフブルーへと収穫期がつながるため、ベランダで長い期間、完熟果実を楽しめます。</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

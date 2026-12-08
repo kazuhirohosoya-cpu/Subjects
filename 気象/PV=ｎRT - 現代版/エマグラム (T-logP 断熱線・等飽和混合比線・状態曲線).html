@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>エマグラム (T-logP 断熱線・等飽和混合比線・状態曲線)</title>
+  <style>
+	* {
+	  box-sizing: border-box;
+	  margin: 0;
+	  padding: 0;
+	}
+
+	html, body {
+	  width: 100%;
+	  height: 100%;
+	  overflow: hidden;
+	  background-color: #EBE7E1;
+	  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+	  color: #2c2a27;
+	}
+
+	#canvas-container {
+	  position: fixed;
+	  inset: 0;
+	  width: 100%;
+	  height: 100%;
+	}
+
+	#labels-layer {
+	  position: fixed;
+	  inset: 0;
+	  width: 100%;
+	  height: 100%;
+	  pointer-events: none;
+	  overflow: hidden;
+	  z-index: 10;
+	}
+
+	.label-emagram {
+	  position: absolute;
+	  transform: translate(-50%, -50%);
+	  white-space: nowrap;
+	  user-select: none;
+	  will-change: transform, left, top;
+	}
+
+	.axis-title {
+	  font-size: 13px;
+	  font-weight: 700;
+	  padding: 4px 10px;
+	  border-radius: 6px;
+	  background: rgba(255, 255, 255, 0.92);
+	  border: 1px solid rgba(44, 42, 39, 0.18);
+	  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	}
+
+	.axis-title.axis-x {
+	  color: #991b1b;
+	}
+
+	.axis-title.axis-y {
+	  color: #1e3a8a;
+	}
+
+	.tick-label {
+	  font-size: 11px;
+	  font-weight: 500;
+	  color: #4a4640;
+	  padding: 1px 5px;
+	  border-radius: 4px;
+	  background: rgba(235, 231, 225, 0.85);
+	}
+
+	.line-tag {
+	  font-size: 10px;
+	  font-weight: 600;
+	  padding: 1px 5px;
+	  border-radius: 4px;
+	  background: rgba(255, 255, 255, 0.82);
+	  border: 1px solid rgba(44, 42, 39, 0.12);
+	}
+
+	.tag-dry {
+	  color: #b45309;
+	}
+
+	.tag-moist {
+	  color: #047857;
+	}
+
+	.tag-mix {
+	  color: #0369a1;
+	}
+
+	.tag-temp {
+	  color: #dc2626;
+	  background: rgba(255, 255, 255, 0.94);
+	}
+
+	.tag-dew {
+	  color: #1d4ed8;
+	  background: rgba(255, 255, 255, 0.94);
+	}
+
+	#hud-panel {
+	  position: fixed;
+	  top: 16px;
+	  left: 16px;
+	  z-index: 20;
+	  max-width: 350px;
+	  padding: 14px 16px;
+	  border-radius: 10px;
+	  background: rgba(255, 255, 255, 0.88);
+	  backdrop-filter: blur(8px);
+	  border: 1px solid rgba(44, 42, 39, 0.14);
+	  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+	  font-size: 12px;
+	  line-height: 1.55;
+	}
+
+	#hud-panel h1 {
+	  font-size: 15px;
+	  font-weight: 700;
+	  margin-bottom: 4px;
+	  color: #1f1d1a;
+	}
+
+	#hud-panel .sub {
+	  font-size: 11px;
+	  color: #57524b;
+	  margin-bottom: 8px;
+	}
+
+	.legend-item {
+	  display: flex;
+	  align-items: center;
+	  gap: 8px;
+	  margin: 4px 0;
+	  font-size: 11px;
+	  color: #36322d;
+	}
+
+	.swatch {
+	  width: 18px;
+	  height: 3px;
+	  border-radius: 2px;
+	  flex-shrink: 0;
+	}
+
+	#hud-panel .hint {
+	  margin-top: 8px;
+	  font-size: 11px;
+	  color: #6e685f;
+	}
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="labels-layer"></div>
+
+  <aside id="hud-panel">
+	<h1>エマグラム（T - log P 線図）</h1>
+	<div class="sub">横軸: 気温 T (℃) / 縦軸: 気圧 P (hPa・上空ほど低圧)</div>
+
+	<div class="legend-item">
+	  <span class="swatch" style="background: #dc2626; height: 3.5px;"></span>
+	  <span>気温線（観測例・状態曲線）</span>
+	</div>
+	<div class="legend-item">
+	  <span class="swatch" style="background: #2563eb; height: 3.5px;"></span>
+	  <span>露点温度線（観測例）</span>
+	</div>
+	<div class="legend-item">
+	  <span class="swatch" style="background: #d97706;"></span>
+	  <span>乾燥断熱線（Dry Adiabat, θ 一定）</span>
+	</div>
+	<div class="legend-item">
+	  <span class="swatch" style="background: #059669;"></span>
+	  <span>湿潤断熱線（Moist Adiabat, θe 一定）</span>
+	</div>
+	<div class="legend-item">
+	  <span class="swatch" style="background: #0284c7;"></span>
+	  <span>等飽和混合比線（ws [g/kg] 一定）</span>
+	</div>
+
+	<div class="hint">
+	  スクロール: ズーム / ドラッグ: パン移動
+	</div>
+  </aside>
+
+  <!-- ローカル配置の Three.js 本体および OrbitControls -->
+  <script src="three.min.js"></script>
+  <script src="OrbitControls.js"></script>
+
+  <script>
+	(function () {
+	  // ==========================================
+	  // 1. エマグラム座標系・物理定数設定
+	  // ==========================================
+	  const T_MIN = -60; // ℃ (左端)
+	  const T_MAX = 40;	 // ℃ (右端)
+
+	  const P_BOTTOM = 1050; // hPa (下端)
+	  const P_TOP = 200;	 // hPa (上端・上空ほど気圧が低い)
+
+	  const SCALE_X = 36;
+	  const SCALE_Y = 24;
+
+	  const KAPPA = 0.2857; // 乾燥空気の Rd / cp (約 287 / 1004)
+	  const LV = 2.501e6;	// 水の蒸発熱 (J/kg)
+	  const CP = 1004.0;	// 定圧比熱 (J/(kg·K))
+	  const EPS = 0.62197;	// 水蒸気と乾燥空気の分子量比
+
+	  const lnPBottom = Math.log(P_BOTTOM);
+	  const lnPTop = Math.log(P_TOP);
+
+	  function tToX(tempC) {
+		return ((tempC - T_MIN) / (T_MAX - T_MIN)) * SCALE_X;
+	  }
+
+	  // 対数気圧軸: P が大きい（地上付近）ほど y = 0 に近く、P が小さい（上空）ほど y = SCALE_Y に近づく
+	  function pToY(pressHpa) {
+		const clampedP = Math.min(Math.max(pressHpa, P_TOP), P_BOTTOM);
+		const lnP = Math.log(clampedP);
+		return ((lnPBottom - lnP) / (lnPBottom - lnPTop)) * SCALE_Y;
+	  }
+
+	  // Magnus式による飽和水蒸気圧 es (hPa), tempC は ℃
+	  function saturationVaporPressure(tempC) {
+		return 6.1078 * Math.exp((17.625 * tempC) / (243.04 + tempC));
+	  }
+
+	  // 気圧 P (hPa) と気温 T (℃) から飽和混合比 ws (g/kg) を計算
+	  function saturationMixingRatio(pressHpa, tempC) {
+		const es = saturationVaporPressure(tempC);
+		if (pressHpa <= es) return 0;
+		return 1000.0 * EPS * (es / (pressHpa - es));
+	  }
+
+	  // 所定の気圧 P (hPa) と飽和混合比 ws (g/kg) を満たす気温 T (℃) を二分法で求める
+	  function tempFromPressureAndWs(pressHpa, targetWs) {
+		let low = -80;
+		let high = 55;
+		for (let i = 0; i < 45; i++) {
+		  const mid = 0.5 * (low + high);
+		  const wsMid = saturationMixingRatio(pressHpa, mid);
+		  if (wsMid < targetWs) {
+			low = mid;
+		  } else {
+			high = mid;
+		  }
+		}
+		return 0.5 * (low + high);
+	  }
+
+	  // 乾燥断熱線: 温位 thetaC (℃) から気圧 P (hPa) における気温 (℃)
+	  function dryAdiabatTempC(thetaC, pressHpa) {
+		const thetaK = thetaC + 273.15;
+		const tK = thetaK * Math.pow(pressHpa / 1000.0, KAPPA);
+		return tK - 273.15;
+	  }
+
+	  // 湿潤断熱線（擬断熱線）: 1000 hPa での初期気温 t0C から上空へ気圧ステップで積分
+	  function computeMoistAdiabatPoints(t0C, zLayer) {
+		const pts = [];
+		let tC = t0C;
+		const steps = 160;
+		const pStart = 1000;
+		const pEnd = P_TOP;
+
+		for (let i = 0; i <= steps; i++) {
+		  const frac = i / steps;
+		  // 対数気圧に沿って均等にステップを進める
+		  const p = Math.exp(lnPBottom * (1 - frac) + Math.log(pStart) * (1 - frac) * 0 + Math.log(pStart) * (1 - frac) * 0);
+		  // 1000 hPa から pEnd まで対数補間
+		  const pCurr = Math.exp(Math.log(pStart) * (1 - frac) + Math.log(pEnd) * frac);
+
+		  if (i > 0) {
+			const pPrev = Math.exp(Math.log(pStart) * (1 - (i - 1) / steps) + Math.log(pEnd) * ((i - 1) / steps));
+			const dp = pCurr - pPrev; // 負の値（上昇して減圧）
+			const pMid = 0.5 * (pPrev + pCurr);
+			const tK = tC + 273.15;
+
+			const es = saturationVaporPressure(tC);
+			const wsKg = (EPS * es) / Math.max(pMid - es, 1e-3);
+
+			// 湿潤断熱減率 (dT/dP)_m
+			const numerator = (KAPPA * tK) / pMid + (LV * wsKg) / (CP * pMid);
+			const denominator = 1.0 + (LV * LV * wsKg * EPS) / (CP * 287.05 * tK * tK);
+			const dTdP = numerator / denominator;
+
+			tC += dTdP * dp;
+		  }
+
+		  if (tC >= T_MIN && tC <= T_MAX && pCurr <= P_BOTTOM && pCurr >= P_TOP) {
+			pts.push(new THREE.Vector3(tToX(tC), pToY(pCurr), zLayer));
+		  }
+		}
+		return pts;
+	  }
+
+	  // ==========================================
+	  // 2. シーン・正投影カメラ・レンダラー初期化
+	  // ==========================================
+	  const container = document.getElementById("canvas-container");
+	  const labelsLayer = document.getElementById("labels-layer");
+
+	  const scene = new THREE.Scene();
+	  scene.background = new THREE.Color(0xEBE7E1);
+
+	  const frustumHalfH = 16.5;
+	  const aspect = window.innerWidth / window.innerHeight;
+	  const camera = new THREE.OrthographicCamera(
+		-frustumHalfH * aspect,
+		frustumHalfH * aspect,
+		frustumHalfH,
+		-frustumHalfH,
+		0.1,
+		200
+	  );
+	  camera.position.set(SCALE_X * 0.46, SCALE_Y * 0.48, 30);
+	  camera.lookAt(SCALE_X * 0.46, SCALE_Y * 0.48, 0);
+
+	  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+	  renderer.setSize(window.innerWidth, window.innerHeight);
+	  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	  container.appendChild(renderer.domElement);
+
+	  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+	  controls.enableRotate = false;
+	  controls.enableDamping = true;
+	  controls.dampingFactor = 0.08;
+	  controls.target.set(SCALE_X * 0.46, SCALE_Y * 0.48, 0);
+	  controls.update();
+
+	  function addLineFromPoints(points, colorHex, zOffset = 0, opacity = 1.0) {
+		if (!points || points.length < 2) return;
+		const pts = points.map((pt) => new THREE.Vector3(pt.x, pt.y, zOffset));
+		const geom = new THREE.BufferGeometry().setFromPoints(pts);
+		const mat = new THREE.LineBasicMaterial({
+		  color: colorHex,
+		  transparent: opacity < 1.0,
+		  opacity: opacity
+		});
+		scene.add(new THREE.Line(geom, mat));
+	  }
+
+	  // ==========================================
+	  // 3. 背景グリッドと枠線
+	  // ==========================================
+	  const gridLines = [];
+
+	  // 気温の縦グリッド（-60℃ ～ 40℃, 10℃刻み）
+	  for (let t = T_MIN; t <= T_MAX; t += 10) {
+		const x = tToX(t);
+		gridLines.push(new THREE.Vector3(x, 0, -0.08), new THREE.Vector3(x, SCALE_Y, -0.08));
+	  }
+
+	  // 気圧の横グリッド（主要レベル）
+	  const pressureLevels = [1000, 925, 850, 700, 500, 400, 300, 200];
+	  pressureLevels.forEach((p) => {
+		const y = pToY(p);
+		gridLines.push(new THREE.Vector3(0, y, -0.08), new THREE.Vector3(SCALE_X, y, -0.08));
+	  });
+
+	  const gridGeom = new THREE.BufferGeometry().setFromPoints(gridLines);
+	  const gridMat = new THREE.LineBasicMaterial({
+		color: 0xc5bfb4,
+		transparent: true,
+		opacity: 0.7
+	  });
+	  scene.add(new THREE.LineSegments(gridGeom, gridMat));
+
+	  // 外枠
+	  const framePts = [
+		new THREE.Vector3(0, 0, 0), new THREE.Vector3(SCALE_X, 0, 0),
+		new THREE.Vector3(SCALE_X, 0, 0), new THREE.Vector3(SCALE_X, SCALE_Y, 0),
+		new THREE.Vector3(SCALE_X, SCALE_Y, 0), new THREE.Vector3(0, SCALE_Y, 0),
+		new THREE.Vector3(0, SCALE_Y, 0), new THREE.Vector3(0, 0, 0)
+	  ];
+	  scene.add(
+		new THREE.LineSegments(
+		  new THREE.BufferGeometry().setFromPoints(framePts),
+		  new THREE.LineBasicMaterial({ color: 0x6b655e })
+		)
+	  );
+
+	  // 0℃ の基準破線（縦）
+	  const zeroTempPts = [
+		new THREE.Vector3(tToX(0), 0, -0.03),
+		new THREE.Vector3(tToX(0), SCALE_Y, -0.03)
+	  ];
+	  scene.add(
+		new THREE.Line(
+		  new THREE.BufferGeometry().setFromPoints(zeroTempPts),
+		  new THREE.LineBasicMaterial({ color: 0x8a8379, transparent: true, opacity: 0.65 })
+		)
+	  );
+
+	  // ==========================================
+	  // 4. 補助線①: 乾燥断熱線 (Dry Adiabats)
+	  // ==========================================
+	  const projectedLabels = [];
+
+	  function registerLabel(textOrHtml, worldPos, className, isHtml = false) {
+		const el = document.createElement("div");
+		el.className = `label-emagram ${className}`;
+		if (isHtml) {
+		  el.innerHTML = textOrHtml;
+		} else {
+		  el.textContent = textOrHtml;
+		}
+		labelsLayer.appendChild(el);
+		projectedLabels.push({ element: el, worldPos: worldPos.clone() });
+		return el;
+	  }
+
+	  const dryThetaList = [-20, -10, 0, 10, 20, 30, 40, 50];
+	  dryThetaList.forEach((thetaC) => {
+		const pts = [];
+		const samples = 80;
+		for (let i = 0; i <= samples; i++) {
+		  const frac = i / samples;
+		  const p = Math.exp(lnPBottom * (1 - frac) + lnPTop * frac);
+		  const tC = dryAdiabatTempC(thetaC, p);
+		  if (tC >= T_MIN && tC <= T_MAX) {
+			pts.push(new THREE.Vector3(tToX(tC), pToY(p), -0.02));
+		  }
+		}
+		addLineFromPoints(pts, 0xd97706, -0.02, 0.55);
+
+		// 下端または右端付近に温位ラベルを配置
+		const pLabel = 980;
+		const tAtLabel = dryAdiabatTempC(thetaC, pLabel);
+		if (tAtLabel >= T_MIN + 2 && tAtLabel <= T_MAX - 2) {
+		  registerLabel(`${thetaC}°`, new THREE.Vector3(tToX(tAtLabel), pToY(pLabel) - 0.55, 0), "line-tag tag-dry");
+		}
+	  });
+
+	  // ==========================================
+	  // 5. 補助線②: 湿潤断熱線 (Moist Adiabats)
+	  // ==========================================
+	  const moistStartTemps = [-10, 0, 10, 20, 25, 30];
+	  moistStartTemps.forEach((t0C) => {
+		const pts = computeMoistAdiabatPoints(t0C, -0.01);
+		addLineFromPoints(pts, 0x059669, -0.01, 0.58);
+
+		// 700 hPa 付近にラベルを表示
+		const pRef = 700;
+		let bestPt = null;
+		let minDiff = Infinity;
+		for (let i = 0; i < pts.length; i++) {
+		  const diff = Math.abs(pts[i].y - pToY(pRef));
+		  if (diff < minDiff) {
+			minDiff = diff;
+			bestPt = pts[i];
+		  }
+		}
+		if (bestPt && bestPt.x > 1.5 && bestPt.x < SCALE_X - 1.5) {
+		  registerLabel(`θe(${t0C}°)`, new THREE.Vector3(bestPt.x - 1.4, bestPt.y + 0.4, 0), "line-tag tag-moist");
+		}
+	  });
+
+	  // ==========================================
+	  // 6. 補助線③: 等飽和混合比線 (Saturation Mixing Ratio)
+	  // ==========================================
+	  const mixingRatios = [1, 2, 4, 8, 12, 16, 20]; // g/kg
+	  mixingRatios.forEach((ws) => {
+		const pts = [];
+		const samples = 70;
+		for (let i = 0; i <= samples; i++) {
+		  const frac = i / samples;
+		  const p = Math.exp(lnPBottom * (1 - frac) + lnPTop * frac);
+		  const tC = tempFromPressureAndWs(p, ws);
+		  if (tC >= T_MIN && tC <= T_MAX) {
+			pts.push(new THREE.Vector3(tToX(tC), pToY(p), 0.0));
+		  }
+		}
+		addLineFromPoints(pts, 0x0284c7, 0.0, 0.62);
+
+		// 下端（1000 hPa 付近）に混合比ラベルを配置
+		const pLabel = 1000;
+		const tLabel = tempFromPressureAndWs(pLabel, ws);
+		if (tLabel >= T_MIN + 2 && tLabel <= T_MAX - 2) {
+		  registerLabel(`${ws}g/kg`, new THREE.Vector3(tToX(tLabel), pToY(pLabel) - 0.55, 0), "line-tag tag-mix");
+		}
+	  });
+
+	  // ==========================================
+	  // 7. 観測プロファイル: 気温線 & 露点温度線
+	  // ==========================================
+	  // 代表的な大気鉛直プロファイル例（気圧 hPa, 気温 ℃, 露点温度 ℃）
+	  const soundingData = [
+		{ p: 1013, t: 24.0, td: 17.0 },
+		{ p: 925,  t: 18.5, td: 13.5 },
+		{ p: 850,  t: 13.0, td: 9.0	 },
+		{ p: 700,  t: 3.5,	td: -3.5 },
+		{ p: 500,  t: -14.5, td: -24.0 },
+		{ p: 400,  t: -25.0, td: -36.0 },
+		{ p: 300,  t: -38.5, td: -49.0 },
+		{ p: 200,  t: -52.0, td: -58.0 }
+	  ];
+
+	  const tempCurvePts = [];
+	  const dewCurvePts = [];
+
+	  soundingData.forEach((row) => {
+		const y = pToY(row.p);
+		tempCurvePts.push(new THREE.Vector3(tToX(row.t), y, 0.06));
+		dewCurvePts.push(new THREE.Vector3(tToX(row.td), y, 0.06));
+	  });
+
+	  addLineFromPoints(tempCurvePts, 0xdc2626, 0.06, 1.0);
+	  addLineFromPoints(dewCurvePts, 0x2563eb, 0.06, 1.0);
+
+	  // 観測点マーカー
+	  const dotGeom = new THREE.CircleGeometry(0.24, 16);
+	  const tempDotMat = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+	  const dewDotMat = new THREE.MeshBasicMaterial({ color: 0x2563eb });
+
+	  soundingData.forEach((row) => {
+		const y = pToY(row.p);
+		const tDot = new THREE.Mesh(dotGeom, tempDotMat);
+		tDot.position.set(tToX(row.t), y, 0.09);
+		scene.add(tDot);
+
+		const tdDot = new THREE.Mesh(dotGeom, dewDotMat);
+		tdDot.position.set(tToX(row.td), y, 0.09);
+		scene.add(tdDot);
+	  });
+
+	  // 気温線・露点温度線の見出しタグ
+	  const topSample = soundingData[soundingData.length - 1];
+	  registerLabel("気温線 T", new THREE.Vector3(tToX(topSample.t), pToY(topSample.p) + 0.7, 0), "line-tag tag-temp");
+	  registerLabel("露点線 Td", new THREE.Vector3(tToX(topSample.td), pToY(topSample.p) + 0.7, 0), "line-tag tag-dew");
+
+	  // ==========================================
+	  // 8. 軸名と目盛りラベル
+	  // ==========================================
+	  registerLabel("Temperature T (°C)", new THREE.Vector3(SCALE_X * 0.5, -2.1, 0), "axis-title axis-x");
+	  registerLabel("Pressure P (hPa)", new THREE.Vector3(-3.8, SCALE_Y * 0.5, 0), "axis-title axis-y");
+
+	  // 横軸（気温）目盛り
+	  for (let t = T_MIN; t <= T_MAX; t += 10) {
+		registerLabel(`${t}°`, new THREE.Vector3(tToX(t), -0.85, 0), "tick-label");
+	  }
+
+	  // 縦軸（気圧）目盛り
+	  pressureLevels.forEach((p) => {
+		registerLabel(`${p}`, new THREE.Vector3(-1.4, pToY(p), 0), "tick-label");
+	  });
+
+	  // ==========================================
+	  // 9. 2Dスクリーン投影とリサイズ・描画ループ
+	  // ==========================================
+	  const tempVec = new THREE.Vector3();
+
+	  function updateProjectedLabels() {
+		const width = window.innerWidth;
+		const height = window.innerHeight;
+		const halfW = width * 0.5;
+		const halfH = height * 0.5;
+
+		for (let i = 0; i < projectedLabels.length; i++) {
+		  const item = projectedLabels[i];
+		  const el = item.element;
+
+		  tempVec.copy(item.worldPos).project(camera);
+
+		  if (
+			tempVec.z < -1 ||
+			tempVec.z > 1 ||
+			tempVec.x < -1.1 ||
+			tempVec.x > 1.1 ||
+			tempVec.y < -1.1 ||
+			tempVec.y > 1.1
+		  ) {
+			el.style.display = "none";
+			continue;
+		  }
+
+		  const screenX = tempVec.x * halfW + halfW;
+		  const screenY = -tempVec.y * halfH + halfH;
+
+		  el.style.display = "block";
+		  el.style.left = `${screenX.toFixed(1)}px`;
+		  el.style.top = `${screenY.toFixed(1)}px`;
+		}
+	  }
+
+	  window.addEventListener("resize", () => {
+		const width = window.innerWidth;
+		const height = window.innerHeight;
+		const currentAspect = width / height;
+
+		camera.left = -frustumHalfH * currentAspect;
+		camera.right = frustumHalfH * currentAspect;
+		camera.top = frustumHalfH;
+		camera.bottom = -frustumHalfH;
+		camera.updateProjectionMatrix();
+
+		renderer.setSize(width, height);
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	  });
+
+	  function animate() {
+		requestAnimationFrame(animate);
+		controls.update();
+		renderer.render(scene, camera);
+		updateProjectedLabels();
+	  }
+
+	  animate();
+	})();
+  </script>
+</body>
+</html>

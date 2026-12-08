@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本の自動運転市場・SDV戦略のすべて</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --tier4-color: #10b981;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-color), #1d4ed8);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            margin-top: 40px;
+            font-size: 1.5rem;
+        }
+
+        .market-summary {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .card.toyota h3 { color: #e11d48; border-color: #fecdd3; }
+        .card.nissan h3 { color: #2563eb; border-color: #bfdbfe; }
+        .card.tier4 h3 { color: var(--tier4-color); border-color: #a7f3d0; }
+
+        .card ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        th.col-width { width: 28%; }
+        th.label-width { width: 16%; }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+        }
+        .badge-toyota { background-color: #e11d48; }
+        .badge-nissan-honda { background-color: #2563eb; }
+        .badge-tier4 { background-color: var(--tier4-color); }
+
+        .highlight-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .highlight-box h3 {
+            color: #16a34a;
+            margin-top: 0;
+        }
+
+        .security-section {
+            background-color: #fffbeb;
+            border: 1px solid #fef3c7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .security-section h3 {
+            color: #b45309;
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>日本の自動運転・SDV市場ロードマップ</h1>
+        <p>3大勢力の戦略、国家標準化、そして半導体・セキュリティの全貌</p>
+    </header>
+
+    <div class="market-summary">
+        💡 <strong>市場の現状：</strong><br>
+        日本の自動運転市場はすでに約7,600億円規模に達しており、年間約24%の高い成長率を維持しながら、2027年には<strong>「1兆円規模」</strong>へ突入します。さらに2035年には約6兆円規模に達する見通しです。
+    </div>
+
+    <h2>1. 自動運転・SDV市場を牽引する3大勢力の計画</h2>
+    <div class="grid-3">
+        <div class="card toyota">
+            <h3>🚗 トヨタ自動車</h3>
+            <ul>
+                <li><strong>2027年度：</strong> 運転手不要の「レベル4」車両を一般市場へ投入。</li>
+                <li><strong>AI投資：</strong> NTTと5,000億円規模の共同投資を行い、安全な自動運転AIとインフラを構築。</li>
+                <li><strong>開発体制：</strong> ウーブン・バイ・トヨタを中心に、独自の開発エコシステムを構築。</li>
+            </ul>
+        </div>
+        <div class="card nissan">
+            <h3>🚙 日産・ホンダ連合</h3>
+            <ul>
+                <li><strong>2027年度：</strong> 日産主導で複数の自治体にて「自動運転モビリティ」の有償サービスを開始。</li>
+                <li><strong>2028年：</strong> ホンダが次世代End-to-End AI自動運転技術をHV車優先で市場投入。</li>
+                <li><strong>経営統合・提携：</strong> 車載OSと中央ECUのハード・ソフト両面での完全共通化を急ピッチで推進。</li>
+            </ul>
+        </div>
+        <div class="card tier4">
+            <h3>✨ ティアフォー（第3の勢力）</h3>
+            <ul>
+                <li><strong>2026年7月：</strong> 自動運転専門企業として日本初となる<strong>東証グロース市場へ新規上場（IPO）</strong>。</li>
+                <li><strong>黒衣の役割：</strong> 日立Astemo（2026年8月合意）やルネサスと協業し、量産向けE2E AI基盤を共同構築。</li>
+                <li><strong>地域貢献：</strong> 全国自治体のレベル4移動サービスへ自動運転システムを即戦力として多数供給。</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>2. 次世代車載OS（ビークルOS）の3大陣営比較</h2>
+    <p>経済産業省の「モビリティDX戦略」に基づき、国内のソフトウェア開発は系列の垣根を越えた標準化が進んでいますが、OSの設計思想やビジネスモデルでは明確な「3つの対抗軸」が形成されています。</p>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th class="label-width">比較項目</th>
+                    <th class="col-width"><span class="badge badge-toyota">トヨタ陣営</span> Arene（アレーン）</th>
+                    <th class="col-width"><span class="badge badge-nissan-honda">日産・ホンダ陣営</span> 共通OSプラットフォーム</th>
+                    <th class="col-width"><span class="badge badge-tier4">オープンソース陣営</span> Autoware（ティアフォー）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>主な位置づけ</strong></td>
+                    <td>自社および「トヨタ連合（マツダ・スバル等）」の囲い込みと垂直統合。</td>
+                    <td>2大メーカーの連合による、開発費折半とスケールメリットを活かしたコスト削減。</td>
+                    <td><strong>「自動運転の民主化」を掲げる中立陣営。</strong>世界初のオープンソースOSでデファクトを狙う。</td>
+                </tr>
+                <tr>
+                    <td><strong>ハードとの関係</strong></td>
+                    <td>API（HAL）を挟み、多種多様な車種・部品の差異をソフト側で抽象化・吸収する。</td>
+                    <td>OSだけでなく、車の中枢となる電子制御ユニット（中央ECU）というハード自体もセットで完全共通化。</td>
+                    <td>特定のハードに依存せず、あらゆるメーカーの車体やセンサー、汎用半導体に適合可能な柔軟性を持つ。</td>
+                </tr>
+                <tr>
+                    <td><strong>ビジネスモデル</strong></td>
+                    <td>車両の大量生産・販売、および高度なOTA機能のアップデートやサービスで収益化。</td>
+                    <td>量産部品と共通ソフトの一括採用による、車両製造コストの大幅な引き下げと競争力強化。</td>
+                    <td>OS自体は無償公開。<strong>実証実験支援、開発環境利用料、量産時のライセンス費用</strong>で稼ぐ中立モデル。</td>
+                </tr>
+                <tr>
+                    <td><strong>市場投入時期</strong></td>
+                    <td>新型RAV4やレクサス新型ES等へ順次搭載を開始しており、すでに量産フェーズに突入。</td>
+                    <td>2026年8月の共同開発正式合意を経て現在開発中。2029年頃の車両搭載を目指す。</td>
+                    <td>すでに全国の自治体の自動運転バス等に広く実戦投入。2026年現在、レベル4の最有力即戦力。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <h3>🚀 ティアフォーが率いる「半導体（シリコン）のオープン化戦略」</h3>
+        <p>海外勢（テスラやエヌビディア等）による車載AI半導体の独占に対抗するため、ティアフォーは国家規模のプロジェクトを牽引しています。</p>
+        <ul>
+            <li><strong>AIチップの自前設計：</strong> 政府（JST）事業に参画し、レベル4自動運転に特化した超省電力な次世代エッジAI半導体（SoC）を開発中。</li>
+            <li><strong>設計データの無償公開（2027年予定）：</strong> 2027年には半導体の設計データ（IP）を<strong>オープンソース化（無償公開）</strong>する計画。</li>
+            <li><strong>狙いとインパクト：</strong> あらゆる自動車メーカーやサプライヤーが、莫大な開発費をかけることなく「安価で高性能な国産自動運転チップ」を自由に製造・採用できるエコシステムを確立し、世界市場のゲームチェンジャーとなることを目指しています。</li>
+        </ul>
+    </div>
+
+    <div class="security-section">
+        <h3>🔒 避けて通れないサイバーセキュリティ国際規格</h3>
+        <p>ネットに常時接続するSDV時代において、安全基準を満たさない車両は販売ができません。日本市場でも以下の規制が厳格化されています。</p>
+        <ul>
+            <li><strong>UN-R155 (CSMS)：</strong> 設計から廃車までサイバー攻撃から車を守る管理体制の義務化。2026年5月よりすべての継続生産車を含む対象車で完全適合が必須。</li>
+            <li><strong>UN-R156 (SUMS)：</strong> 無線通信（OTA）によるソフト更新を安全・確実に管理する仕組みの義務化。</li>
+            <li><strong>開発の最新トレンド：</strong> バグ（メモリ脆弱性）を言語仕様レベルで排除できるプログラミング言語<strong>「Rust（ラスト）」</strong>の採用が、車載ソフト開発（JASPAR等）で本格化。</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>© 2026 日本の自動運転市場・SDV戦略まとめ</p>
+    </footer>
+</div>
+
+</body>
+</html>

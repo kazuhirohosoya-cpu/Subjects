@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>お薬キャビネット - 処方箋・内服記録</title>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+	<style>
+		:root {
+			--primary: #4f46e5;
+			--primary-hover: #4338ca;
+			--bg-main: #f8fafc;
+			--bg-card: #ffffff;
+			--text-main: #1e293b;
+			--text-muted: #64748b;
+			--border: #e2e8f0;
+			--shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+			
+			/* 服用時期のカラー */
+			--time-morning: #fef3c7;
+			--time-morning-text: #92400e;
+			--time-noon: #dbeafe;
+			--time-noon-text: #1e40af;
+			--time-evening: #ffedd5;
+			--time-evening-text: #9a3412;
+			--time-night: #e0f2fe;
+			--time-night-text: #075985;
+			--time-once-a-day: #dcfce7;
+			--time-once-a-day-text: #166534;
+			--time-tonpuku: #fce7f3;
+			--time-tonpuku-text: #9d174d;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+			background-color: var(--bg-main);
+			color: var(--text-main);
+			line-height: 1.6;
+			padding: 2rem 1rem;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+		}
+
+		header {
+			margin-bottom: 2rem;
+			text-align: center;
+		}
+
+		header h1 {
+			font-size: 2rem;
+			color: var(--primary);
+			margin-bottom: 0.5rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.5rem;
+		}
+
+		/* コントロールパネル */
+		.controls {
+			background-color: var(--bg-card);
+			padding: 1.5rem;
+			border-radius: 12px;
+			box-shadow: var(--shadow);
+			margin-bottom: 2rem;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 1rem;
+			align-items: end;
+		}
+
+		.control-group {
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.control-group label {
+			font-size: 0.85rem;
+			font-weight: bold;
+			color: var(--text-muted);
+		}
+
+		.control-group input, .control-group select {
+			width: 100%;
+			padding: 0.6rem 0.8rem;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			font-size: 0.95rem;
+			background-color: #fff;
+			outline: none;
+			transition: border-color 0.2s;
+		}
+
+		.control-group input:focus, .control-group select:focus {
+			border-color: var(--primary);
+		}
+
+		/* フィルターチップ（複数選択用） */
+		.chip-container {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+			margin-top: 0.25rem;
+		}
+
+		.chip-btn {
+			background: none;
+			border: 1px solid var(--border);
+			padding: 0.4rem 0.8rem;
+			border-radius: 20px;
+			font-size: 0.85rem;
+			cursor: pointer;
+			transition: all 0.2s;
+		}
+
+		.chip-btn.active[data-time="朝"] { background-color: var(--time-morning); color: var(--time-morning-text); border-color: var(--time-morning-text); }
+		.chip-btn.active[data-time="昼"] { background-color: var(--time-noon); color: var(--time-noon-text); border-color: var(--time-noon-text); }
+		.chip-btn.active[data-time="夕"] { background-color: var(--time-evening); color: var(--time-evening-text); border-color: var(--time-evening-text); }
+		.chip-btn.active[data-time="就寝前"] { background-color: var(--time-night); color: var(--time-night-text); border-color: var(--time-night-text); }
+		.chip-btn.active[data-time="1日1回"] { background-color: var(--time-once-a-day); color: var(--time-once-a-day-text); border-color: var(--time-once-a-day-text); }
+		.chip-btn.active[data-time="頓服"] { background-color: var(--time-tonpuku); color: var(--time-tonpuku-text); border-color: var(--time-tonpuku-text); }
+
+		/* カードグリッド */
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+			gap: 1.5rem;
+		}
+
+		/* カードデザイン */
+		.card {
+			background-color: var(--bg-card);
+			border-radius: 12px;
+			box-shadow: var(--shadow);
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			transition: transform 0.2s;
+			border: 1px solid var(--border);
+		}
+
+		.card:hover {
+			transform: translateY(-2px);
+		}
+
+		/* 画像エリア */
+		.card-image-wrapper {
+			position: relative;
+			width: 100%;
+			height: 180px;
+			background-color: #f1f5f9;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+		}
+
+		.card-image-wrapper img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		.card-image-wrapper .no-image {
+			color: var(--text-muted);
+			font-size: 0.9rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		/* 処方日バッジ */
+		.date-badge {
+			position: absolute;
+			top: 0.75rem;
+			left: 0.75rem;
+			background-color: rgba(15, 23, 42, 0.75);
+			color: #fff;
+			padding: 0.25rem 0.6rem;
+			border-radius: 4px;
+			font-size: 0.8rem;
+			font-weight: bold;
+		}
+
+		/* 診療科バッジ */
+		.dept-badge {
+			position: absolute;
+			top: 0.75rem;
+			right: 0.75rem;
+			background-color: var(--primary);
+			color: #fff;
+			padding: 0.25rem 0.6rem;
+			border-radius: 4px;
+			font-size: 0.8rem;
+			font-weight: bold;
+		}
+
+		/* カードコンテンツ */
+		.card-content {
+			padding: 1.25rem;
+			display: flex;
+			flex-direction: column;
+			flex-grow: 1;
+		}
+
+		.med-name {
+			font-size: 1.15rem;
+			font-weight: bold;
+			margin-bottom: 0.5rem;
+			color: var(--text-main);
+		}
+
+		.hospital-info {
+			font-size: 0.85rem;
+			color: var(--text-muted);
+			margin-bottom: 0.75rem;
+			display: flex;
+			align-items: center;
+			gap: 0.25rem;
+		}
+
+		/* 服用時期タグ一覧 */
+		.timing-tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.35rem;
+			margin-bottom: 1rem;
+		}
+
+		.timing-tag {
+			font-size: 0.75rem;
+			padding: 0.2rem 0.5rem;
+			border-radius: 4px;
+			font-weight: bold;
+			background-color: #f1f5f9;
+			color: #475569;
+		}
+		.timing-tag.morning { background-color: var(--time-morning); color: var(--time-morning-text); }
+		.timing-tag.noon { background-color: var(--time-noon); color: var(--time-noon-text); }
+		.timing-tag.evening { background-color: var(--time-evening); color: var(--time-evening-text); }
+		.timing-tag.night { background-color: var(--time-night); color: var(--time-night-text); }
+		.timing-tag.once-a-day { background-color: var(--time-once-a-day); color: var(--time-once-a-day-text); }
+		.timing-tag.tonpuku { background-color: var(--time-tonpuku); color: var(--time-tonpuku-text); }
+
+		.meta-item {
+			font-size: 0.9rem;
+			margin-bottom: 0.5rem;
+		}
+
+		.meta-label {
+			font-weight: bold;
+			color: var(--text-muted);
+			font-size: 0.8rem;
+			text-transform: uppercase;
+			display: block;
+			margin-bottom: 0.1rem;
+		}
+
+		.card-footer {
+			margin-top: auto;
+			padding-top: 1rem;
+			border-top: 1px solid var(--border);
+		}
+
+		.pdf-btn {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.5rem;
+			width: 100%;
+			background-color: #ef4444;
+			color: white;
+			text-decoration: none;
+			padding: 0.6rem;
+			border-radius: 6px;
+			font-size: 0.9rem;
+			font-weight: bold;
+			transition: background-color 0.2s;
+		}
+
+		.pdf-btn:hover {
+			background-color: #dc2626;
+		}
+
+		/* 該当なし */
+		.no-results {
+			grid-column: 1 / -1;
+			text-align: center;
+			padding: 3rem;
+			color: var(--text-muted);
+			font-size: 1.1rem;
+			background: var(--bg-card);
+			border-radius: 12px;
+			box-shadow: var(--shadow);
+			display: none;
+		}
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<header>
+			<h1><i class="fa-solid fa-pills"></i> お薬キャビネット</h1>
+		</header>
+
+		<!-- コントロールパネル -->
+		<div class="controls">
+			<!-- 検索キーワード -->
+			<div class="control-group">
+				<label for="search-input"><i class="fa-solid fa-magnifying-glass"></i> キーワード検索</label>
+				<input type="text" id="search-input" placeholder="お薬名、病院名、症状...">
+			</div>
+
+			<!-- 診療科フィルター -->
+			<div class="control-group">
+				<label for="dept-select"><i class="fa-solid fa-stethoscopes"></i> 診療科</label>
+				<select id="dept-select">
+					<option value="all">すべて表示</option>
+					<option value="内科">内科</option>
+					<option value="外科">外科</option>
+					<option value="歯科">歯科</option>
+					<option value="皮膚科">皮膚科</option>
+					<option value="眼科">眼科</option>
+					<option value="耳鼻咽喉科">耳鼻咽喉科</option>
+				</select>
+			</div>
+
+			<!-- 服用時期フィルター -->
+			<div class="control-group">
+				<label><i class="fa-solid fa-clock"></i> 服用時期 (絞り込み)</label>
+				<div class="chip-container">
+					<button class="chip-btn" data-time="朝">朝</button>
+					<button class="chip-btn" data-time="昼">昼</button>
+					<button class="chip-btn" data-time="夕">夕</button>
+					<button class="chip-btn" data-time="就寝前">就寝前</button>
+					<button class="chip-btn" data-time="頓服">頓服</button>
+				</div>
+			</div>
+
+			<!-- 並び替え -->
+			<div class="control-group">
+				<label for="sort-select"><i class="fa-solid fa-sort"></i> 処方日の並び替え</label>
+				<select id="sort-select">
+					<option value="desc">新しい順 (降順)</option>
+					<option value="asc">古い順 (昇順)</option>
+				</select>
+			</div>
+		</div>
+
+		<!-- カードグリッド -->
+		<div class="grid" id="card-grid">
+
+			<!-- カード例 1 -->
+			<div class="card" data-date="2026-03-15" data-dept="内科" data-timing="朝,夕">
+				<div class="card-image-wrapper">
+					<span class="date-badge">2026/03/15</span>
+					<span class="dept-badge">内科</span>
+					<!-- 写真がある場合はここにimgタグを配置 -->
+					<img src="file:///D:/GoogleDrive/GoogleDrive.ext1/Subjects/%E8%96%AC/Rosuvastatin_Tablets-2.5mg_DSEP.jpg" alt="お薬の写真" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+					<div class="no-image" style="display: none;"><i class="fa-regular fa-image fa-2x"></i>画像なし</div>
+				</div>
+				<div class="card-content">
+					<div class="med-name">ロスバスタチン錠2.5mg</div>
+					<div class="hospital-info"><i class="fa-solid fa-hospital"></i>やまと内科クリニック</div>
+					
+					<div class="timing-tags">
+						<span class="timing-tag once-a-day">1日1回</span>
+						<span class="timing-tag evening"></span>
+					</div>
+
+					<div class="meta-item">
+						<span class="meta-label">症状・目的</span>
+						<div>喉の痛み、発熱を抑えるため</div>
+					</div>
+					<div class="meta-item">
+						<span class="meta-label">メモ</span>
+						<div>胃が荒れやすいので必ず食後に多めの水で飲むこと。</div>
+					</div>
+					<div class="card-footer">
+						<a href="https://example.com/prescription1.pdf" target="_blank" class="pdf-btn"><i class="fa-regular fa-file-pdf"></i> 処方箋PDFを見る</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- カード例 2 -->
+			<div class="card" data-date="2026-02-10" data-dept="歯科" data-timing="頓服">
+				<div class="card-image-wrapper">
+					<span class="date-badge">2026/02/10</span>
+					<span class="dept-badge">歯科</span>
+					<!-- 写真がない場合のダミー (onerrorが走り自動で画像なし表示になります) -->
+					<img src="" alt="お薬の写真" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+					<div class="no-image"><i class="fa-regular fa-image fa-2x"></i>画像なし</div>
+				</div>
+				<div class="card-content">
+					<div class="med-name">ボルタレン錠 25mg</div>
+					<div class="hospital-info"><i class="fa-solid fa-hospital"></i> ひまわり歯科医院</div>
+					
+					<div class="timing-tags">
+						<span class="timing-tag tonpuku">頓服</span>
+					</div>
+
+					<div class="meta-item">
+						<span class="meta-label">症状・目的</span>
+						<div>抜歯後の激しい痛み止め</div>
+					</div>
+					<div class="meta-item">
+						<span class="meta-label">メモ</span>
+						<div>痛みが強い時のみ。次の服用まで最低6時間あける。</div>
+					</div>
+					<div class="card-footer">
+						<a href="https://example.com/prescription2.pdf" target="_blank" class="pdf-btn"><i class="fa-regular fa-file-pdf"></i> 処方箋PDFを見る</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- カード例 3 -->
+			<div class="card" data-date="2026-01-20" data-dept="外科" data-timing="昼,就寝前">
+				<div class="card-image-wrapper">
+					<span class="date-badge">2026/01/20</span>
+					<span class="dept-badge">外科</span>
+					<img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=500&q=80" alt="お薬の写真" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+					<div class="no-image" style="display: none;"><i class="fa-regular fa-image fa-2x"></i>画像なし</div>
+				</div>
+				<div class="card-content">
+					<div class="med-name">ムコスタ錠 100mg</div>
+					<div class="hospital-info"><i class="fa-solid fa-hospital"></i> 中央総合病院</div>
+					
+					<div class="timing-tags">
+						<span class="timing-tag noon">昼</span>
+						<span class="timing-tag night">就寝前</span>
+					</div>
+
+					<div class="meta-item">
+						<span class="meta-label">症状・目的</span>
+						<div>胃粘膜の保護・修復</div>
+					</div>
+					<div class="meta-item">
+						<span class="meta-label">メモ</span>
+						<div>特になし。他の薬と併用。</div>
+					</div>
+					<div class="card-footer">
+						<a href="https://example.com/prescription3.pdf" target="_blank" class="pdf-btn"><i class="fa-regular fa-file-pdf"></i> 処方箋PDFを見る</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- 検索結果がゼロの時のメッセージ -->
+			<div class="no-results" id="no-results-msg">
+				<i class="fa-regular fa-folder-open fa-2x" style="margin-bottom: 0.5rem; display: block;"></i>
+				条件に一致するお薬が見つかりません。
+			</div>
+
+		</div>
+	</div>
+
+	<!-- 制御用JavaScript -->
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			const searchInput = document.getElementById('search-input');
+			const deptSelect = document.getElementById('dept-select');
+			const sortSelect = document.getElementById('sort-select');
+			const chipBtns = document.querySelectorAll('.chip-btn');
+			const cardGrid = document.getElementById('card-grid');
+			const noResultsMsg = document.getElementById('no-results-msg');
+
+			let selectedTimings = [];
+
+			// タイムチップのクリックイベント
+			chipBtns.forEach(btn => {
+				btn.addEventListener('click', () => {
+					const time = btn.getAttribute('data-time');
+					if (btn.classList.contains('active')) {
+						btn.classList.remove('active');
+						selectedTimings = selectedTimings.filter(t => t !== time);
+					} else {
+						btn.classList.add('active');
+						selectedTimings.push(time);
+					}
+					filterAndSortCards();
+				});
+			});
+
+			// その他の入力変更イベント
+			searchInput.addEventListener('input', filterAndSortCards);
+			deptSelect.addEventListener('change', filterAndSortCards);
+			sortSelect.addEventListener('change', filterAndSortCards);
+
+			function filterAndSortCards() {
+				const keyword = searchInput.value.toLowerCase().trim();
+				const selectedDept = deptSelect.value;
+				const cards = Array.from(cardGrid.querySelectorAll('.card'));
+				
+				let visibleCount = 0;
+
+				cards.forEach(card => {
+					const text = card.textContent.toLowerCase();
+					const cardDept = card.getAttribute('data-dept');
+					const cardTimings = card.getAttribute('data-timing').split(',');
+
+					// 1. キーワードマッチ
+					const matchesKeyword = text.includes(keyword);
+					// 2. 診療科マッチ
+					const matchesDept = (selectedDept === 'all' || cardDept === selectedDept);
+					// 3. 服用時期マッチ (選択された時期がすべて含まれているか)
+					const matchesTiming = selectedTimings.every(t => cardTimings.includes(t));
+
+					if (matchesKeyword && matchesDept && matchesTiming) {
+						card.style.display = 'flex';
+						visibleCount++;
+					} else {
+						card.style.display = 'none';
+					}
+				});
+
+				// 4. ソーティング (処方日)
+				const isDesc = sortSelect.value === 'desc';
+				const sortedCards = cards.sort((a, b) => {
+					const dateA = new Date(a.getAttribute('data-date'));
+					const dateB = new Date(b.getAttribute('data-date'));
+					return isDesc ? dateB - dateA : dateA - dateB;
+				});
+
+				// グリッド内を並び替えて再配置 (非表示のカードも含むがDOM順序が変わる)
+				sortedCards.forEach(card => cardGrid.appendChild(card));
+
+				// 該当なしメッセージの制御
+				if (visibleCount === 0) {
+					noResultsMsg.style.display = 'block';
+					cardGrid.appendChild(noResultsMsg); // 常に最下部に移動
+				} else {
+					noResultsMsg.style.display = 'none';
+				}
+			}
+			
+			// 初回実行
+			filterAndSortCards();
+		});
+	</script>
+</body>
+</html>

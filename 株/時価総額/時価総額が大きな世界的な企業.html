@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<!-- https://jp.tradingview.com/markets/world-stocks/worlds-largest-companies/ -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式銘柄一覧 - TradingViewスタイル</title>
+  <style>
+    /* --- 全体レイアウト --- */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: #f8f9fd;
+      font-family: -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #131722;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+    }
+
+    /* --- ヘッダー・検索コントロール --- */
+    .header-control {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #131722;
+    }
+
+    .file-input-wrapper {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    #searchInput {
+      padding: 8px 12px;
+      border: 1px solid #e0e3eb;
+      border-radius: 4px;
+      font-size: 14px;
+      outline: none;
+      width: 240px;
+      transition: border-color 0.2s;
+    }
+
+    #searchInput:focus {
+      border-color: #2962ff;
+    }
+
+    #jsonFileInput {
+      font-size: 13px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    /* --- テーブルの基本構成 --- */
+    .stock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      color: #131722;
+      background-color: #ffffff;
+    }
+
+    /* テーブルヘッダー */
+    .stock-table th {
+      color: #787d85;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 12px 10px;
+      border-bottom: 1px solid #e0e3eb;
+      white-space: nowrap;
+      text-align: right;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .stock-table th:hover {
+      background-color: #f0f3fa;
+      color: #131722;
+    }
+
+    .stock-table th.text-left {
+      text-align: left;
+    }
+
+    .sort-icon {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 10px;
+      color: #2962ff;
+    }
+
+    /* セル */
+    .stock-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f0f3fa;
+      white-space: nowrap;
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    .stock-table td.text-left {
+      text-align: left;
+    }
+
+    /* 行ホバー */
+    .stock-table tbody tr:hover {
+      background-color: #f8f9fd;
+    }
+
+    /* --- 各列の個別スタイリング --- */
+
+    /* 1. シンボル列 */
+    .symbol-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .symbol-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .code-badge {
+      background-color: #f0f3fa;
+      color: #131722;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .stock-name {
+      font-weight: 600;
+      color: #131722;
+    }
+
+    .delay-tag {
+      color: #e67e22;
+      font-size: 10px;
+      margin-left: 1px;
+      vertical-align: super;
+      font-weight: normal;
+    }
+
+    /* 2. 登記列 */
+    .registration-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flag-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* 3. 数値と単位のスタイル */
+    .num-val {
+      font-weight: 400;
+      color: #131722;
+    }
+
+    .unit-text {
+      font-size: 10px;
+      color: #787d85;
+      margin-left: 3px;
+      font-weight: normal;
+    }
+
+    /* プラス（緑） / マイナス（赤） */
+    .positive {
+      color: #089981 !important;
+      font-weight: 500;
+    }
+
+    .negative {
+      color: #f23645 !important;
+      font-weight: 500;
+    }
+
+    /* 4. セクター */
+    .sector-text {
+      color: #131722;
+      text-decoration: none;
+    }
+
+    /* 5. アナリストの評価 */
+    .rating-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      color: #089981;
+      font-weight: 500;
+    }
+
+    .rating-box svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-control">
+      <div class="title">世界の株式銘柄</div>
+      <div class="file-input-wrapper">
+        <input type="text" id="searchInput" placeholder="銘柄・シンボル・セクター検索..." oninput="filterTable()">
+        <input type="file" id="jsonFileInput" accept=".json" onchange="loadLocalJson(event)">
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="stock-table">
+        <thead>
+          <tr>
+            <th class="text-left" onclick="sortTable('シンボル')">シンボル <span id="sort-シンボル" class="sort-icon"></span></th>
+            <th class="text-left" onclick="sortTable('登記')">登記 <span id="sort-登記" class="sort-icon"></span></th>
+            <th onclick="sortTable('時価総額')">時価総額 <span id="sort-時価総額" class="sort-icon"></span></th>
+            <th onclick="sortTable('価格')">価格 <span id="sort-価格" class="sort-icon"></span></th>
+            <th onclick="sortTable('変動')">変動 % <span id="sort-変動" class="sort-icon"></span></th>
+            <th onclick="sortTable('RVOL')">RVOL <span id="sort-RVOL" class="sort-icon"></span></th>
+            <th onclick="sortTable('PER')">PER <span id="sort-PER" class="sort-icon"></span></th>
+            <th onclick="sortTable('希薄化EPS')">希薄化EPS <span id="sort-希薄化EPS" class="sort-icon"></span></th>
+            <th onclick="sortTable('EPS成長率')">EPS成長率 <span id="sort-EPS成長率" class="sort-icon"></span></th>
+            <th onclick="sortTable('配当利回')">配当利回 % <span id="sort-配当利回" class="sort-icon"></span></th>
+            <th class="text-left" onclick="sortTable('セクター')">セクター <span id="sort-セクター" class="sort-icon"></span></th>
+            <th onclick="sortTable('アナリストの評価')">アナリストの評価 <span id="sort-アナリストの評価" class="sort-icon"></span></th>
+          </tr>
+        </thead>
+        <tbody id="stockTableBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+// サンプルデータ（時価総額が大きな世界的な企業.jsonがない場合や初期表示に使用）
+const defaultData = [
+  {
+    "シンボル": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' width='14' height='12' fill='currentColor'><path d='M14 12l-4-6 4-6H0v12z'></path></svg><img src='https://s3-symbol-logo.tradingview.com/nvidia.svg'><a>NVDA</a><a>NVIDIA Corporation</a>遅",
+    "登記": "<img src='https://s3-symbol-logo.tradingview.com/country/US.svg'>米国",
+    "時価総額": "5.55 T USD",
+    "価格": "230.36 USD",
+    "変動": "+0.84%",
+    "RVOL": "0.87",
+    "PER": "29.12",
+    "希薄化EPS": "7.91 USD",
+    "EPS成長率": "+125.15%",
+    "配当利回": "0.12%",
+    "セクター": "<a>電子テクノロジー</a>",
+    "アナリストの評価": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' width='18' height='18'><path fill='currentColor' d='M9 3.3 13.7 8l-.7.7-4-4-4 4-.7-.7L9 3.3Zm0 6 4.7 4.7-.7.7-4-4-4 4-.7-.7L9 9.3Z'></path></svg>強い買い"
+  },
+  {
+    "シンボル": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' width='14' height='12' fill='currentColor'><path d='M14 12l-4-6 4-6H0v12z'></path></svg><img src='https://s3-symbol-logo.tradingview.com/apple.svg'><a>AAPL</a><a>Apple Inc.</a>遅",
+    "登記": "<img src='https://s3-symbol-logo.tradingview.com/country/US.svg'>米国",
+    "時価総額": "4.67 T USD",
+    "価格": "319.97 USD",
+    "変動": "-2.51%",
+    "RVOL": "1.05",
+    "PER": "36.68",
+    "希薄化EPS": "8.72 USD",
+    "EPS成長率": "+32.61%",
+    "配当利回": "0.33%",
+    "セクター": "<a>電子テクノロジー</a>",
+    "アナリストの評価": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' width='18' height='18'><path fill='currentColor' d='m4.67 10.62.66.76L9 8.16l3.67 3.22.66-.76L9 6.84l-4.33 3.78Z'></path></svg>買い"
+  },
+  {
+    "シンボル": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' width='14' height='12' fill='currentColor'><path d='M14 12l-4-6 4-6H0v12z'></path></svg><img src='https://s3-symbol-logo.tradingview.com/alphabet.svg'><a>GOOG</a><a>Alphabet Inc. Class C</a>遅",
+    "登記": "<img src='https://s3-symbol-logo.tradingview.com/country/US.svg'>米国",
+    "時価総額": "4.12 T USD",
+    "価格": "335.31 USD",
+    "変動": "-1.11%",
+    "RVOL": "0.78",
+    "PER": "16.85",
+    "希薄化EPS": "19.91 USD",
+    "EPS成長率": "+112.02%",
+    "配当利回": "0.25%",
+    "セクター": "<a>テクノロジーサービス</a>",
+    "アナリストの評価": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' width='18' height='18'><path fill='currentColor' d='M9 3.3 13.7 8l-.7.7-4-4-4 4-.7-.7L9 3.3Zm0 6 4.7 4.7-.7.7-4-4-4 4-.7-.7L9 9.3Z'></path></svg>強い買い"
+  },
+  {
+    "シンボル": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' width='14' height='12' fill='currentColor'><path d='M14 12l-4-6 4-6H0v12z'></path></svg><img src='https://s3-symbol-logo.tradingview.com/microsoft.svg'><a>MSFT</a><a>Microsoft Corporation</a>遅",
+    "登記": "<img src='https://s3-symbol-logo.tradingview.com/country/US.svg'>米国",
+    "時価総額": "3.71 T USD",
+    "価格": "499.70 USD",
+    "変動": "-2.04%",
+    "RVOL": "0.80",
+    "PER": "27.85",
+    "希薄化EPS": "17.95 USD",
+    "EPS成長率": "+31.55%",
+    "配当利回": "0.73%",
+    "セクター": "<a>テクノロジーサービス</a>",
+    "アナリストの評価": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' width='18' height='18'><path fill='currentColor' d='M9 3.3 13.7 8l-.7.7-4-4-4 4-.7-.7L9 3.3Zm0 6 4.7 4.7-.7.7-4-4-4 4-.7-.7L9 9.3Z'></path></svg>強い買い"
+  }
+];
+
+let stockData = [];
+let currentSortKey = null;
+let isAscending = true;
+
+// 画面読み込み時の初期化
+window.addEventListener('DOMContentLoaded', () => {
+  fetch('時価総額が大きな世界的な企業.json')
+    .then(res => {
+      if (!res.ok) throw new Error();
+      return res.json();
+    })
+    .then(data => {
+      stockData = Array.isArray(data) ? data : [data];
+      filterTable();
+    })
+    .catch(() => {
+      // 時価総額が大きな世界的な企業.jsonがない場合はデフォルトサンプルデータを表示
+      stockData = defaultData;
+      filterTable();
+    });
+});
+
+// ファイル選択からのJSON読み込み
+function loadLocalJson(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      stockData = Array.isArray(parsed) ? parsed : [parsed];
+      filterTable();
+    } catch (err) {
+      alert('JSONファイルの形式が正しくありません。');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// --- パース＆レンダリング用関数 ---
+
+// 1. シンボル列のパース（ロゴ、ティッカーバッジ、社名、遅マーク）
+function formatSymbol(rawHtml) {
+  if (!rawHtml) return '-';
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(`<div>${rawHtml}</div>`, 'text/html');
+  const container = doc.body.firstChild;
+
+  // ロゴ画像
+  const img = container.querySelector('img');
+  const imgHtml = img ? `<img src="${img.src}" class="symbol-logo">` : '';
+
+  // <a>タグからティッカーコードと社名を取得
+  const aTags = container.querySelectorAll('a');
+  let code = '';
+  let name = '';
+
+  if (aTags.length >= 2) {
+    code = aTags[0].textContent.trim();
+    name = aTags[1].textContent.trim();
+  } else if (aTags.length === 1) {
+    name = aTags[0].textContent.trim();
+  } else {
+    const text = container.textContent.trim();
+    const match = text.match(/^([0-9A-Za-z.]+)\s*(.*?)(遅)?$/);
+    if (match) {
+      code = match[1];
+      name = match[2];
+    } else {
+      name = text;
+    }
+  }
+
+  const hasDelay = container.textContent.includes('遅');
+  const delayHtml = hasDelay ? '<span class="delay-tag">遅</span>' : '';
+  const codeHtml = code ? `<span class="code-badge">${code}</span>` : '';
+
+  return `
+    <div class="symbol-cell">
+      ${imgHtml}
+      ${codeHtml}
+      <span class="stock-name">${name}</span>${delayHtml}
+    </div>
+  `;
+}
+
+// 2. 登記列のパース（国旗画像＋国名）
+function formatRegistration(rawHtml) {
+  if (!rawHtml) return '-';
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(`<div>${rawHtml}</div>`, 'text/html');
+  const container = doc.body.firstChild;
+
+  const img = container.querySelector('img');
+  const imgHtml = img ? `<img src="${img.src}" class="flag-icon">` : '';
+  const text = container.textContent.trim();
+
+  return `
+    <div class="registration-cell">
+      ${imgHtml}
+      <span>${text}</span>
+    </div>
+  `;
+}
+
+// 3. 数値＋単位の整形（例: "5.55 T USD" -> 数字と単位を分離）
+function formatValueWithUnit(text) {
+  if (!text || text === '-') return '-';
+  const cleanText = String(text).replace(/<[^>]+>/g, '').trim();
+
+  // 数字部分と単位部分を正規表現で分解
+  const match = cleanText.match(/^([-+]?\d*\.?\d+%?)\s*(.*)$/);
+  if (match) {
+    const num = match[1];
+    const unit = match[2];
+    return `<span class="num-val">${num}</span>${unit ? `<span class="unit-text">${unit}</span>` : ''}`;
+  }
+
+  return cleanText;
+}
+
+// 4. プラス・マイナスの色付け処理
+function formatChange(val) {
+  if (!val || val === '-') return '-';
+  const cleanText = String(val).replace(/<[^>]+>/g, '').trim();
+
+  let cls = '';
+  if (cleanText.includes('+')) cls = 'positive';
+  else if (cleanText.includes('-') || cleanText.includes('−')) cls = 'negative';
+
+  return `<span class="${cls}">${cleanText}</span>`;
+}
+
+// 5. セクターの整形
+function formatSector(rawHtml) {
+  if (!rawHtml) return '-';
+  const text = String(rawHtml).replace(/<[^>]+>/g, '').trim();
+  return `<span class="sector-text">${text}</span>`;
+}
+
+// 6. アナリスト評価の整形（SVG＋評価文字列）
+function formatRating(rawHtml) {
+  if (!rawHtml) return '-';
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(`<div>${rawHtml}</div>`, 'text/html');
+  const container = doc.body.firstChild;
+
+  const svg = container.querySelector('svg');
+  const svgHtml = svg ? svg.outerHTML : '';
+  const text = container.textContent.trim();
+
+  return `
+    <div class="rating-box">
+      ${svgHtml}
+      <span>${text}</span>
+    </div>
+  `;
+}
+
+// --- ソート用数値解析 ---
+function parseNumericValue(val) {
+  if (val === null || val === undefined || val === '' || val === '-') return -Infinity;
+
+  let str = String(val).replace(/<[^>]+>/g, '').replace(/,/g, '').replace(/−/g, '-').trim();
+
+  let multiplier = 1;
+  if (/K/i.test(str)) multiplier = 1e3;
+  else if (/M/i.test(str)) multiplier = 1e6;
+  else if (/B/i.test(str)) multiplier = 1e9;
+  else if (/T/i.test(str)) multiplier = 1e12;
+
+  const match = str.match(/[-+]?\d*\.?\d+/);
+  if (match) {
+    return parseFloat(match[0]) * multiplier;
+  }
+  return -Infinity;
+}
+
+// --- ソート実行 ---
+function sortTable(key) {
+  if (currentSortKey === key) {
+    isAscending = !isAscending;
+  } else {
+    currentSortKey = key;
+    isAscending = true;
+  }
+
+  document.querySelectorAll('.sort-icon').forEach(icon => icon.textContent = '');
+  const iconSpan = document.getElementById(`sort-${key}`);
+  if (iconSpan) {
+    iconSpan.textContent = isAscending ? '▲' : '▼';
+  }
+
+  filterTable();
+}
+
+// --- 検索＆ソート適用フィルター ---
+function filterTable() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+
+  let processed = stockData.filter(item => {
+    const symbolText = String(item["シンボル"] || '').replace(/<[^>]+>/g, '').toLowerCase();
+    const sectorText = String(item["セクター"] || '').replace(/<[^>]+>/g, '').toLowerCase();
+    return symbolText.includes(query) || sectorText.includes(query);
+  });
+
+  if (currentSortKey) {
+    processed.sort((a, b) => {
+      const valA = a[currentSortKey];
+      const valB = b[currentSortKey];
+
+      const numA = parseNumericValue(valA);
+      const numB = parseNumericValue(valB);
+
+      let comparison = 0;
+      if (numA !== -Infinity && numB !== -Infinity) {
+        comparison = numA - numB;
+      } else {
+        const strA = String(valA || '').replace(/<[^>]+>/g, '').trim();
+        const strB = String(valB || '').replace(/<[^>]+>/g, '').trim();
+        comparison = strA.localeCompare(strB, 'ja');
+      }
+
+      return isAscending ? comparison : -comparison;
+    });
+  }
+
+  renderTable(processed);
+}
+
+// --- テーブル描画 ---
+function renderTable(dataArray) {
+  const tbody = document.getElementById('stockTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  if (dataArray.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; padding: 24px; color: #787d85;">データが存在しません</td></tr>';
+    return;
+  }
+
+  dataArray.forEach(item => {
+    const tr = document.createElement('tr');
+
+    tr.innerHTML = `
+      <td class="text-left">${formatSymbol(item["シンボル"])}</td>
+      <td class="text-left">${formatRegistration(item["登記"])}</td>
+      <td>${formatValueWithUnit(item["時価総額"])}</td>
+      <td>${formatValueWithUnit(item["価格"])}</td>
+      <td>${formatChange(item["変動"])}</td>
+      <td>${formatValueWithUnit(item["RVOL"])}</td>
+      <td>${formatValueWithUnit(item["PER"])}</td>
+      <td>${formatValueWithUnit(item["希薄化EPS"])}</td>
+      <td>${formatChange(item["EPS成長率"])}</td>
+      <td>${formatValueWithUnit(item["配当利回"])}</td>
+      <td class="text-left">${formatSector(item["セクター"])}</td>
+      <td>${formatRating(item["アナリストの評価"])}</td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+}
+  </script>
+
+</body>
+</html>

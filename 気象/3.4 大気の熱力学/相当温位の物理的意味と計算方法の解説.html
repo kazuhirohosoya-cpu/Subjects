@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相当温位の物理的意味と計算方法の解説</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 { color: #2c3e50; border-bottom: 2px solid #34495e; padding-bottom: 10px; font-size: 1.7em; }
+        h2 { color: #2980b9; border-left: 5px solid #2980b9; padding-left: 10px; margin-top: 30px; font-size: 1.35em; }
+        p { margin: 15px 0; }
+        strong { color: #c0392b; }
+        ol, ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        
+        .highlight-box {
+            background-color: #eef7fa;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .step-title { font-weight: bold; color: #2c3e50; }
+
+        /* --- 数式用（HTML+CSSのみで完結） --- */
+        .math-font { font-family: 'Times New Roman', Times, serif; font-style: italic; }
+        .formula-block {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 24px;
+            margin: 20px 0;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .math-expr { display: inline-flex; align-items: center; font-size: 1.3em; letter-spacing: 0.03em; }
+        .math-spacer { margin: 0 6px; }
+        .fraction { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; padding: 0 6px; font-size: 0.85em; }
+        .numerator { border-bottom: 1px solid #333; padding-bottom: 2px; }
+        .denominator { padding-top: 2px; }
+        .bracket { font-size: 1.5em; font-style: normal; font-weight: 100; transform: scaleY(1.3); margin: 0 2px; }
+        .sub { font-size: 0.65em; vertical-align: sub; position: relative; bottom: -0.15em; font-style: italic; }
+        .formula-num { color: #666; font-size: 0.85em; font-family: sans-serif; position: absolute; right: 24px; }
+
+        /* --- グラフとテーブル --- */
+        .graph-container { background-color: #fff; border: 1px solid #ddd; padding: 20px; margin: 30px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-align: center; }
+        .graph-svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .graph-caption { font-size: 0.9em; color: #666; margin-top: 10px; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background-color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        th, td { border: 1px solid #ddd; padding: 12px 15px; font-size: 0.95em; text-align: left; }
+        th { background-color: #f2f2f2; color: #2c3e50; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>相当温位（<span class="math-font">&theta;<span class="sub">e</span></span>）の物理的意味と計算法</h1>
+    
+    <p>気象学における重要な指標である<strong>「相当温位（そうとうおんい、<span class="math-font">&theta;<span class="sub">e</span></span>）」の物理的な意味と計算法</strong>についての解説です。</p>
+
+    <div class="highlight-box">
+        <p><strong>【核心の要約】</strong><br>
+        「空気塊に含まれる水蒸気がすべて雨として凝結・落下し、その際に発生した潜熱（熱エネルギー）で空気自体の温度が上がった状態のまま、基準の気圧（1,000 hPa）まで戻したときの温度」のことです。</p>
+    </div>
+
+    <h2>1. 飽和している空気塊の場合の物理的意味</h2>
+    <p>すでに水蒸気でいっぱいの（飽和した）空気塊を例に、相当温位になるまでのプロセスを説明しています。</p>
+    <ol>
+        <li><span class="step-title">断熱上昇と凝結：</span> 飽和した空気塊を上空へ持ち上げます（断熱上昇）。気圧と温度が下がると、空気中の水蒸気が水滴や氷の粒に変わります（凝結）。</li>
+        <li><span class="step-title">潜熱の放出：</span> 水蒸気が水に変わるとき、隠されていた熱（<strong>潜熱</strong>）が放出され、空気塊を温めます。</li>
+        <li><span class="step-title">降水による水分除去：</span> 凝結してできた水滴や氷は、雨や雪（降水）として空気塊からすべて外に落ちてしまいます。</li>
+        <li><span class="step-title">乾燥断熱圧縮：</span> 水蒸気が完全にゼロ（<span class="math-font">w<span class="sub">s</span> &rarr; 0</span>）になり、乾燥した空気塊を、今度は逆に基準面である <strong>1,000 hPa の高さまで引き下げます</strong>（断熱圧縮）。下がるときに温度が急激に上がります。</li>
+    </ol>
+    <p>この<strong>「水蒸気をすべて絞り出して温まり、1,000 hPaまで戻ってきたとき」の最終的な温度</strong>が、その空気塊の「相当温位（<span class="math-font">&theta;<span class="sub">e</span></span>）」です。</p>
+
+    <!-- グラフの挿入 -->
+    <div class="graph-container">
+        <svg class="graph-svg" width="550" height="400" viewBox="0 0 550 400" xmlns="http://w3.org">
+            <!-- 背景グリッド -->
+            <g stroke="#eee" stroke-width="1">
+                <line x1="80" y1="50" x2="500" y2="50" /><line x1="80" y1="130" x2="500" y2="130" />
+                <line x1="80" y1="220" x2="500" y2="220" /><line x1="80" y1="320" x2="500" y2="320" />
+                <line x1="150" y1="50" x2="150" y2="320" /><line x1="250" y1="50" x2="250" y2="320" />
+                <line x1="350" y1="50" x2="350" y2="320" /><line x1="450" y1="50" x2="450" y2="320" />
+            </g>
+            <!-- 軸 -->
+            <line x1="80" y1="320" x2="500" y2="320" stroke="#333" stroke-width="2" />
+            <line x1="80" y1="50" x2="80" y2="320" stroke="#333" stroke-width="2" />
+            <!-- 軸ラベル -->
+            <text x="290" y="360" text-anchor="middle" font-size="14" fill="#333">温度 (&deg;C)</text>
+            <text x="30" y="185" text-anchor="middle" font-size="14" fill="#333" transform="rotate(-90,30,185)">高度 (気圧低下)</text>
+            <!-- 目盛り数値 -->
+            <text x="80" y="340" text-anchor="middle" font-size="12">低</text>
+            <text x="500" y="340" text-anchor="middle" font-size="12">高</text>
+            <text x="70" y="324" text-anchor="end" font-size="12">1,000hPa</text>
+            <text x="70" y="55" text-anchor="end" font-size="12">上空</text>
+            <!-- プロセス線 -->
+            <path d="M 250 320 L 170 220" stroke="#2980b9" stroke-width="3" stroke-dasharray="5,5" fill="none" />
+            <path d="M 170 220 Q 130 130 110 80" stroke="#27ae60" stroke-width="3" fill="none" />
+            <path d="M 110 80 L 400 320" stroke="#c0392b" stroke-width="3" fill="none" />
+            <!-- 特徴点マーカー -->
+            <circle cx="250" cy="320" r="5" fill="#2980b9" /><text x="260" y="325" font-size="12" fill="#2980b9">① 初期状態(未飽和)</text>
+            <circle cx="170" cy="220" r="5" fill="#27ae60" /><text x="180" y="215" font-size="12" fill="#27ae60">② 飽和 (水蒸気を絞り出す)</text>
+            <circle cx="400" cy="320" r="6" fill="#c0392b" /><text x="410" y="315" font-size="13" font-weight="bold" fill="#c0392b">相当温位 (&theta;e)</text>
+        </svg>
+        <div class="graph-caption">図：相当温位をもとめる空気塊の軌跡（概念図）</div>
+    </div>
+
+    <h2>2. 飽和していない（未飽和の）空気塊の場合と数式</h2>
+    <p>まだ湿度が100%に達していない空気塊の場合、上昇させて飽和（湿度100%）に達した瞬間の高度における温度 <span class="math-font">T</span>、温位 <span class="math-font">&theta;</span>、飽和混合比 <span class="math-font">w<span class="sub">s</span></span> を計測し、以下の数式から相当温位を割り出します。</p>
+
+    <!-- 数式 (3.55) -->
+    <div class="formula-block">
+        <div class="math-expr math-font">
+            &theta;<span class="sub">e</span> <span class="math-spacer">=</span> &theta; exp
+            <span class="bracket">(</span>
+            <div class="fraction">
+                <span class="numerator">L w<span class="sub">s</span></span>
+                <span class="denominator">C<span class="sub">p</span> T</span>
+            </div>
+            <span class="bracket">)</span>
+        </div>
+        <div class="formula-num">(3.55)</div>
+    </div>
+
+    <p>この式（3.55）の両辺の自然対数をとって変形すると、以下の関係式（3.61）が導かれます。</p>
+
+    <!-- 数式 (3.61) -->
+    <div class="formula-block">
+        <div class="math-expr math-font">
+            &minus;
+            <div class="fraction">
+                <span class="numerator">L w<span class="sub">s</span></span>
+                <span class="denominator">C<span class="sub">p</span> T</span>
+            </div>
+            <span class="math-spacer">=</span> ln
+            <div class="fraction">
+                <span class="numerator">&theta;</span>
+                <span class="denominator">&theta;<span class="sub">e</span></span>
+            </div>
+        </div>
+        <div class="formula-num">(3.61)</div>
+    </div>
+
+    <h2>3. 温位（<span class="math-font">&theta;</span>）と相当温位（<span class="math-font">&theta;<span class="sub">e</span></span>）の違い</h2>
+    <p>温位と相当温位の最大の違いは、<strong>「空気の中にある水蒸気（湿気）が持つ熱エネルギー」を計算に入れているかどうか</strong>です。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>項目</th>
+                <th>温位（<span class="math-font">&theta;</span>）</th>
+                <th>相当温位（<span class="math-font">&theta;<span class="sub">e</span></span>）</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="step-title">対象の空気</td>
+                <td>乾燥した空気として仮定</td>
+                <td>水蒸気を含んだリアルな空気</td>
+            </tr>
+            <tr>
+                <td class="step-title">含むエネルギー</td>
+                <td>本体の温度 ＋ 気圧変化による影響</td>
+                <td>本体の温度 ＋ 気圧変化 ＋ <strong>水蒸気の潜熱（エネルギー）</strong></td>
+            </tr>
+            <tr>
+                <td class="step-title">数値の大きさ</td>
+                <td>常に 相当温位 より <strong>低い</strong></td>
+                <td>常に 温位 より <strong>高い</strong>（水分のエネルギーが上乗せされるため）</td>
+            </tr>
+            <tr>
+                <td class="step-title">主な用途</td>
+                <td>一般的な大気の安定度解析</td>
+                <td><strong>集中豪雨・台風の予測</strong>、前線や暖湿流の追跡</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>まとめ</h2>
+    <p>相当温位は、空気塊が「どれだけの総熱量（温度＋水蒸気のエネルギー）」をポテンシャルとして持っているかを表すパラメータです。水蒸気が雲や雨に変わるときの熱も含めて評価できるため、<strong>大気の安定度を厳密に調べたり、集中豪雨をもたらす危険な「暖湿流」を追跡したりする際</strong>に非常に重宝されます。</p>
+
+</body>
+</html>

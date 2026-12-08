@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss
+    version="2.0"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+>
+  <channel>
+    <title>3D printer</title>
+    <link>http://members2.jcom.home.ne.jp/9262iieo/</link>
+    <theme-color>鶸萌黄</theme-color>
+    <description/>
+<!--########################################################################-->
+    <group>
+      <title>3D CAD soft/3D CG soft</title>
+      <description/>
+      <item>
+        <title>SketchUp</title>
+        <link>http://www.sketchup.com/ja/products/sketchup-make/</link>
+        <description>
+        </description>
+        <imgUrl>http://www.sketchup.com/sites/all/themes/sketchup_zen/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>What is X3D</title>
+        <link>http://www.web3d.org/x3d/what-x3d</link>
+        <description>Web3D Consortium
+        </description>
+        <imgUrl>http://www.web3d.org/sites/default/files/web3d.ico</imgUrl>
+      </item>
+      <item>
+        <title>Rhinoceros</title>
+        <link>http://www.rhino3d.co.jp/product/Rhino40/index.html</link>
+        <description>
+        </description>
+        <imgUrl>http://www.rhino3d.co.jp/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>Translation from STEP CAD data to X3D</title>
+        <link>http://www.kshell.com/pages/x3d_cad/</link>
+        <description>
+        </description>
+        <imgUrl>http://www.kshell.com/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>3D Evolution</title>
+        <link>http://www.dtcorp.co.jp/3devolution/</link>
+        <description>株式会社デジタルシアター
+        </description>
+      </item>
+      <item>
+        <title>3ds Max reference</title>
+        <link>http://docs.autodesk.com/3DSMAX/14/JPN/Autodesk%203ds%20Max%20and%203ds%20Max%20Design%202012%20Help/index.html?url=files/GUID-FA0EDB9D-3D9A-4559-814D-AADD2306312-2870.htm,topicNumber=d28e525981</link>
+        <description>
+        </description>
+        <imgUrl>http://docs.autodesk.com/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>AUTODESK ALIAS HELP</title>
+        <link>http://help.autodesk.com/view/ALIAS/2013/JPN/</link>
+        <description>
+        </description>
+        <imgUrl>http://help.autodesk.com/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>Getting Started manualの日本語版</title>
+        <link>http://www.mrkutai.com/kerkytheajpn/</link>
+        <description>
+        </description>
+        <imgUrl>http://www.mrkutai.com/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>日本語による使い方 チュートリアル　基本操作を入門者向けに紹介する情報サイト</title>
+        <link>http://www.geocities.jp/detoni2303/tips.htm</link>
+        <description>PARA TIPS Google SketchUp
+        </description>
+      </item>
+    </group>
+<!--########################################################################-->
+    <group>
+      <title>3D data 配布 site (日本)</title>
+      <description/>
+      <item>
+        <title>Suggestions | 3Dプリンタ向けSTLファイルを無料提供</title>
+        <link>http://www.3d-caddata.com/</link>
+        <description>3D CAD DATA.com
+        </description>
+        <imgUrl>http://www.3d-caddata.com/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>高精細3Dデータ販売サイト</title>
+        <link>http://sharedmesh.com/</link>
+        <description>SHAREDMESH/シェアドメッシュ
+        </description>
+      </item>
+      <item>
+        <title>3Dデータ・素材のダウンロードサイト</title>
+        <link>http://www.model-wave.com/</link>
+        <description>Model-Wave
+        </description>
+      </item>
+      <item>
+        <title>無料3Dデータ</title>
+        <link>http://3dmodeljapan.com/</link>
+        <description>3D Model Japan/3Dモデルジャパン
+        </description>
+        <imgUrl>http://image.profile.livedoor.jp/icon/product3d.ico</imgUrl>
+      </item>
+      <item>
+        <title>CADデータ共有サイト</title>
+        <link>http://www.cad-data.com/</link>
+        <description>CAD-DATA.com
+        </description>
+        <imgUrl>http://www.cad-data.com/favicon.ico</imgUrl>
+      </item>
+    </group>
+<!--########################################################################-->
+    <group>
+      <title>3D data 配布 site (海外)</title>
+      <description/>
+      <item>
+        <title>Digital Designs for Physical Objects</title>
+        <link>http://www.thingiverse.com/</link>
+        <description>Thingiverse
+        </description>
+        <imgUrl>http://www.thingiverse.com/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>3D Systems | 3D printers | On Demand 3D printing</title>
+        <link>http://cubify.com/</link>
+        <description>Cubify.com
+        </description>
+        <imgUrl>https://dud5umgikjidx.cloudfront.net/resources/images/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>3D Warehouse</title>
+        <link>https://3dwarehouse.sketchup.com/?redirect=1&amp;hl=ja</link>
+        <description>
+        </description>
+        <imgUrl>https://3dwarehouse.sketchup.com/img/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>SketchUp Showcase</title>
+        <link>http://gweb-sketchup-showcase.appspot.com/</link>
+        <description>
+        </description>
+        <imgUrl>http://gweb-sketchup-showcase.appspot.com/sketchup/showcase/img/favicon.png</imgUrl>
+      </item>
+      <item>
+        <title>bring your SketchUp ideas to life</title>
+        <link>http://www.indigorenderer.com/documentation/sketchup</link>
+        <description>Indigo Renderer
+        </description>
+        <imgUrl>http://www.indigorenderer.com/favicon.ico</imgUrl>
+      </item>
+    </group>
+<!--########################################################################-->
+    <group>
+      <title>3D scan</title>
+      <description/>
+      <item>
+        <title>3Dプリンタ立体出力サービス、3Dデータ制作、3Dスキャン</title>
+        <link>http://www.ijet.co.jp/</link>
+        <description>株式会社アイジェット
+        </description>
+        <imgUrl>http://www.ijet.co.jp/_src/sc1873/ijet2.ico</imgUrl>
+      </item>
+      <item>
+        <title>Rhinoceros</title>
+        <link>http://www.rhino3d.co.jp/product/Rhino40/index.html</link>
+        <description>
+        </description>
+        <imgUrl>http://www.ijet.co.jp/_src/sc1873/ijet2.ico</imgUrl>
+      </item>
+    </group>
+<!--########################################################################-->
+    <group>
+      <title>記事</title>
+      <description/>
+      <item>
+        <title>ここから始める、3Dプリンタ＆モデリング基礎知識</title>
+        <link>http://akiba-pc.watch.impress.co.jp/docs/column/3dpcontest/20131022_620205.html</link>
+        <description>AKIBA PC Hotline! [2013/10/22 11:30]
+        </description>
+        <imgUrl>http://akiba-pc.watch.impress.co.jp/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>3Dプリンターでロゴを作るため自分でゼロからデータを作ってみた一部始終</title>
+        <link>http://gigazine.net/news/20121207-3d-printer-logo-diy/</link>
+        <description>GIGAZINE [2012/12/07 23:38:02]
+        </description>
+        <imgUrl>http://gigazine.net/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>SketchUpの魅力に迫る - 3Dモデリングにスケッチ工程を生み出した意義</title>
+        <link>http://news.mynavi.jp/articles/2006/05/30/sketchup/</link>
+        <description>マイナビニュース [2006/05/30]
+        </description>
+        <imgUrl>http://n.mynv.jp/favicon.ca.ico</imgUrl>
+      </item>
+    </group>
+<!--########################################################################-->
+    <group>
+      <title>会社</title>
+      <description/>
+      <item>
+        <title>ローランド ディー. ジー. - 大型プリンター、3Ｄの販売-</title>
+        <link>http://www.rolanddg.co.jp/</link>
+        <description>
+        </description>
+        <imgUrl>http://www.rolanddg.co.jp/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>プロフェッショナル向け3Dプリンティング | Stratasys</title>
+        <link>http://www.stratasys.co.jp/</link>
+        <description>
+        </description>
+        <imgUrl>http://www.stratasys.co.jp/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>3Dプリンタ Stratasys | 丸紅情報システムズ</title>
+        <link>http://www.marubeni-sys.com/de/3d_modeling/index.html</link>
+        <description>
+        </description>
+        <imgUrl>http://www.marubeni-sys.com/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>3Dプリンタおよびラピッドプロトタイピング　Zコーポレーション</title>
+        <link>http://www.zcorp.com/jp/home.aspx</link>
+        <description>
+        </description>
+      </item>
+    </group>
+<!--########################################################################-->
+  </channel>
+</rss>

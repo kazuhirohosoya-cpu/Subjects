@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPO 出口案件判定基準</title>
+    <style>
+        :root {
+            --bg-danger: #fff9db;
+            --text-danger: #e67e22;
+            --bg-warning: #fffbe6;
+            --text-warning: #d4af37;
+            --bg-info: #e8f4fd;
+            --text-info: #1b6ca8;
+            --bg-success: #f4fbf7;
+            --text-success: #2ecc71;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .table-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-left: 5px solid #34495e;
+            padding-left: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f3f5;
+            color: #495057;
+            font-weight: 600;
+            padding: 14px 16px;
+            border-bottom: 2px solid #dee2e6;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #eceff1;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 判定ラベルの共通スタイル */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* 各判定の固有カラー */
+        .status-critical {
+            background-color: var(--bg-danger);
+            color: var(--text-danger);
+        }
+
+        .status-high {
+            background-color: var(--bg-warning);
+            color: #b78a00;
+        }
+
+        .status-medium {
+            background-color: #fffde7;
+            color: #f57f17;
+        }
+
+        .status-none {
+            background-color: #f1f3f5;
+            color: #6c757d;
+        }
+
+        .ratio {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .note {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #868e96;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="table-container">
+    <h2>📊 IPO 出口案件（イグジット案件）の判定基準</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">判定の表示</th>
+                <th style="width: 20%;">売出比率の基準</th>
+                <th style="width: 55%;">主な特徴と判断理由</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <span class="status-badge status-critical">⚠️ ◎（極めて強い）</span>
+                </td>
+                <td><span class="ratio">95% 〜 100%</span></td>
+                <td>公募がゼロ、あるいは極めてわずか。市場からの新たな資金調達ではなく、<strong>既存のファンドや大株主の現金化（売り抜け）</strong>がほぼ100%目的であると判断されます。</td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="status-badge status-high">⚠️ ◎（強い出口感）</span>
+                </td>
+                <td><span class="ratio">80% 〜 94%</span></td>
+                <td>公募も一部ありますが、公開株のほとんどが売出し。企業の成長原資となる資金調達よりも、<strong>既存株主の保有株放出が圧倒的に優勢</strong>なケースです。</td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="status-badge status-medium">💡 〇（出口案件）</span>
+                </td>
+                <td><span class="ratio">50% 〜 79%</span></td>
+                <td>売出株数が公募株数を上回っている状態。資金調達と既存株主のイグジットが同時に行われますが、<strong>比率として出口側の比重が大きい</strong>と判断されます。</td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="status-badge status-none">❌ なし（公募中心）</span>
+                </td>
+                <td><span class="ratio">0% 〜 49%</span></td>
+                <td>公募（新株発行）がメインの構成。集まったお金が企業の設備投資や研究開発に回るため、一般的に<strong>前向きな資金調達（健全なIPO）</strong>と評価されやすい傾向にあります。</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="note">※公開株数（公募＋売出）における「売出比率」を機械的に基準とした簡易的な分類です。</div>
+</div>
+
+</body>
+</html>

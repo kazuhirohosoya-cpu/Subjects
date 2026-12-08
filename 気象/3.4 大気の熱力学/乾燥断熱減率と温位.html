@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.5 乾燥断熱減率と温位・空気塊の比較</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <header class="mb-10 text-center border-b pb-6 border-slate-200">
+        <h1 class="text-3xl sm:text-4xl font-bold text-slate-800 mb-2">3.5 乾燥断熱減率と温位</h1>
+        <p class="text-slate-600 text-sm sm:text-base">静水圧平衡と熱力学の第一法則から導く大気の断熱変化、温位の保存、および空気塊の比較</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="space-y-8">
+
+        <!-- Section 1: 基本方程式の準備 -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">1. 基礎となる基本式</h2>
+            <p class="mb-4 leading-relaxed text-slate-700">
+                大気の熱力学的変化を解析するため、以下の2つの基本式を出発点とします。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                    <h3 class="font-semibold text-slate-700 mb-2 text-sm">静水圧平衡の式 (3.12)</h3>
+                    <p class="text-lg font-bold text-slate-800 my-2">
+                        $$\Delta p = -g \rho \Delta z$$
+                    </p>
+                    <p class="text-xs text-slate-500 mt-1">※ $\rho = \frac{1}{\alpha}$ （$\alpha$ は比容）の関係があるため、$-\alpha \Delta p = g \rho \alpha \Delta z = g \Delta z$ と変形できます。</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                    <h3 class="font-semibold text-slate-700 mb-2 text-sm">熱力学の第一法則の式 (3.26)</h3>
+                    <p class="text-lg font-bold text-slate-800 my-2">
+                        $$\Delta Q = C_p \Delta T - \alpha \Delta p$$
+                    </p>
+                    <p class="text-xs text-slate-500 mt-1">($C_p$：定圧比熱、$T$：温度、$\alpha$：比容、$\Delta Q$：単位質量あたりの受熱量)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 乾燥断熱減率の導出 -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">2. 乾燥断熱減率（$\Gamma_d$）の導出</h2>
+            
+            <p class="mb-4 leading-relaxed text-slate-700">
+                熱力学の第一法則の式 (3.26) の右辺第2項（ $-\alpha \Delta p$ ）に、静水圧平衡の式 (3.12) から得られる関係（ $-\alpha \Delta p = g \Delta z$ ）を代入すると、次の式が得られます。
+            </p>
+
+            <div class="bg-blue-50/50 p-4 rounded-lg my-4 border border-blue-100 text-center">
+                <p class="text-xl font-bold text-slate-800 my-1">
+                    $$\Delta Q = C_p \Delta T + g \Delta z$$
+                </p>
+            </div>
+
+            <p class="my-4 leading-relaxed text-slate-700">
+                空気塊に外部からの熱の出入りがないとき（これを<strong>断熱変化</strong>と呼びます）、$\Delta Q = 0$ と置くことができます。これを変形すると、高度変化に対する温度変化の割合が得られます。
+            </p>
+
+            <div class="bg-slate-50 p-4 rounded-lg my-4 border border-slate-200 text-center">
+                <p class="text-xl font-bold text-slate-800 my-1">
+                    $$-\frac{\Delta T}{\Delta z} = \frac{g}{C_p} \equiv \Gamma_d$$
+                </p>
+            </div>
+
+            <div class="bg-amber-50/60 p-4 rounded-lg border border-amber-200 text-sm text-slate-700 space-y-2">
+                <p class="font-bold text-amber-900">【乾燥断熱減率の意味と数値】</p>
+                <p>• <strong>物理的意味：</strong>空気塊が断熱的に上昇すると、周囲の気圧低下に伴って膨張し、その膨張仕事のために自分の内部エネルギー（温度）を消費するため冷却されます。</p>
+                <p>• <strong>実際の値：</strong>地球大気では $\Gamma_d \approx 0.00976\,\mathrm{K\,m^{-1}}$ となり、<strong>断熱的に $1\,\mathrm{km}$ 上昇するごとに温度は約 $10\,\mathrm{K}$ 下がり</strong>、下降すれば約 $10\,\mathrm{K\,km^{-1}}$ 上がります。</p>
+            </div>
+        </section>
+
+        <!-- Section 3: 乾燥静的エネルギーと温位 -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">3. 乾燥静的エネルギーと温位の定義</h2>
+            
+            <p class="mb-4 leading-relaxed text-slate-700">
+                断熱変化（$\Delta Q = 0$）のとき、式は $\Delta(C_p T + gz) = 0$ となり、<strong>乾燥静的エネルギー（dry static energy）</strong> $h_d$ が保存されることが分かります。
+            </p>
+
+            <div class="bg-slate-50 p-4 rounded-lg my-4 border border-slate-200 text-center">
+                <p class="text-lg font-bold text-slate-800 my-1">
+                    $$h_d \equiv C_p T + gz$$
+                </p>
+                <p class="text-xs text-slate-500 mt-1">（エンタルピー $C_p T$ と位置エネルギー $gz$ の和）</p>
+            </div>
+
+            <p class="my-4 leading-relaxed text-slate-700">
+                さらに、異なる気圧下にある空気塊同士を公平に比較するため、断熱変化において保存される物理量として<strong>温位（potential temperature）$\theta$</strong>が定義されます。
+            </p>
+
+            <div class="bg-emerald-50/50 p-4 rounded-lg my-4 border border-emerald-100 text-center">
+                <p class="text-xl font-bold text-slate-800 my-1">
+                    $$\theta = T \left(\frac{p_0}{p}\right)^{R_d/C_p}$$
+                </p>
+                <p class="text-xs text-slate-500 mt-1">($p_0$ は標準気圧で通常 $1,000\,\mathrm{hPa}$)</p>
+            </div>
+
+            <p class="text-slate-700 text-sm leading-relaxed">
+                温位とは、ある気圧 $p$、温度 $T$ の空気塊を、断熱的に標準気圧 $p_0$ まで移動させたときの仮想的な温度であり、大気の安定度を評価する上で極めて重要な指標となります。
+            </p>
+        </section>
+
+        <!-- Section 4: 温位の詳細な導出プロセス (積分形) -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">4. 温位の導出プロセス（詳細な積分解説）</h2>
+            
+            <p class="mb-4 leading-relaxed text-slate-700">
+                温位の公式がどのように導かれるのか、微分方程式の変数分離と定積分のステップを詳細に追跡します。
+            </p>
+
+            <div class="space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-2">① 熱力学の第一法則と状態方程式の組み合わせ</h3>
+                    <p class="mb-2">
+                        断熱変化（$\Delta Q = 0$）における熱力学の第一法則 $C_p dT - \alpha dp = 0$ に対し、乾燥空気の状態方程式 $\alpha = \frac{R_d T}{p}$ を代入します：
+                    </p>
+                    <p class="text-center font-bold text-slate-800 my-2">
+                        $$C_p dT - \frac{R_d T}{p} dp = 0$$
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-2">② 変数分離</h3>
+                    <p class="mb-2">
+                        両辺を $T$ および $C_p$ で割り、温度 $T$ の項と気圧 $p$ の項を左右に完全に分離します：
+                    </p>
+                    <p class="text-center font-bold text-slate-800 my-2">
+                        $$\frac{dT}{T} = \frac{R_d}{C_p} \frac{dp}{p}$$
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-2">③ 定積分の実行</h3>
+                    <p class="mb-2">
+                        現在の状態 $(p, T)$ から、標準気圧 $p_0$ における温位 $\theta$ の状態までそれぞれ定積分を施します：
+                    </p>
+                    <p class="text-center font-bold text-slate-800 my-3 text-lg">
+                        $$\int_{T}^{\theta} \frac{dT}{T} = \frac{R_d}{C_p} \int_{p}^{p_0} \frac{dp}{p}$$
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs sm:text-sm">
+                        <div class="bg-white p-3 rounded border border-slate-200">
+                            <p class="font-bold text-slate-700 mb-1">左辺の積分：</p>
+                            <p>$$\int_{T}^{\theta} \frac{dT}{T} = [\ln T]_{T}^{\theta} = \ln\left(\frac{\theta}{T}\right)$$</p>
+                        </div>
+                        <div class="bg-white p-3 rounded border border-slate-200">
+                            <p class="font-bold text-slate-700 mb-1">右辺の積分：</p>
+                            <p>$$\frac{R_d}{C_p}\int_{p}^{p_0} \frac{dp}{p} = \frac{R_d}{C_p}\ln\left(\frac{p_0}{p}\right)$$</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50/50 p-4 rounded-lg border border-emerald-100">
+                    <h3 class="font-bold text-slate-800 mb-2">④ 対数の整理と公式の完成</h3>
+                    <p class="mb-2">
+                        両辺の等式 $\ln\left(\frac{\theta}{T}\right) = \frac{R_d}{C_p}\ln\left(\frac{p_0}{p}\right)$ において、右辺係数を対数の肩に乗せると $\ln\left(\frac{\theta}{T}\right) = \ln\left[\left(\frac{p_0}{p}\right)^{R_d/C_p}\right]$ となります。両辺の対数を外すことで、最終的な温位の定義式が得られます：
+                    </p>
+                    <p class="text-center text-xl font-bold text-slate-800 my-3">
+                        $$\theta = T \left(\frac{p_0}{p}\right)^{R_d/C_p}$$
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: 温度と温位の違い：異なる高度にある空気塊の比較 (NEW) -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">5. 温度と温位の比較：どちらの空気塊が暖かいか？</h2>
+            
+            <p class="mb-4 leading-relaxed text-slate-700">
+                異なる高度にある空気塊の暖かさを評価する際、単純なその場の「温度」で比べるべきか、それとも「温位」で比べるべきかという点について、具体例を用いて考察します。
+            </p>
+
+            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200 space-y-4 my-4">
+                <h3 class="font-bold text-slate-800 text-base border-b pb-2">【具体例による比較】</h3>
+                <ul class="space-y-2 text-sm sm:text-base text-slate-700">
+                    <li>• <strong>第1の空気塊：</strong> 地表面にあり、温度は $30^\circ\mathrm{C}$（温位 約 $303\,\mathrm{K}$）</li>
+                    <li>• <strong>第2の空気塊：</strong> 高度 $10\,\mathrm{km}$ にあり、温度は $-50^\circ\mathrm{C}$（温位 約 $321\,\mathrm{K}$）</li>
+                </ul>
+                <p class="text-sm text-slate-600 leading-relaxed pt-2">
+                    一見すると、「地表面にある $30^\circ\mathrm{C}$ の空気塊の方が圧倒的に暖かい」ように思えます。しかし、第1の空気塊を高度 $10\,\mathrm{km}$ まで乾燥断熱的に持ち上げてみると、乾燥断熱減率（約 $10\,\mathrm{K/km}$）により温度が約 $100\,\mathrm{K}$ 低下し、**$-68^\circ\mathrm{C}$** まで下がってしまいます。
+                </p>
+            </div>
+
+            <div class="bg-amber-50/60 p-5 rounded-lg border border-amber-200 space-y-3 text-slate-700">
+                <h4 class="font-bold text-amber-900">💡 本質的な結論</h4>
+                <p class="text-sm leading-relaxed">
+                    同じ高度 $10\,\mathrm{km}$ で比較すると、もともと上空にあった第2の空気塊（$-50^\circ\mathrm{C}$）に対し、地表から持ち上げた第1の空気塊は **$-68^\circ\mathrm{C}$** となり、実は冷たいことが分かります。
+                </p>
+                <p class="text-sm leading-relaxed">
+                    このように、気圧（高度）による膨張・収縮の影響を取り除いた<strong>「温位」で比較する（第1空気塊は $303\,\mathrm{K}$、第2空気塊は $321\,\mathrm{K}$）</strong>ことで、大気の熱エネルギー的な真の暖かさや安定度を正しく評価することができます。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center text-xs text-slate-400">
+        <p>気象学基礎ノート - 乾燥断熱減率・温位・空気塊の比較解説</p>
+    </footer>
+
+</body>
+</html>

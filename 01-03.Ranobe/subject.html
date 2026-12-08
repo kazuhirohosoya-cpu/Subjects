@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<title>ラノベ</title>
+	<link rel="icon" href="https://static.syosetu.com/view/images/narou.ico" type="image/png">
+    <style>
+	:root {
+		--theme-color: #18b7cd;
+	}
+	body {
+		background-image: url('background.jpg');
+		background-repeat: repeat;
+		background-size: 5% auto;
+		margin: 0;
+		padding: 20px;
+		font-family: sans-serif;
+		color: #000;
+	}
+
+	/* パンくずリスト全体を横並びにする */
+	.breadcrumb {
+		display: flex;
+		flex-wrap: wrap;
+		list-style: none;
+		padding: 0;
+		margin: 20px 0;
+		font-size: 1.0rem;
+	}
+	/* 各項目の間に「 > 」を表示する */
+	.breadcrumb-item+.breadcrumb-item::before {
+		content: ">";
+		padding: 0 10px;
+		color: #888;
+		font-size: 0.9rem;
+	}
+	/* リンクの色を設定 */
+	.breadcrumb-item a {
+		color: #0066cc;
+		text-decoration: none;
+		font-size: 1.0rem;
+	}
+	/* マウスを乗せたときに下線を出す */
+	.breadcrumb-item a:hover {
+		text-decoration: underline;
+	}
+	/* 現在のページ（一番右）の文字色 */
+	.breadcrumb-item[aria-current="page"] {
+		color: #333;
+	}
+
+	.content {
+		margin: 0 auto;
+		#background: rgba(255, 255, 255, 0.9);
+		padding: 20px 0;
+		border-radius: 4px;
+	}
+	.content-title {
+		color: var(--theme-color);
+		#font-size: 1.2rem;
+		font-weight: bold;
+		letter-spacing: 0.2em;
+	}
+	.section-header {
+		background-color: var(--theme-color);
+		color: #fff;
+		padding: 5px 10px;
+		font-weight: bold;
+		font-size: 1.0rem;
+		margin-top: 20px;
+		margin-bottom: 10px;
+	}
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		margin-left: 26px;
+	}
+	li {
+		margin-bottom: 8px;
+	}
+	a {
+		font-size: 1.2rem;
+		text-decoration: none;
+		color: #0000ee;
+		display: flex;
+		align-items: center;
+	}
+	a:visited {
+		color: #551a8b;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	/* アイコンのスタイル */
+	.favicon {
+		width: 16px;
+		height: 16px;
+		margin-right: 10px;
+	}
+	</style>
+</head>
+<body>
+	<div class="content">
+		<nav aria-label="Breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="../stady/stady.html">ホーム</a></li>
+				<li class="breadcrumb-item" aria-current="page"><span class="content-title">ラノベ</span></li>
+			</ol>
+		</nav>
+		
+		<div class="section-header">ポータル</div>
+		<ul>
+			<li><a href="https://syosetu.com/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">小説家になろう</a></li>
+			<li><a href="https://yomou.syosetu.com/rank/list/type/total_total" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">[累計]総合ランキング | 小説を読もう！</a></li>
+		</ul>
+
+		<div class="section-header">作品</div>
+		<ul>
+			<li><a href="https://ncode.syosetu.com/n4830bu/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">本好きの下剋上　～司書になるためには手段を選んでいられません～</a></li>
+			<li><a href="https://ncode.syosetu.com/n6316bn/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">転生したらスライムだった件</a></li>
+			<li><a href="https://ncode.syosetu.com/n9902bn/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">デスマーチからはじまる異世界狂想曲（ web版 ）</a></li>
+			<li><a href="https://ncode.syosetu.com/n9669bk/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">無職転生　- 異世界行ったら本気だす -</a></li>
+			<li><a href="https://ncode.syosetu.com/n7673ff/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">転生した大聖女は、聖女であることをひた隠す</a></li>
+			<li><a href="https://ncode.syosetu.com/n8139dg/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">聖女の魔力は万能です</a></li>
+			<li><a href="https://ncode.syosetu.com/n6895gp/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">片田舎のおっさん、剣聖になる　～ただの田舎の剣術師範だったのに、大成した弟子たちが俺を放ってくれない件～</a></li>
+			<li><a href="https://ncode.syosetu.com/n6006cw/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">転生したら剣でした</a></li>
+			<li><a href="https://ncode.syosetu.com/n8541cr/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">異世界薬局</a></li>
+			<li><a href="https://ncode.syosetu.com/n7787eq/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">魔導具師ダリヤはうつむかない</a></li>
+			<li><a href="https://ncode.syosetu.com/n8733gf/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">お気楽領主の楽しい領地防衛 〜生産系魔術で名もなき村を最強の城塞都市に〜</a></li>
+			<li><a href="https://ncode.syosetu.com/n9636x/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">薬屋のひとりごと</a></li>
+			<li><a href="https://ncode.syosetu.com/n2267be/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">Ｒｅ：ゼロから始める異世界生活</a></li>
+			<li><a href="https://ncode.syosetu.com/n8611bv/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">ありふれた職業で世界最強</a></li>
+			<li><a href="https://ncode.syosetu.com/n1784ga/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">ループ7回目の悪役令嬢は、元敵国で自由気ままな花嫁生活を満喫する</a></li>
+			<li><a href="https://ncode.syosetu.com/n1785ek/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">ハズレ枠の【状態異常スキル】で最強になった俺がすべてを蹂躙するまで</a></li>
+			<li><a href="https://ncode.syosetu.com/n1337cn/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">公爵令嬢の嗜み</a></li>
+			<li><a href="https://ncode.syosetu.com/n3009bk/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">盾の勇者の成り上がり</a></li>
+			<li><a href="https://ncode.syosetu.com/n4750dy/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">ハンネローレの貴族院五年生（本好きシリーズ）</a></li>
+			<li><a href="https://ncode.syosetu.com/n4402bd/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">オーバーロード：前編</a></li>
+			<li><a href="https://ncode.syosetu.com/n1839bd/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">オーバーロード：後編</a></li>
+			<li><a href="https://ncode.syosetu.com/n9407fu/" target="_blank"><img src="https://static.syosetu.com/view/images/narou.ico" class="favicon" alt="">【書籍化】アルマーク ～北の剣、南の杖～</a></li>
+		</ul>
+
+	</div>
+</body>
+</html>

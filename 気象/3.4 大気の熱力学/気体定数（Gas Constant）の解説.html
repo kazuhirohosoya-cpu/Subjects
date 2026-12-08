@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>気体定数の基礎と乾燥空気の比気体定数の導出</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <header class="mb-10 text-center border-b pb-6 border-slate-200">
+        <h1 class="text-3xl sm:text-4xl font-bold text-slate-800 mb-2">気体定数の基礎と比気体定数の導出</h1>
+        <p class="text-slate-600 text-sm sm:text-base">普遍気体定数・比気体定数の違いから、ダルトンの法則を用いた $R_d$ の算出まで</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="space-y-8">
+
+        <!-- Section 1: 気体定数とは -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">1. 気体定数とは？</h2>
+            <p class="leading-relaxed text-slate-700">
+                気体定数は、気体の状態方程式（$PV = nRT$ や $P\alpha = R_{gas}T$）に登場する<strong>比例定数</strong>です。気体の圧力・体積（または比容）・温度を結びつける重要な物理定数であり、扱う単位系（物質量ベースか質量ベースか）によって2種類に大別されます。
+            </p>
+        </section>
+
+        <!-- Section 2: 2種類の気体定数 -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">2. 2種類の気体定数の比較</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
+                <!-- 普遍気体定数 -->
+                <div class="bg-slate-50 p-5 rounded-lg border border-slate-200 space-y-3">
+                    <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded">① 普遍気体定数（一般気体定数）</span>
+                    <h3 class="text-xl font-bold text-slate-800">記号：$R^*$ （または $R$）</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        気体の種類（水素、酸素、窒素等）に依存せず、すべての理想気体に共通する定数です。
+                    </p>
+                    <div class="bg-white p-3 rounded border border-slate-200 text-center font-bold text-slate-800">
+                        $$R^* \approx 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$$
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        ※ 物質量（モル数 $n$）を用いた状態方程式 $PV = nR^*T$ で使用します。
+                    </p>
+                </div>
+
+                <!-- 比気体定数 -->
+                <div class="bg-emerald-50/60 p-5 rounded-lg border border-emerald-200 space-y-3">
+                    <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded">② 比気体定数</span>
+                    <h3 class="text-xl font-bold text-slate-800">記号：$\overline{R}$ （$R_{gas}, R_d$ など）</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        単位質量（$1\,\mathrm{kg}$）あたりの気体定数で、気体の平均分子量 $\overline{M}$ によって値が異なります。
+                    </p>
+                    <div class="bg-white p-3 rounded border border-emerald-200 text-center font-bold text-slate-800">
+                        $$\overline{R} = \frac{R^*}{\overline{M}}$$
+                    </div>
+                    <p class="text-xs text-slate-600">
+                        ※ 比容 $\alpha$ や密度 $\rho$ を用いた状態方程式 $P\alpha = \overline{R}T$ で使用します。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 混合気体の状態方程式と平均分子量の導出 -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">3. 混合気体の状態方程式の導出</h2>
+            
+            <p class="mb-4 leading-relaxed text-slate-700">
+                乾燥空気は複数の気体の混合気体です。ダルトンの法則（Dalton's law）によると、混合気体の全圧力 $p$ は各成分気体の分圧 $p_i$ の和に等しくなります。
+            </p>
+            
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center my-4">
+                <p class="text-lg font-bold text-slate-800 my-1">
+                    $$p = \sum_{i} p_i$$
+                </p>
+            </div>
+
+            <p class="mb-4 leading-relaxed text-slate-700">
+                $i$ 番目の成分気体の分子量を $M_i$、質量を $m_i$ とすると、各成分の状態方程式 $p_i V = m_i T \frac{R^*}{M_i}$ から、混合気体の圧力は次のように表されます。
+            </p>
+
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center my-4">
+                <p class="text-lg font-bold text-slate-800 my-1">
+                    $$p = \frac{T}{V} \sum_{i} \frac{m_i}{M_i}$$
+                </p>
+            </div>
+
+            <p class="mb-4 leading-relaxed text-slate-700">
+                ここで混合気体の比容を $\alpha = V / \sum m_i$ とおき、平均分子量 $\overline{M}$ および $1\,\mathrm{kg}$ あたりの気体定数 $\overline{R}$ を次のように定義します。
+            </p>
+
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center my-4">
+                <p class="text-lg font-bold text-slate-800 my-1">
+                    $$\overline{M} = \sum_{i} m_i \Big/ \sum_{i} \frac{m_i}{M_i}, \quad \overline{R} = \frac{R^*}{\overline{M}}$$
+                </p>
+            </div>
+
+            <p class="text-slate-700 leading-relaxed">
+                これにより、混合気体（乾燥空気など）に対する状態方程式が導かれます。
+            </p>
+
+            <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100 text-center my-4">
+                <p class="text-xl font-bold text-slate-800 my-1">
+                    $$p\alpha = \overline{R}T$$
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 4: 乾燥空気の平均分子量 Md と Rd の算出 -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">4. 乾燥空気の平均分子量 ($M_d$) と比気体定数 ($R_d$) の算出</h2>
+
+            <p class="mb-4 leading-relaxed text-slate-700">
+                大気の主要成分（窒素、酸素、アルゴンなど）の質量比を用いて、乾燥空気の平均分子量 $M_d$ を計算します。
+            </p>
+
+            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200 text-center my-4">
+                <p class="text-xl font-bold text-slate-800 my-2">
+                    $$M_d = \frac{1}{\frac{0.755}{28} + \frac{0.231}{32} + \frac{0.013}{40}} = 28.96$$
+                </p>
+            </div>
+
+            <p class="mb-4 leading-relaxed text-slate-700">
+                求めた平均分子量 $M_d$ と普遍気体定数 $R^*$ を用いることで、$1\,\mathrm{kg}$ の乾燥空気に対する比気体定数 $R_d$ が算出されます。
+            </p>
+
+            <div class="bg-emerald-50/60 p-5 rounded-lg border border-emerald-200 text-center my-4 space-y-3">
+                <p class="text-2xl font-bold text-emerald-900 my-1">
+                    $$R_d = \frac{R^*}{M_d} = 287\,\mathrm{J\,K^{-1}\,kg^{-1}}$$
+                </p>
+            </div>
+
+            <p class="text-slate-700 text-sm leading-relaxed">
+                この $R_d \approx 287\,\mathrm{J\,kg^{-1}\,K^{-1}}$ は、気象学における静水圧平衡、海面補正、断熱変化、温位の計算など、すべての基礎となる重要な定数です。
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center text-xs text-slate-400">
+        <p>気象学基礎ノート - 気体定数と比気体定数の導出解説</p>
+    </footer>
+
+</body>
+</html>

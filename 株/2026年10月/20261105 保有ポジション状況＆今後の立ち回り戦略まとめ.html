@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保有ポジション評価損益・今後の立ち回り方針まとめ</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background-color: #f7fafc;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #1a365d;
+            border-bottom: 3px solid #2b6cb0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        .summary-card {
+            background-color: #ebf8ff;
+            border-left: 5px solid #3182ce;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .summary-item {
+            background: #ffffff;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+        .summary-item .label {
+            font-size: 13px;
+            color: #4a5568;
+            margin-bottom: 4px;
+        }
+        .summary-item .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        .summary-item .value.negative {
+            color: #e53e3e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #2b6cb0;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+        .num-col {
+            text-align: right;
+        }
+        .loss {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+        .section-title {
+            color: #2c5282;
+            border-left: 4px solid #2b6cb0;
+            padding-left: 10px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .stock-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a202c;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .badge-hold { background-color: #319795; }
+        .badge-watch { background-color: #dd6b20; }
+        .badge-check { background-color: #3182ce; }
+        .footer-note {
+            font-size: 13px;
+            color: #4a5568;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            margin-top: 30px;
+            background-color: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            padding: 15px 20px;
+            border-radius: 4px;
+        }
+        .footer-note ul {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+        }
+        .footer-note li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 保有ポジション状況＆今後の立ち回り戦略まとめ</h1>
+
+    <!-- 資産サマリー -->
+    <div class="summary-card">
+        <div class="summary-grid">
+            <div class="summary-item">
+                <div class="label">投資原価（買付総額）</div>
+                <div class="value">5,285,700 円</div>
+            </div>
+            <div class="summary-item">
+                <div class="label">現在の評価額</div>
+                <div class="value">4,943,450 円</div>
+            </div>
+            <div class="summary-item">
+                <div class="label">評価損益合計</div>
+                <div class="value negative">-342,250 円</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ポジション一覧テーブル -->
+    <div class="section-title">📈 保有銘柄のポジション一覧（2026年11月5日時点）</div>
+    <table>
+        <thead>
+            <tr>
+                <th>コード / 銘柄名</th>
+                <th class="num-col">保有株数</th>
+                <th class="num-col">取得単価</th>
+                <th class="num-col">現在値</th>
+                <th class="num-col">評価損益</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>5801 古河電気工業</strong></td>
+                <td class="num-col">500 株</td>
+                <td class="num-col">2,500.0 円</td>
+                <td class="num-col">2,143.5 円</td>
+                <td class="num-col loss">-178,250 円</td>
+            </tr>
+            <tr>
+                <td><strong>5802 住友電気工業</strong></td>
+                <td class="num-col">900 株</td>
+                <td class="num-col">1,497.0 円</td>
+                <td class="num-col">1,431.0 円</td>
+                <td class="num-col loss">-59,400 円</td>
+            </tr>
+            <tr>
+                <td><strong>6762 TDK</strong></td>
+                <td class="num-col">200 株</td>
+                <td class="num-col">2,416.0 円</td>
+                <td class="num-col">2,252.0 円</td>
+                <td class="num-col loss">-32,800 円</td>
+            </tr>
+            <tr>
+                <td><strong>6963 ローム</strong></td>
+                <td class="num-col">100 株</td>
+                <td class="num-col">3,250.0 円</td>
+                <td class="num-col">3,246.0 円</td>
+                <td class="num-col loss">-400 円</td>
+            </tr>
+            <tr>
+                <td><strong>9984 ソフトバンクグループ</strong></td>
+                <td class="num-col">300 株</td>
+                <td class="num-col">4,218.0 円</td>
+                <td class="num-col">3,980.0 円</td>
+                <td class="num-col loss">-71,400 円</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 各銘柄の立ち回り方針 -->
+    <div class="section-title">🛠️ 各銘柄の現状分析と今後の具体的な立ち回り方針</div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="stock-name">1. ローム (6963)</span>
+            <span class="badge badge-check">11/5引け後 決算通過</span>
+        </div>
+        <p><strong>現状・方針：</strong> 取得単価3,250円に対し、現在値3,246円とほぼ買値付近を維持。本日15:30発表の決算では上期営業利益が前年比2.3倍となり、通期経常利益も47％上方修正されました。</p>
+        <p><strong>アクション：</strong> 悪材料出尽くしおよび業績底打ちによる買戻しの動きを見極めつつ、安易な追撃買いは避け基本ホールドを継続します。</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="stock-name">2. 住友電気工業 (5802) & TDK (6762)</span>
+            <span class="badge badge-hold">現物ホールド継続</span>
+        </div>
+        <p><strong>現状・方針：</strong> 相場全体の地合い悪化に伴う連れ安ですが、両社ともにすでに「過去最高益への上方修正＋増配」を発表済みであり、業績の土台（ファンダメンタルズ）は非常に強固です。</p>
+        <p><strong>アクション：</strong> 一時的な連れ安に焦って投げ売りする必要はありません。現物保有のためじっくり株価の再評価を待ちます。金曜日時点で未約定の予定株数があれば、成行等で揃えて土台を完成させます。</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="stock-name">3. 古河電気工業 (5801)</span>
+            <span class="badge badge-watch">11/9 決算跨ぎ注意</span>
+        </div>
+        <p><strong>現状・方針：</strong> 信用買い残の重さもあり、含み損（-17.8万円）が大きくなっている状況です。11月9日（月）に運命の決算発表を控えています。</p>
+        <p><strong>アクション：</strong> 決算前の乱高下で焦ってナンピン（買い増し）を行うのは厳禁です。9日の決算内容と翌10日（火）の市場の反応を確認してから、手元の防衛キャッシュを活用する「後出しジャンケン」の立ち回りを徹底します。</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="stock-name">4. ソフトバンクグループ (9984)</span>
+            <span class="badge badge-hold">地合いの落ち着き待ち</span>
+        </div>
+        <p><strong>現状・方針：</strong> 取得単価4,218円に対し現在値3,980円。日経平均や米ハイテク株全体の調整局面の影響をダイレクトに受けています。</p>
+        <p><strong>アクション：</strong> 全体相場のボラティリティに左右されやすい大型銘柄です。他銘柄の決算通過や市場全体の地合い好転を落ち着いて待ちます。</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="stock-name">5. ペプチドリーム (4587)</span>
+            <span class="badge badge-watch">11/11 決算まで待機</span>
+        </div>
+        <p><strong>現状・方針：</strong> 現在は連日株価を観察されている段階です。11月11日（水）に決算発表を控えています。</p>
+        <p><strong>アクション：</strong> 焦って買いに行かず、決算直前〜通過後のタイミングまで低めの指値・観察を継続してください。</p>
+    </div>
+
+    <!-- 全体運用鉄則 -->
+    <div class="footer-note">
+        <strong>💡 運用上の全体アドバイス</strong>
+        <ul>
+            <li><strong>現物取引の安心感：</strong> すべて現物取引ですので、追証のリスクはありません。急落時の投げ売りを避け、じっくり構えることが大切です。</li>
+            <li><strong>防衛キャッシュの維持：</strong> 手元に残されたキャッシュ（約46万円）は、11月第2週の決算ラッシュを通過した後の「後出しジャンケン」用として温存してください。</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

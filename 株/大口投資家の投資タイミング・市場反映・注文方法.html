@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大口投資家の投資タイミング・市場反映・注文方法</title>
+  <style>
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f8f9fa;
+    }
+    h1 {
+      text-align: center;
+      color: #1a365d;
+      border-bottom: 3px solid #3182ce;
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+    }
+    h2 {
+      color: #2b6cb0;
+      border-left: 5px solid #3182ce;
+      padding-left: 12px;
+      margin-top: 40px;
+      margin-bottom: 15px;
+    }
+    h3 {
+      color: #1a365d;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.15em;
+    }
+    .table-container {
+      overflow-x: auto;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    th {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      font-weight: bold;
+      width: 22%;
+    }
+    th.col-listed {
+      background-color: #2b6cb0;
+      width: 44%;
+    }
+    th.col-unlisted {
+      background-color: #2f855a;
+      width: 34%;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .highlight {
+      font-weight: bold;
+      color: #1a365d;
+      background-color: #ebf8ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .highlight-green {
+      font-weight: bold;
+      color: #22543d;
+      background-color: #f0fff4;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 15px;
+      margin-bottom: 30px;
+    }
+    .card {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid #3182ce;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.95em;
+      color: #4a5568;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8em;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #edf2f7;
+      color: #2d3748;
+      margin-bottom: 8px;
+    }
+    ul {
+      margin: 8px 0 0 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>大口投資家の投資タイミング・反映・注文方法</h1>
+
+  <h2>1. 上場株 vs 未上場株の比較一覧</h2>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th class="col-listed">上場株への投資<br>（資産運用会社・機関投資家）</th>
+          <th class="col-unlisted">未上場株への投資<br>（ベンチャーキャピタル・PEファンド）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>何時ごろ投資（発注）するか？</strong></td>
+          <td>
+            東証の取引時間内（<strong>9:00〜11:30 / 12:30〜15:30</strong>）<br>
+            <ul>
+              <li><span class="highlight">15:30（大引け）付近</span>：終値に合わせるインデックスファンドの注文が集中。</li>
+              <li><span class="highlight">9:00（寄り付き）付近</span>：前夜のニュースや米国市場を受けた注文が集中。</li>
+              <li><span class="highlight">日中（時間分散）</span>：AIで数分〜数時間おきに小口分割して発注。</li>
+            </ul>
+          </td>
+          <td>
+            <span class="highlight-green">平日の日中（営業時間内）</span><br>
+            証券取引所の時間とは無関係に、投資契約の締結および銀行振込による払い込みを実施。
+          </td>
+        </tr>
+        <tr>
+          <td><strong>何時ごろ市場に反映されるか？</strong></td>
+          <td>
+            <ul>
+              <li><strong>株価・出来高への反映：</strong>注文から<span class="highlight">数ミリ秒〜数秒以内</span>にリアルタイムで反映。</li>
+              <li><strong>「誰が買ったか」の公表：</strong>5%超の保有で<strong>5営業日以内</strong>（大量保有報告書）、米国大口は四半期末から<strong>45日以内</strong>に公開。</li>
+            </ul>
+          </td>
+          <td>
+            <span class="highlight-green">日々の株式市場には反映されない</span><br>
+            投資先企業が成長し、<strong>新規株式公開（IPO）を果たした日の朝（9:00以降）</strong>に初めて市場価格がつく。
+          </td>
+        </tr>
+        <tr>
+          <td><strong>注文方法は「成行」か？</strong></td>
+          <td>
+            原則として<strong>単純な「成行」は使わない</strong>（自らの巨額注文で株価を暴騰させないため）。<br>
+            代わりに「引け成行」「アルゴリズム注文」「立会外取引」などを駆使する。
+          </td>
+          <td>
+            <strong>成行・指値の概念はない</strong><br>
+            VCとスタートアップ経営陣が将来性をもとに話し合い、<strong>1株あたりの価格を直接合意</strong>して契約。
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. 機関投資家が使う主な注文方法（上場株）</h2>
+  <div class="card-grid">
+    <div class="card">
+      <span class="badge">手法① インデックス運用で多用</span>
+      <h3>引け成行（ひけなりゆき）</h3>
+      <p>取引終了時刻（東証は15:30）の「終値」で必ず約定させる注文方法です。日経平均やS&P500などの指数に運用成績をぴったり合わせるために使われます。</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">手法② AIによる自動分割</span>
+      <h3>アルゴリズム注文（VWAPなど）</h3>
+      <p>その日の平均売買価格（VWAP）に近づけるため、コンピュータが板（注文状況）を監視しながら「指値」と「成行」を自動で組み合わせて少しずつ発注します。</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">手法③ 市場価格を動かさない</span>
+      <h3>立会外取引（ダークプール等）</h3>
+      <p>通常の証券取引所（立会市場）を通さず、証券会社を介して他の大口投資家と直接、事前に決めた価格で売買する手法です。株価への急激な影響を防ぎます。</p>
+    </div>
+  </div>
+
+</body>
+</html>

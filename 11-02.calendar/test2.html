@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=shift_jis">
+</head>
+<body>
+
+	<script type="text/javascript">try{
+	//-------------------------------------------------------------------------
+	//
+	//	名称	ユリウス日算出
+	//	書式	julianday (西暦年) (月<1-12>) (日<1-31>)
+	//	機能	year年month月day日の正午から始まるユリウス日(Julian Day Number)
+	//			を返します。負は紀元前を表します。
+	//
+	//-------------------------------------------------------------------------
+	julianday = function (year, month, day) {
+		if(jyear == 0){
+			alert("Calendar.time.julianday : error : parameter #1 year="+ year);
+			return (-2147483647);
+		}
+		var	jyear=year;
+		if(jyear < 0)	{++jyear;}
+		jyear = parseInt(jyear);
+		var	jm;
+		if(month > 2)	{jm=month+1;}
+		else			{--jyear;jm = month + 13;}
+
+		var	IGREG = (15+31*(10+12*1582));
+		var	jul = Math.floor(365.25 * jyear)
+				 + Math.floor(30.6001 * jm) + parseInt(day) + 1720995;
+		if(day + 31 * (month + 12 * year) >= IGREG){
+			var ja = Math.floor(0.01 * jyear);
+			jul = jul + 2 - ja + Math.floor(0.25 * ja);
+		}
+		return jul;
+	}
+	//-------------------------------------------------------------------------
+	//
+	//	名称	西暦年月日.時分秒 → ユリウス日(Julian Day Number)
+	//	書式	YMDT2JD (西暦年)  (月<1-12>) (日<1-31>) (時<0-23>) (分<0-59>) (秒<0-59>)
+	//	機能	年月日、時分秒（世界時）からユリウス日（JD）を計算します。
+	//			この関数では、グレゴリオ暦法による年月日から求めるものです。
+	//			ユリウス暦法による年月日から求める場合には使用できません。
+	//
+	//-------------------------------------------------------------------------
+	YMDT2JD = function (year,month,day,hour,min,sec){
+	
+		if ( hour == undefined  )	hour=0;
+		if ( min == undefined  )	min=0;
+		if ( sec == undefined  )	sec=0;
+
+		if( month < 3.0 ){
+			year -= 1.0;
+			month += 12.0;
+		}
+
+	var	jd  = Math.floor( 365.25 * year );
+		jd += Math.floor( year / 400.0 );
+		jd -= Math.floor( year / 100.0 );
+		jd += Math.floor( 30.59 * ( month-2.0 ) );
+		jd += 1721088;
+		jd += day;
+
+	var	t  = sec / 3600.0;
+		t += min /60.0;
+		t += hour;
+		t  = t / 24.0;
+
+		jd += t;
+
+		return( jd );
+	}
+	}catch(e){alert(e);}
+	</script>
+
+	<script type="text/javascript">try{
+		var	today = new Date();
+		today.setDate(today.getDate()-1);
+		for(var ii=0;ii<100;ii++) {
+			var	ud1=julianday(today.getFullYear(),today.getMonth()+1,today.getDate());
+			document.write("julianday()="+ud1+"　");
+				ud2=YMDT2JD(today.getFullYear(),today.getMonth()+1,today.getDate());
+			document.write("YMDT2JD()="+ud2+"　");
+			if(ud1 == ud2 )	flg="●";
+			else			flg=ud2-ud1;
+			document.write(" "+flg+"<br/>");
+			today.setDate(today.getDate()+1);
+		}
+		document.write("<br/>");
+	}catch(e){alert(e);}
+	</script>
+</body>
+</html>

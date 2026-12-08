@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エンタルピー（Enthalpy）の解説</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <header class="mb-10 text-center border-b pb-6 border-slate-200">
+        <h1 class="text-3xl sm:text-4xl font-bold text-slate-800 mb-2">エンタルピー（Enthalpy）の解説</h1>
+        <p class="text-slate-600 text-sm sm:text-base">熱力学・化学・気象学における定義と意義の整理</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="space-y-8">
+
+        <!-- Section 1: 定義 -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">1. エンタルピーとは？（定義）</h2>
+            
+            <p class="mb-4 leading-relaxed text-slate-700">
+                <strong>エンタルピー（記号：$H$）</strong>は、熱力学における状態量のひとつで、<strong>「物質が持つ内部エネルギー」に「空間を押し広げるために必要なエネルギー（圧力×体積）」を加えた物理量</strong>です。
+            </p>
+
+            <div class="bg-blue-50/50 p-4 rounded-lg my-6 border border-blue-100 text-center">
+                <p class="text-2xl font-bold text-slate-800 my-1">
+                    $$H = U + P V$$
+                </p>
+                <div class="text-xs text-slate-500 border-t border-blue-200/60 pt-2 mt-2">
+                    （単位質量あたり：$h = u + P \alpha$）
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-sm space-y-2">
+                <p>• $H$ ： エンタルピー $[\mathrm{J}]$（または比エンタルピー $h \ [\mathrm{J/kg}]$）</p>
+                <p>• $U$ ： 内部エネルギー $[\mathrm{J}]$（熱運動や分子間力によるエネルギー）</p>
+                <p>• $P$ ： 圧力 $[\mathrm{Pa}]$</p>
+                <p>• $V$ ： 体積 $[\mathrm{m^3}]$（比容 $\alpha = \frac{1}{\rho} \ [\mathrm{m^3/kg}]$）</p>
+            </div>
+        </section>
+
+        <!-- Section 2: なぜエンタルピーを使うのか -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">2. なぜエンタルピーを使うのか？（直感的理解）</h2>
+
+            <p class="mb-4 leading-relaxed text-slate-700">
+                大気中での変化や実験室での反応の多くは、大気圧（一定の圧力）のもとで進行します。**定圧条件（$P = \text{一定}$）**では、系に熱を加えると膨張して外部に仕事をします。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 text-sm">
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-2 border-b pb-1">定積（体積が一定）の場合</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        外部への仕事（$P \Delta V$）がないため、加えた熱量はすべて内部エネルギーの増加に使われます。
+                    </p>
+                    <p class="text-center font-bold text-slate-800 mt-3">
+                        $$Q_v = \Delta U$$
+                    </p>
+                </div>
+                <div class="bg-amber-50/60 p-4 rounded-lg border border-amber-200">
+                    <h3 class="font-bold text-amber-900 mb-2 border-b border-amber-200 pb-1">定圧（圧力が一定）の場合</h3>
+                    <p class="text-slate-700 leading-relaxed">
+                        加えた熱量は「内部エネルギーの増加」と「外部へ押し広げる仕事」の両方に使われます。この合計値が**エンタルピーの変化量**となります。
+                    </p>
+                    <p class="text-center font-bold text-amber-900 mt-3">
+                        $$Q_p = \Delta H$$
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-slate-700 leading-relaxed">
+                つまり、**「定圧下でやり取りされる熱量そのもの」**をシンプルに扱うために導入されたのがエンタルピーです。
+            </p>
+        </section>
+
+        <!-- Section 3: 理想気体のエンタルピー -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">3. 理想気体とエンタルピー</h2>
+
+            <p class="mb-4 leading-relaxed text-slate-700">
+                理想気体では、状態方程式 $P \alpha = R_{gas} T$ が成り立つため、比エンタルピー $h$ は**絶対温度 $T$ のみに依存**します。
+            </p>
+
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center my-4">
+                <p class="text-xl font-bold text-slate-800">
+                    $$dh = C_p dT$$
+                </p>
+                <p class="text-xs text-slate-500 mt-2">
+                    （$C_p$：定圧比熱、$T$：絶対温度）
+                </p>
+            </div>
+
+            <p class="text-slate-700 leading-relaxed text-sm">
+                定圧下で温度が $1\,\mathrm{K}$ 上昇したときに必要な熱量が定圧比熱 $C_p$ であり、温度変化とエンタルピー変化が直結していることを示します。
+            </p>
+        </section>
+
+        <!-- Section 4: 応用分野 -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4 border-l-4 border-blue-600 pl-3">4. 主な応用分野</h2>
+
+            <div class="space-y-4 text-sm sm:text-base">
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-1">① 化学反応熱（反応エンタルピー）</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        定圧下での化学反応において、発熱反応では $\Delta H < 0$（系から熱を放出）、吸熱反応では $\Delta H > 0$（周囲から熱を吸収）となります。
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-1">② 潜熱（相変化）</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        水が水蒸気に蒸発する際に必要な「蒸発熱」は、一定圧力下でのエンタルピー変化（蒸発エンタルピー）そのものです。
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-1">③ 気象学・空調工学（湿潤空気）</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        大気中や空調設備内の空気が持つ総熱量を評価する際、乾き空気の熱（顕熱）と水蒸気の持つ熱（潜熱）を合わせた湿潤空気の比エンタルピーが用いられます。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center text-xs text-slate-400">
+        <p>熱力学・気象学基礎ノート - エンタルピーの解説</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript" charset="utf-8" src="../../library/fileLoad/httpRequest.js"></script>
+	<script type="text/javascript" charset="utf-8" src="XlstHtmlclass.js"></script>
+	<script type="text/javascript" charset="utf-8" src="XlstHtmlproc.js"></script>
+
+</head>
+<body>
+
+	<h2>『山』が含まれる value-of select</h2>
+	<div id="div_A"></div>
+	<script laguage="JavaScript">
+		window.addEventListener('load', function() {
+			var	xsltpp = new XlstHtml.proc("prefectures.xml", "prefectures1.xsl");
+			xsltpp.done(function() {
+				this.parameter("search_key", "山");
+				this.disp(document.getElementById("div_A"));
+				console.log(JSON.stringify(this.xml.children[0].innerHTML));
+			}.bind(xsltpp));
+		});
+	</script>
+
+	<br/>
+
+	<h2>すべての select="name"</h2>
+	<div id="div_B"></div>
+	<script laguage="JavaScript">
+		window.addEventListener('load', function() {
+			var	xsltpp = new XlstHtml.proc("prefectures.xml", "prefectures2.xsl");
+			xsltpp.done(function() {
+				this.disp(document.getElementById("div_B"));
+				console.log(JSON.stringify(this.xml.children[0].innerHTML));
+			}.bind(xsltpp));
+		});
+	</script>
+
+</body>
+</html>

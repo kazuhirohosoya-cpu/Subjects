@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>自動運転ソフトウェアプラットフォーム比較</title>
+<style>
+    body {
+        font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+    .table-container {
+        overflow-x: auto;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        margin-top: 20px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        background-color: #fff;
+    }
+    th {
+        background-color: #1e293b;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 14px 16px;
+        white-space: nowrap;
+    }
+    td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 14px;
+        vertical-align: top;
+    }
+    tr:last-child td {
+        border-bottom: none;
+    }
+    tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+    .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+    .badge-open {
+        background-color: #dcfce7;
+        color: #14532d;
+    }
+    .badge-semi {
+        background-color: #fef9c3;
+        color: #713f12;
+    }
+    .badge-close {
+        background-color: #fee2e2;
+        color: #991b1b;
+    }
+    .software-name {
+        font-weight: bold;
+        color: #1e40af;
+        font-size: 15px;
+    }
+</style>
+</head>
+<body>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ソフト名</th>
+                <th>主な開発元 / 提供企業</th>
+                <th>ライセンス形態</th>
+                <th>主なターゲット</th>
+                <th>世界シェア / 売上・規模感</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="software-name">Autoware</td>
+                <td><strong>ティアフォー</strong><br>The Autoware Foundation (AWF)</td>
+                <td><span class="badge badge-open">完全オープンソース</span><br>(Apache 2.0)</td>
+                <td>自動運転バス、シャトル、配送ロボット、工場内搬送(AGV)、大学・企業のインフラ研究開発</td>
+                <td><strong>研究・開発用で世界トップシェア</strong>。世界50社以上の主要企業（トヨタ、NVIDIA等）がアライアンスに参画し、エコシステムの規模は西側諸国で最大級。</td>
+            </tr>
+            <tr>
+                <td class="software-name">Apollo</td>
+                <td><strong>百度 (Baidu)</strong></td>
+                <td><span class="badge badge-semi">部分的オープンソース</span><br>(コアは無料、クラウドや地図は有料)</td>
+                <td>ロボタクシー、スマートシティ（都市型インフラ連動）、中国国内の量産車</td>
+                <td><strong>商業運行実績（ロボタクシー）で世界最大規模</strong>。中国国内の自動運転シェアの大半を握る。関連売上は百度のクラウド・AI事業（年間数千億円規模）の一部に含まれる。</td>
+            </tr>
+            <tr>
+                <td class="software-name">openpilot</td>
+                <td><strong>comma.ai</strong></td>
+                <td><span class="badge badge-open">完全オープンソース</span><br>(MITライセンス)</td>
+                <td>一般の市販車（トヨタ、ホンダ、ヒョンデ等）への後付け高度運転支援システム（L2）</td>
+                <td><strong>「後付け個人向け」市場で圧倒的シェア（実質独占）</strong>。世界で数万人のガジェット・自動車ファンが日常利用。ハードウェア販売（端末1台約15〜20万円）が主な売上。</td>
+            </tr>
+            <tr>
+                <td class="software-name">DRIVE OS /<br>DriveWorks</td>
+                <td><strong>NVIDIA</strong></td>
+                <td><span class="badge badge-close">商用プロプライエタリ</span><br>(独自の有料ライセンス)</td>
+                <td>大手自動車メーカー（メルセデス・ベンツ、ジャガー等）、次世代EVメーカーの量産車</td>
+                <td><strong>量産車向け高性能自動運転チップ（半導体）市場で世界シェア首位</strong>。ソフトウェアは同社半導体「DRIVE Orin/Thor」とセットで提供され、自動車部門の売上は年間10億ドル（約1500億円）を超える規模。</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<!-- 各ソフトウェアの詳細特徴セクション（ここから先ほどのHTMLの </div> の後ろに追加してください） -->
+<style>
+    .features-container {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+    .feature-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+    .card-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 0;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #e2e8f0;
+    }
+    .title-autoware { color: #1e40af; border-bottom-color: #1e40af; }
+    .title-apollo { color: #ea580c; border-bottom-color: #ea580c; }
+    .title-openpilot { color: #16a34a; border-bottom-color: #16a34a; }
+    .title-nvidia { color: #4d7c0f; border-bottom-color: #4d7c0f; }
+    
+    .card-tagline {
+        font-size: 13px;
+        font-weight: bold;
+        color: #64748b;
+        margin-bottom: 12px;
+    }
+    .feature-list {
+        padding-left: 18px;
+        margin: 0;
+    }
+    .feature-list li {
+        font-size: 13.5px;
+        margin-bottom: 8px;
+        color: #475569;
+    }
+    .feature-list strong {
+        color: #1e293b;
+    }
+</style>
+
+<div class="features-container">
+    <!-- Autoware -->
+    <div class="feature-card">
+        <h3 class="card-title title-autoware">🇯🇵 Autoware</h3>
+        <div class="card-tagline">自動運転の民主化を目指す万能インフラ</div>
+        <ul class="feature-list">
+            <li><strong>完全オープン：</strong> 誰でも無料で使えるため、西側諸国のアライアンス規模は最大級。</li>
+            <li><strong>高い汎用性：</strong> バス、乗用車、工場内ロボット（AGV）、草刈り機まであらゆる動くモノに対応。</li>
+            <li><strong>コミュニティ主導：</strong> 世界の天才エンジニアや大学、大手メーカー（トヨタ等）が共同で育成。</li>
+        </ul>
+    </div>
+
+    <!-- Apollo -->
+    <div class="feature-card">
+        <h3 class="card-title title-apollo">🇨🇳 Apollo</h3>
+        <div class="card-tagline">中国の国家規模で走る巨大ロボタクシーOS</div>
+        <ul class="feature-list">
+            <li><strong>圧倒的な現場データ：</strong> 武漢や北京などで数千台の無人タクシーを日常運行し、実績トップクラス。</li>
+            <li><strong>スマートシティ連動：</strong> 車単体だけでなく、道路側のカメラや信号機と通信（V2X）して走る。</li>
+            <li><strong>百度のエコシステム：</strong> コア機能は無料だが、有料の百度クラウドや地図データと密接に連携。</li>
+        </ul>
+    </div>
+
+    <!-- openpilot -->
+    <div class="feature-card">
+        <h3 class="card-title title-openpilot">🇺🇸 openpilot</h3>
+        <div class="card-tagline">愛車をスマホ感覚でテスラ化する後付けキット</div>
+        <ul class="feature-list">
+            <li><strong>個人ユーザー向け：</strong> メーカーではなく一般人がターゲット。市販車に後付けして使用。</li>
+            <li><strong>驚異のコストパフォーマンス：</strong> 数十万円のカメラ端末を設置するだけで、高度な手放し運転を実現。</li>
+            <li><strong>ガジェット界で熱狂的人気：</strong> ハッカー発のソフトとして世界中のファンが日常のドライブで愛用。</li>
+        </ul>
+    </div>
+
+    <!-- DRIVE OS -->
+    <div class="feature-card">
+        <h3 class="card-title title-nvidia">🖥️ DRIVE OS</h3>
+        <div class="card-tagline">半導体王者が提供する高級量産車向けの頭脳</div>
+        <ul class="feature-list">
+            <li><strong>圧倒的な計算力：</strong> NVIDIAの超高性能AIチップのパワーを100%引き出すための専用設計。</li>
+            <li><strong>高級車ブランドが採用：</strong> メルセデス・ベンツやジャガー等の「自社専用AI」の高級な土台。</li>
+            <li><strong>高い信頼性と安全性：</strong> 命に関わる自動車基準の厳しい安全認証をクリアしたプレミアムソフト。</li>
+        </ul>
+    </div>
+</div>
+<!-- 各ソフトウェアの詳細特徴セクション（ここまで） -->
+
+
+
+</body>
+</html>

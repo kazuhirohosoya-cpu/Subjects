@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飽和水蒸気圧・飽和水蒸気量・湿度の計算方法</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax Configuration & Script -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-700 via-indigo-800 to-teal-800 text-white rounded-2xl p-6 sm:p-10 shadow-xl mb-10">
+        <div class="inline-block bg-blue-500/30 text-blue-100 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-3 backdrop-blur-sm">
+            気象学・大気熱力学 計算ガイド
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            飽和水蒸気圧・飽和水蒸気量・湿度の計算方法
+        </h1>
+        <p class="mt-3 text-blue-100 text-sm sm:text-base leading-relaxed">
+            気温による飽和水蒸気圧の算出から、飽和水蒸気密度・飽和混合比、実際の水蒸気圧や相対湿度を求める手順と具体例を体系的に整理します。
+        </p>
+    </header>
+
+    <main class="space-y-8">
+
+        <!-- Section 1: 飽和水蒸気圧の計算方法 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold">1</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">飽和水蒸気圧（$e_s$）の計算方法</h2>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                <strong>飽和水蒸気圧（$e_s$）</strong>は、空気が水蒸気で飽和したときに水蒸気が及ぼす分圧であり、温度のみに依存して急激に増加します（気温が約 $8^\circ\mathrm{C}$ 高くなるごとに約 $2$ 倍になる目安があります）[cite: 7]。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <h3 class="font-bold text-slate-800 text-sm">① 水面（$0^\circ\mathrm{C}$ 以上・過冷却水）の近似式</h3>
+                    <p class="text-sm font-bold text-slate-800 text-center my-2">
+                        $$e_s(t) \approx 6.1078 \times 10^{\frac{7.5 t}{t + 237.3}}$$
+                    </p>
+                    <p class="text-xs text-slate-600">
+                        $t$：摂氏温度 [$^\circ\mathrm{C}$]、$e_s(t)$：飽和水蒸気圧 [$\mathrm{hPa}$]。
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <h3 class="font-bold text-slate-800 text-sm">② 氷面（$0^\circ\mathrm{C}$ 以下）の近似式</h3>
+                    <p class="text-sm font-bold text-slate-800 text-center my-2">
+                        $$e_{s,\text{ice}}(t) \approx 6.1078 \times 10^{\frac{9.5 t}{t + 265.5}}$$
+                    </p>
+                    <p class="text-xs text-slate-600">
+                        氷点下では過冷却水に対する飽和水蒸気圧の方が氷面に対するものより大きくなります[cite: 7]。
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-100 space-y-2">
+                <h3 class="font-bold text-blue-900 text-sm">③ 熱力学的な関係式（クラウジウス・クラペイロンの式）</h3>
+                <p class="text-sm font-bold text-slate-800 text-center my-2">
+                    $$\frac{de_s}{dT} = \frac{L_v e_s}{T (\alpha_v - \alpha_l)} \approx \frac{L_v e_s}{R_v T^2}$$
+                </p>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    $T$：絶対温度 [$\mathrm{K}$]、$L_v$：蒸発熱（潜熱）、$\alpha_v, \alpha_l$：気体・液体の比容、$R_v$：水蒸気の気体定数（約 $461.5\,\mathrm{J\,kg^{-1}\,K^{-1}}$）[cite: 7]。
+                </p>
+            </div>
+
+            <!-- 計算手順と代表値 -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-xs sm:text-sm text-slate-700">
+                <p class="font-bold text-slate-800">【計算手順と代表的な気温の目安】</p>
+                <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                    <li>摂氏温度 $t$ [$^\circ\mathrm{C}$] を指数部分に代入し、$\frac{7.5t}{t + 237.3}$ を計算する。</li>
+                    <li>$10$ の累乗を求め、$6.1078$ を掛けて [$\mathrm{hPa}$] を得る。</li>
+                </ol>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 font-mono text-xs text-center">
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-500">0℃</span>
+                        <strong class="text-blue-700">約 6.1 hPa</strong>
+                    </div>
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-500">10℃</span>
+                        <strong class="text-blue-700">約 12.3 hPa</strong>
+                    </div>
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-500">20℃</span>
+                        <strong class="text-blue-700">約 23.4 hPa</strong>
+                    </div>
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-500">30℃</span>
+                        <strong class="text-blue-700">約 42.4 hPa</strong>
+                    </div>
+                    <div class="bg-white p-2 rounded border border-slate-200">
+                        <span class="block text-slate-500">50℃</span>
+                        <strong class="text-blue-700">約 123.3 hPa</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 飽和水蒸気量の計算方法 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-bold">2</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">飽和水蒸気量の計算方法</h2>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                <strong>飽和水蒸気量</strong>は、単位体積あたりの最大水蒸気質量である<strong>飽和水蒸気密度（$\rho_{vs}$）</strong>と、乾燥空気の質量を基準とする<strong>飽和混合比（$w_s$）</strong>の2つで計算するのが一般的です[cite: 7]。
+            </p>
+
+            <!-- 飽和水蒸気密度 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                <h3 class="font-bold text-slate-800 text-base">① 飽和水蒸気密度（$\rho_{vs}$）[$\mathrm{kg\,m^{-3}}$ / $\mathrm{g\,m^{-3}}$]</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    水蒸気の理想気体の状態方程式 $e_s = \rho_{vs} R_v T$ から求めます（$1\,\mathrm{hPa} = 100\,\mathrm{Pa}$、$T = t + 273.15\,\mathrm{K}$、$R_v \approx 461.5\,\mathrm{J\,kg^{-1}\,K^{-1}}$）[cite: 7]。
+                </p>
+                <p class="text-lg font-bold text-slate-800 text-center my-2">
+                    $$\rho_{vs} = \frac{e_s}{R_v T}$$
+                </p>
+                <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1">
+                    <p class="font-bold text-emerald-800">【計算例：$t = 20^\circ\mathrm{C}$ の場合】</p>
+                    <p>• $e_s \approx 23.37\,\mathrm{hPa} = 2,337\,\mathrm{Pa}$、$T = 293.15\,\mathrm{K}$[cite: 7]</p>
+                    <p>• $\rho_{vs} = \frac{2,337}{461.5 \times 293.15} \approx 0.01727\,\mathrm{kg\,m^{-3}} \approx \mathbf{17.3\,\mathrm{g\,m^{-3}}}$[cite: 7]</p>
+                </div>
+            </div>
+
+            <!-- 飽和混合比 -->
+            <div class="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100 space-y-3">
+                <h3 class="font-bold text-slate-800 text-base">② 飽和混合比（$w_s$）[$\mathrm{kg\,kg^{-1}}$ / $\mathrm{g\,kg^{-1}}$]</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    乾燥空気 $1\,\mathrm{kg}$ に対する飽和時の水蒸気質量は、全気圧 $p$ と飽和水蒸気圧 $e_s$ から計算します。凝結や蒸発がなければ気圧変化の影響を受けにくく、大気解析で重宝されます[cite: 7]。
+                </p>
+                <p class="text-lg font-bold text-slate-800 text-center my-2">
+                    $$w_s = \varepsilon \frac{e_s}{p - e_s} \approx 0.622 \frac{e_s}{p - e_s}$$
+                </p>
+                <p class="text-xs text-slate-500">
+                    ※ $\varepsilon = \frac{R_d}{R_v} \approx 0.622$（乾燥空気と水蒸気の気体定数比・分子量比）[cite: 7]。
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 3: 湿度の計算方法 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700 font-bold">3</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">湿度（相対湿度・水蒸気圧・混合比）の計算方法</h2>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                実際の空気中に含まれる水蒸気の量や湿り気の度合いは、<strong>実際の水蒸気圧 $e$</strong>、<strong>相対湿度 $RH$</strong>、および<strong>混合比 $w$</strong> によって表されます[cite: 7]。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <h3 class="font-bold text-slate-800 text-sm">① 相対湿度（$RH$）[%] の計算</h3>
+                    <p class="text-sm font-bold text-slate-800 text-center my-2">
+                        $$RH = \frac{e}{e_s} \times 100 \approx \frac{\rho_v}{\rho_{vs}} \times 100$$
+                    </p>
+                    <p class="text-xs text-slate-600">
+                        現在の水蒸気圧 $e$（または水蒸気密度 $\rho_v$）が、その温度での飽和水蒸気圧 $e_s$（または飽和水蒸気密度 $\rho_{vs}$）に対して何％であるかを示します[cite: 7]。
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <h3 class="font-bold text-slate-800 text-sm">② 実際の水蒸気圧（$e$）の計算</h3>
+                    <p class="text-sm font-bold text-slate-800 text-center my-2">
+                        $$e = e_s \times \frac{RH}{100}$$
+                    </p>
+                    <p class="text-xs text-slate-600">
+                        気温から求めた $e_s$ に相対湿度（小数表記）を掛けることで、空気中の実際の水蒸気分圧を求められます[cite: 7]。
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50/50 p-5 rounded-xl border border-indigo-100 space-y-3">
+                <h3 class="font-bold text-slate-800 text-base">③ 実際の水蒸気密度（$\rho_v$）と混合比（$w$）の計算</h3>
+                <p class="text-lg font-bold text-slate-800 text-center my-2">
+                    $$\rho_v = \frac{e}{R_v T}, \qquad w = \frac{\rho_v}{\rho_d} \approx 0.622 \frac{e}{p - e}$$
+                </p>
+                <div class="bg-white p-4 rounded-lg border border-indigo-100 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                    <p class="font-bold text-indigo-900">【計算例：$p = 1,000\,\mathrm{hPa}$、$t = 20^\circ\mathrm{C}$、$RH = 50\%$ の場合】</p>
+                    <p>• 飽和水蒸気圧 $e_s \approx 23.37\,\mathrm{hPa}$ より、実際の水蒸気圧 $e = 23.37 \times 0.5 \approx \mathbf{11.69\,\mathrm{hPa}}$（$1,169\,\mathrm{Pa}$）[cite: 7]</p>
+                    <p>• 水蒸気密度 $\rho_v = \frac{1,169}{461.5 \times 293.15} \approx 0.00864\,\mathrm{kg\,m^{-3}} \approx \mathbf{8.6\,\mathrm{g\,m^{-3}}}$[cite: 7]</p>
+                    <p>• 乾燥空気密度 $\rho_d \approx \frac{98,831}{287.05 \times 293.15} \approx \mathbf{1.17\,\mathrm{kg\,m^{-3}}}$、混合比 $w \approx \mathbf{7.3 \times 10^{-3}\,\mathrm{kg\,kg^{-1}}}$（約 $7.3\,\mathrm{g\,kg^{-1}}$）[cite: 7]</p>
+                </div>
+            </div>
+
+            <!-- まとめ表 -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-800">
+                            <th class="p-3 rounded-tl-lg">物理量</th>
+                            <th class="p-3">記号</th>
+                            <th class="p-3">主な計算式</th>
+                            <th class="p-3 rounded-tr-lg">特徴・依存要素</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-700">
+                        <tr>
+                            <td class="p-3 font-semibold">飽和水蒸気圧</td>
+                            <td class="p-3 font-mono">$e_s$</td>
+                            <td class="p-3 font-mono">$6.1078 \times 10^{\frac{7.5t}{t+237.3}}$</td>
+                            <td class="p-3">気温のみに依存（約 $8^\circ\mathrm{C}$ 上昇で約2倍）[cite: 7]</td>
+                        </tr>
+                        <tr class="bg-slate-50/60">
+                            <td class="p-3 font-semibold">飽和水蒸気密度</td>
+                            <td class="p-3 font-mono">$\rho_{vs}$</td>
+                            <td class="p-3 font-mono">$e_s / (R_v T)$</td>
+                            <td class="p-3">$1\,\mathrm{m}^3$ あたりの上限質量；膨張で減少[cite: 7]</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold">飽和混合比</td>
+                            <td class="p-3 font-mono">$w_s$</td>
+                            <td class="p-3 font-mono">$0.622 e_s / (p - e_s)$</td>
+                            <td class="p-3">乾燥空気 $1\,\mathrm{kg}$ あたり；気圧の影響を含む[cite: 7]</td>
+                        </tr>
+                        <tr class="bg-slate-50/60">
+                            <td class="p-3 font-semibold">相対湿度</td>
+                            <td class="p-3 font-mono">$RH$</td>
+                            <td class="p-3 font-mono">$(e / e_s) \times 100$</td>
+                            <td class="p-3">飽和に対する割合（%）[cite: 7]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 text-center text-xs text-slate-400">
+        <p>気象学基礎ノート - 飽和水蒸気圧・飽和水蒸気量・湿度の計算方法</p>
+    </footer>
+
+</body>
+</html>

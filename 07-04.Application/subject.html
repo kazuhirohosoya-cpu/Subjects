@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<title>Application</title>
+	<link rel="icon" href="favicon.png" type="image/png">
+    <style>
+		:root {
+			--theme-color: #207955;	/* 古代-青 */
+		}
+		body {
+			background-image: url('background.png');
+			background-position: center top;
+			background-attachment: fixed;
+			background-repeat: repeat;
+			margin: 0;
+			padding: 20px;
+			font-family: sans-serif;
+			color: #000;
+		}
+		.content {
+			margin: 0 auto;
+			background: rgba(255, 255, 255, 0.2);
+			padding: 20px 0;
+			border-radius: 4px;
+		}
+		.content-title {
+			color: var(--theme-color);
+			font-weight: bold;
+			letter-spacing: 0.2em;
+		}
+		.section-header {
+			background-color: var(--theme-color);
+			color: #fff;
+			padding: 5px 10px;
+			font-weight: bold;
+			margin-top: 20px;
+			margin-bottom: 10px;
+		}
+		ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			margin-left: 26px;
+		}
+		li {
+			margin-bottom: 8px;
+		}
+		a {
+			text-decoration: none;
+			color: #0000ee;
+			display: flex;
+			align-items: center;
+		}
+		a:visited {
+			color: #551a8b;
+		}
+		a:hover {
+			text-decoration: underline;
+		}
+		/* アイコンのスタイル */
+		.favicon {
+			width: 24px;
+			height: 24px;
+			margin-right: 10px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="content">
+		<span class="content-title">Application</span>
+		<div class="section-header">アプリ</div>
+        <ul>
+            <li><a href="https://www.wolframalpha.com/" target="_blank"><img src="https://www.wolframalpha.com/_next/static/images/favicon_b48d893b991ff67016124a4d51822e63.ico" class="favicon" alt="">WolframAlpha</a></li>
+            <li><a href="https://pdfmyurl.com/" target="_blank"><img src="https://cdn.pdfmyurl.com/android-icon-192x192.png" class="favicon" alt="">HTML to PDF Converter For Free</a></li>
+            <li><a href="https://www.microsoft.com/ja-jp/microsoft-365/free-office-online-for-the-web" target="_blank"><img src="https://www.microsoft.com/favicon.ico?v2" class="favicon" alt="">オンラインでファイルの共同作業 - Office Online</a></li>
+            <li><a href="https://www.microsoft.com/ja-jp/evalcenter/" target="_blank"><img src="https://www.microsoft.com/favicon.ico?v2" class="favicon" alt="">評価版 (無料)</a></li>
+        </ul>
+
+        <div class="section-header">補助tool</div>
+        <ul>
+            <li><a href="https://chrome.google.com/webstore/category/extensions?hl=ja" target="_blank"><img src="https://www.google.com/images/icons/product/chrome_web_store-32.png" class="favicon" alt="">Chrome ウェブストア - 拡張機能</a></li>
+            <li><a href="http://www.mozilla.org/ja/plugincheck/" target="_blank"><img src="http://www.mozilla.org/favicon.ico" class="favicon" alt="">Firefoxプラグインチェック</a></li>
+        </ul>
+
+        <div class="section-header">ディープラーニング（深層学習）</div>
+        <ul>
+            <li><a href="https://deepmind.google/research/alphago/" target="_blank"><img src="https://storage.googleapis.com/gdm-deepmind-com-prod-public/icons/google_deepmind_2x_96dp.png" class="favicon" alt="">AlphaGo  DeepMind</a></li>
+            <li><a href="https://www.sony.com/ja/SonyInfo/News/Press/201708/17-073/" target="_blank"><img src="https://www.sony.com/ja/favicon.ico" class="favicon" alt="">SONY ニュースリリース</a></li>
+        </ul>
+	</div>
+</body>
+</html>

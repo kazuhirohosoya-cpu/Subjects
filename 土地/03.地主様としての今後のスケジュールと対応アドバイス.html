@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地主様としての今後のスケジュールと対応アドバイス</title>
+    <style>
+        :root {
+            --primary-color: #1b365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #c53030;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-color: #2d3748;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 15mm 15mm 15mm 15mm;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            font-size: 10pt;
+        }
+
+        .container {
+            max-width: 180mm;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            color: var(--primary-color);
+            background-color: #ebf8ff;
+            padding: 6px 12px;
+            border-left: 4px solid var(--secondary-color);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin: 0 0 10px 0;
+        }
+
+        /* タイムラインスタイル */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            margin: 15px 0;
+            border-left: 2px solid var(--secondary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+
+        .timeline-item::before {
+            content: "●";
+            position: absolute;
+            left: -26px;
+            top: -2px;
+            color: var(--secondary-color);
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 0.95rem;
+        }
+
+        .timeline-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        /* チェックリストスタイル */
+        .checklist-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .checklist-table th, .checklist-table td {
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .checklist-table th {
+            background-color: #f7fafc;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* 注意点ボックス */
+        .advice-box {
+            background-color: #fffaf0;
+            border: 1px solid #feebc8;
+            border-left: 4px solid #dd6b20;
+            padding: 12px 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        .advice-box h3 {
+            color: #c05621;
+            margin-top: 0;
+        }
+
+        /* 画面表示と印刷の最適化 */
+        @media screen {
+            body {
+                background-color: #e2e8f0;
+            }
+        }
+
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>仙台市行政確認への対応スケジュール＆アドバイス</h1>
+
+    <h2>1. 全体スケジュール感（来庁日：令和8年10月13日）</h2>
+    
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-date">【フェーズ 1】 令和8年 9月中旬〜下旬（直ちに着手）</div>
+            <div class="timeline-title">借主への連絡・事前確認・資料準備</div>
+            <p>・作成した依頼書面を借主へ送付（または持参・連絡）。<br>
+               ・土地上の設置物（倉庫・プレハブ等）の用途・経緯・設置許可の有無を確認。<br>
+               ・10月13日(火)の市役所面談への同行依頼を行う。</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-date">【フェーズ 2】 令和8年 10月上旬まで</div>
+            <div class="timeline-title">持参資料の整理 ＆ 必要に応じた日程調整</div>
+            <p>・地主様手元の資料（契約書・登記簿等）と借主側の資料（図面・許可書等）の確認。<br>
+               ・※借主が10/13に出席できない場合は、事前に仙台市（開発調整課）へ電話し日程調整を行う。</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-date">【フェーズ 3】 令和8年 10月13日(火) 10:00</div>
+            <div class="timeline-title">仙台市役所での面談（来庁）</div>
+            <p>・場所：オンワード樫山仙台ビル7階（開発調整課）<br>
+               ・借主と同席し、現地の状況・用途・経緯を説明。<br>
+               ・市の見解（是正が必要か、追認手続が可能か等）を聞き取る。</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-date">【フェーズ 4】 10月中旬以降</div>
+            <div class="timeline-title">是正方針の協議・対応方針の決定</div>
+            <p>・市からの指示に基づき、借主主導で是正（許可追認の手順・設置物の改修または撤去）を進めさせる。</p>
+        </div>
+    </div>
+
+    <h2>2. 当日の持ち物・必要資料チェックリスト</h2>
+    <table class="checklist-table">
+        <thead>
+            <tr>
+                <th style="width: 30%;">準備主体</th>
+                <th style="width: 45%;">必要資料・持参物</th>
+                <th style="width: 25%;">準備状況</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>地主様（あなた）</strong></td>
+                <td>
+                    ・土地賃貸借契約書<br>
+                    ・土地の登記事項証明書（登記簿謄本）<br>
+                    ・公図<br>
+                    ・市から届いた通知書（原本）
+                </td>
+                <td>［ ］完了</td>
+            </tr>
+            <tr>
+                <td><strong>借主（事業者）</strong></td>
+                <td>
+                    ・建物／倉庫の平面図・立面図<br>
+                    ・工事請負契約書<br>
+                    ・都市計画法・建築基準法の許可／届出書（取得済の場合）
+                </td>
+                <td>［ ］依頼中</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. 地主様としての心構えとアドバイス</h2>
+
+    <div class="advice-box">
+        <h3>アドバイス①：主体は「借主」に置かせる</h3>
+        <p>地主様自身が罰則等を受ける段階ではありません。重要なのは「地主として適法利用を求めて貸し出していたが、市の指摘を受けて真摯に対応している」姿勢を示すことです。実際の用途や構造の説明、および是正作業は借主主導で行わせてください。</p>
+    </div>
+
+    <div class="advice-box" style="margin-top: 10px; background-color: #f7fafc; border-color: #e2e8f0; border-left-color: #2b6cb0;">
+        <h3 style="color: #2b6cb0;">アドバイス②：日程変更は無理をせず事前連絡</h3>
+        <p>指定日の10月13日(火)に借主の担当者が出席できない場合は、無理に地主様お一人で出向かず、あらかじめ市（開発調整課：022-214-8344）へ連絡し、「借主と同席で説明に伺いたいため日程を再調整したい」と伝えれば変更可能です。</p>
+    </div>
+
+</div>
+
+</body>
+</html>

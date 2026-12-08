@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>気象観測の基準と指標ガイド（気象予報士試験対策）</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 1.2em;
+            background-color: var(--primary-light);
+            border-radius: 3px;
+        }
+
+        /* グリッドレイアウト */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .metric-card {
+            background: #f1f5f9;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .metric-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card p {
+            font-size: 0.92rem;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .badge-height {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 数式とシミュレーター */
+        .formula-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .input-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-item label {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .input-item input {
+            width: 100px;
+            padding: 0.4rem 0.6rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .result-box {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* テーブル */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* 方位 */
+        .compass-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .compass-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .compass-svg {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: var(--primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-right: 0.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>気象観測の基準と指標ガイド</h1>
+        <p class="subtitle">気圧・気温・湿度・降水量・日照時間・風（気象予報士試験対策）</p>
+    </header>
+
+    <!-- 1. 基本気象要素の観測基準（地上高など） -->
+    <section>
+        <h2>主要な気象要素の観測基準と設置高度</h2>
+        <div class="grid-2">
+            <!-- 気温 -->
+            <div class="metric-card">
+                <span class="badge-height">地上 1.5 m</span>
+                <h3>気温（Temperature）</h3>
+                <p><strong>観測方法：</strong>電気式温度計（通風筒内など）を使用。</p>
+                <p><strong>基準：</strong>日射の影響や地面からの輻射熱を避けるため、芝生などの上で<strong>地上1.5mの高さ</strong>で測定します。</p>
+            </div>
+
+            <!-- 湿度 -->
+            <div class="metric-card">
+                <span class="badge-height">地上 1.5 m</span>
+                <h3>湿度（Humidity）</h3>
+                <p><strong>観測方法：</strong>電気式湿度計などを使用。</p>
+                <p><strong>基準：</strong>気温と同様に<strong>地上1.5m</strong>の高さで測定し、空気中の水蒸気の割合を相対湿度（％）として求めます。</p>
+            </div>
+
+            <!-- 風向・風速 -->
+            <div class="metric-card">
+                <span class="badge-height">地上 10.0 m</span>
+                <h3>風向・風速（Wind）</h3>
+                <p><strong>観測方法：</strong>プロペラ式風向風速計などを使用。</p>
+                <p><strong>基準：</strong>地表付近の建物や樹木による摩擦の影響を極力受けることなく、その地域の本来の風を捉えるため、原則として<strong>地上10mの高さ</strong>に設置して観測します。</p>
+            </div>
+
+            <!-- 降水量 -->
+            <div class="metric-card">
+                <span class="badge-height">受口面が水平（露場）</span>
+                <h3>降水量（Precipitation）</h3>
+                <p><strong>観測方法：</strong>転倒式雨量計を使用。</p>
+                <p><strong>基準：</strong>雨水が漏れなく入るよう受口を水平に保ち、溜まった水の量（mm）を計測。1時間降水量や24時間降水量として防災・気象解析に用いられます。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 日照時間と気圧 -->
+    <section>
+        <h2>日照時間と気圧の定義</h2>
+        <div class="grid-2">
+            <!-- 日照時間 -->
+            <div class="metric-card" style="border-left-color: var(--accent);">
+                <h3>日照時間（Sunshine Duration）</h3>
+                <p><strong>基準：直達日射量が 120 W/m² 以上</strong></p>
+                <p>物体に<strong>「明確な影ができるほどの強さ」</strong>の直達日射がある時間を日照時間としてカウントします。薄曇りなどで影ができなくなると計測されません。</p>
+            </div>
+
+            <!-- 気圧 -->
+            <div class="metric-card" style="border-left-color: var(--primary-light);">
+                <h3>気圧（Pressure）</h3>
+                <p><strong>観測の種類：現地気圧 ＆ 海面気圧</strong></p>
+                <p>観測所がある高度の気圧を「現地気圧」、高低差による気圧のバラつきをなくすため、標準海面更正を行ったものを「海面気圧」として天気図や予報に利用します。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 風速の指標と突風率 -->
+    <section>
+        <h2>風の指標（平均風速・最大瞬間風速・突風率）</h2>
+        <div class="grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid var(--border);">
+                <strong>平均風速</strong><br>10分間の平均値（天気予報の風速）。
+            </div>
+            <div style="background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid var(--border);">
+                <strong>最大瞬間風速</strong><br>瞬間的な最大ピーク値（3秒平均の最大）。
+            </div>
+            <div style="background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid var(--border);">
+                <strong>突風率（ガストファクター）</strong><br>最大瞬間風速 ÷ 平均風速。
+            </div>
+        </div>
+
+        <div class="formula-box">
+            突風率 ＝ 最大瞬間風速 ÷ 平均風速
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>環境・場所</th>
+                    <th>一般的な突風率の目安</th>
+                    <th>特徴</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>海上・沿岸部</td>
+                    <td>1.3 ～ 1.5 程度</td>
+                    <td>地表の摩擦が小さく、風が比較的滑らか。</td>
+                </tr>
+                <tr>
+                    <td>平野部・開けた土地</td>
+                    <td>1.5 ～ 1.8 程度</td>
+                    <td>標準的な気象観測の基準値。</td>
+                </tr>
+                <tr>
+                    <td>市街地・建物周辺</td>
+                    <td>2.0 ～ 2.5 以上</td>
+                    <td>建物や障害物が多く、風が乱れて強い突風になりやすい。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 1.5rem;">
+            <h3>簡易計算シミュレーター</h3>
+            <div class="calc-box">
+                <div class="input-group">
+                    <div class="input-item">
+                        <label for="avgWind">平均風速 (m/s):</label>
+                        <input type="number" id="avgWind" value="10" step="0.1" oninput="calculate()">
+                    </div>
+                    <div class="input-item">
+                        <label for="gustFactor">想定突風率:</label>
+                        <input type="number" id="gustFactor" value="1.5" step="0.1" oninput="calculate()">
+                    </div>
+                </div>
+                <div class="result-box" id="result">
+                    予測される最大瞬間風速: 15.0 m/s
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 風向と方位（16方位・36方位） -->
+    <section>
+        <h2>風向（16方位と36方位）</h2>
+        <div class="compass-container">
+            <div class="compass-text">
+                <p><strong>原則：</strong>風向は「風が吹き去る方向」ではなく、<strong>「風が吹いてくる方向（起首）」</strong>を表します。</p>
+                
+                <div style="margin-top: 1rem;">
+                    <p><strong>16方位（気象予報・一般向け）：</strong></p>
+                    <div style="margin-top: 0.3rem;">
+                        <span class="badge">北(N)</span> <span class="badge">北北東(NNE)</span> <span class="badge">北東(NE)</span> <span class="badge">東北東(ENE)</span>
+                        <span class="badge">東(E)</span> <span class="badge">東南東(ESE)</span> <span class="badge">南東(SE)</span> <span class="badge">南南東(SSE)</span>
+                        <span class="badge">南(S)</span> <span class="badge">南南西(SSW)</span> <span class="badge">南西(SW)</span> <span class="badge">西南西(WSW)</span>
+                        <span class="badge">西(W)</span> <span class="badge">西北西(WNW)</span> <span class="badge">北西(NW)</span> <span class="badge">北北西(NNW)</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1rem;">
+                    <p><strong>36方位（専門的・詳細な観測）：</strong></p>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">
+                        1周360度を10度刻みで36分割した表記。より精密な風向の解析に用いられます。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="compass-svg">
+                <svg viewBox="0 0 200 200" width="100%" height="100%">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                    <line x1="100" y1="20" x2="100" y2="180" stroke="#94a3b8" stroke-width="1"/>
+                    <line x1="20" y1="100" x2="180" y2="100" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="100" y="15" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="14">北 (N)</text>
+                    <text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12">南 (S)</text>
+                    <text x="190" y="104" text-anchor="start" fill="#64748b" font-size="12">東 (E)</text>
+                    <text x="10" y="104" text-anchor="end" fill="#64748b" font-size="12">西 (W)</text>
+                    <path d="M 100 35 L 100 85" stroke="#ef4444" stroke-width="3" marker-end="url(#arrow)"/>
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>気象観測基準リファレンス ｜ 気象予報士試験対策資料</p>
+    </footer>
+</div>
+
+<script>
+    function calculate() {
+        const avg = parseFloat(document.getElementById('avgWind').value) || 0;
+        const factor = parseFloat(document.getElementById('gustFactor').value) || 0;
+        const maxGust = (avg * factor).toFixed(1);
+        
+        document.getElementById('result').innerText = 
+            `予測される最大瞬間風速: ${maxGust} m/s`;
+    }
+</script>
+
+</body>
+</html>

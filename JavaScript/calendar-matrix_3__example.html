@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<title>chapter  0:タイトルを書いてください</title>
+
+	<link rel="stylesheet" type="text/css" href="calendar-matrix_3.css" media="screen,print" />
+	<script type="text/javascript" charset="utf-8" src="calendar.js"></script>
+
+<script type="text/javascript">
+//-------------------------------------------------------------------------
+//
+//	名称	イベント登録
+//	書式	addListener( element, type, func )
+//				element	:	DOM オブジェクト
+//				type	:	対象とするイベントの種類を表す文字列
+//				func	:	EventListener インタフェースを実装する
+//							JavaScript の関数
+//	機能	オブジェクトにイベントを登録します。
+//			IE11より古いものはattachEvent
+//			IE11, FireFox, Google ChromeはaddEventListenerを使用
+//
+//-------------------------------------------------------------------------
+var	addListener = document.addEventListener ?
+	function(element,type,func){element.addEventListener(type,func,false);} :
+	function(element,type,func){element.attachEvent('on'+type,func);};
+
+var	calendar_month_element = [null,null,null,null,null,null,null,null,null,null,null,null];
+var	target_day =  Calendar.Julian.caldat(Calendar.Julian.julianday((new Date()).getFullYear(), 1, 1));
+var	countryCode = 'JP';
+var	calendar_option = { number:true, moonImage:false, holiday:false, seasonFest:false, event:false, countryCode:countryCode };
+</script>
+
+</head>
+<body>
+<style type="text/css">
+body {
+	margin: 0;
+	padding: 0;
+}
+.header-menu {
+	margin: 0 auto;
+	width : 750px;
+	margin-bottom: 12px;
+	display: flex;
+	flex-direction: column;
+}
+.header-menu>div {
+	margin: 0 auto;
+	width : 100%;
+	display:flex;
+	flex-direction:row;
+	justify-content:space-between;
+}
+#calendar-year {
+	margin: 0 auto;
+	text-align:center;
+	font-size:3em;
+}
+.menu {
+  position: absolute;
+  left: 50px;
+}
+#select-country-menu {top: 20px;}
+#select-moon-menu    {top: 50px;}
+#select-text-menu    {top: 80px;}
+</style>
+
+<div id='select-country-menu' class="menu"></div>
+<div id='select-moon-menu' class="menu"></div>
+<div id='select-text-menu' class="menu"></div>
+
+<div class="header-menu">
+	<div><div id="back-100year">&lt;&lt;&lt;&lt;</div>	<div id="next-100year">&gt;&gt;&gt;&gt;</div></div>
+	<div><div id="back-10year"     >&lt;&lt;&lt;</div>	<div id="next-10year" >&gt;&gt;&gt;</div>    </div>
+	<div><div id="back-1year"          >&lt;&lt;</div>	<div id="next-1year"  >&gt;&gt;</div>        </div>
+	<div><div id="back-month"              >&lt;</div>	<div id="next-month"  >&gt;</div>            </div>
+	<span id="calendar-year"></span>
+</div>
+
+<div class="calendar">
+	<div style="display:flex;justify-content:center;">
+		<div id="calendar-month-00" class="calendar-month"></div>
+		<div id="calendar-month-01" class="calendar-month"></div>
+		<div id="calendar-month-02" class="calendar-month"></div>
+	</div>
+	<div style="display:flex;justify-content:center;">
+		<div id="calendar-month-03" class="calendar-month"></div>
+		<div id="calendar-month-04" class="calendar-month"></div>
+		<div id="calendar-month-05" class="calendar-month"></div>
+	</div>
+	<div style="display:flex;justify-content:center;">
+		<div id="calendar-month-06" class="calendar-month"></div>
+		<div id="calendar-month-07" class="calendar-month"></div>
+		<div id="calendar-month-08" class="calendar-month"></div>
+	</div>
+	<div style="display:flex;justify-content:center;">
+		<div id="calendar-month-09" class="calendar-month"></div>
+		<div id="calendar-month-10" class="calendar-month"></div>
+		<div id="calendar-month-11" class="calendar-month"></div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	// １カ月のカレンダー作成関数
+	function calendar_month_creat(idname, element, target_day, addmon) {
+		var	target_mon = Object.assign({}, target_day);
+		target_mon.month += addmon;
+		target_mon = Calendar.Julian.caldatCorrection( target_mon );
+		if(element)	document.getElementById(idname).removeChild(element);
+		element = calendar.month_table( target_mon.year, target_mon.month );
+		document.getElementById(idname).appendChild(element);
+		return element;
+	}
+	function calendar_year_creat() {
+		target_day = Calendar.Julian.caldatCorrection( target_day );
+		for(var idx=0;idx<12;idx++) {
+			var	idname = "calendar-month-" + ('00' + idx).slice(-2);
+			calendar_month_element[idx] = calendar_month_creat(idname, calendar_month_element[idx], target_day, idx);
+		}
+
+		document.getElementById("calendar-year").innerHTML = target_day.year+"年";
+	}
+</script>
+
+
+<script type="text/javascript">
+	// イベントの定義
+	var	eventday = [
+		// 開始年月日			 				,終了年月日								,"イベント名"				,"関連URL"
+		  [Calendar.Julian.julianday(2016, 5, 9),										,"フィリピン大統領選挙"
+		],[Calendar.Julian.julianday(2016, 5,22),										,"ベトナム総選挙"
+		],[Calendar.Julian.julianday(2016, 5,26),Calendar.Julian.julianday(2016, 5,27)	,"G8伊勢志摩サミット"
+		],[Calendar.Julian.julianday(2016, 8, 5),Calendar.Julian.julianday(2016, 8,21)	,"夏季オリンピック"
+		],[Calendar.Julian.julianday(2016, 8, 7),Calendar.Julian.julianday(2016, 8,21)	,"全国高等学校野球"
+		],[Calendar.Julian.julianday(2016, 9, 7),Calendar.Julian.julianday(2016, 9,18)	,"夏季パラリンピック"
+		],[Calendar.Julian.julianday(2016,11, 8),										,"アメリカ合衆国大統領選挙"
+		],[Calendar.Julian.julianday(2016, 2,11),Calendar.Julian.julianday(2016, 2,20)	,"記念日"					,"http://www.intl-anniv.org/"
+//		],[Calendar.Julian.julianday(2020, 7,24),Calendar.Julian.julianday(2020, 8, 9)	,"東京ｵﾘﾝﾋﾟｯｸ"				,"https://tokyo2020.org/jp/"
+//		],[Calendar.Julian.julianday(2020, 8,25),Calendar.Julian.julianday(2020, 9, 6)	,"東京ﾊﾟﾗﾘﾝﾋﾟｯｸ"			,"https://tokyo2020.org/jp/"
+		],[Calendar.Julian.julianday(2020,11, 3),										,"アメリカ合衆国大統領選挙"
+		]
+	];
+
+	// １カ月のカレンダー作成
+	var	calendar = new Calendar.HtmlMonth(eventday, calendar_option );
+		calendar_year_creat();
+
+	// ハンドラ登録
+	addListener(document.getElementById("back-month"), 'click', function(){
+		// ターゲットの日付を －１カ月
+		target_day.month--;
+		calendar_year_creat();
+	});
+	addListener(document.getElementById("next-month"), 'click', function(){
+		// ターゲットの日付を ＋１カ月
+		target_day.month++;
+		calendar_year_creat();
+	});
+	addListener(document.getElementById("back-1year"), 'click', function(){
+		// ターゲットの日付を －１年
+		target_day.year--;
+		calendar_year_creat();
+	});
+	addListener(document.getElementById("next-1year"), 'click', function(){
+		// ターゲットの日付を ＋１年
+		target_day.year++;
+		calendar_year_creat();
+	});
+	addListener(document.getElementById("back-10year"), 'click', function(){
+		// ターゲットの日付を －１０年
+		target_day.year-=10;
+		calendar_year_creat();
+	});
+	addListener(document.getElementById("next-10year"), 'click', function(){
+		// ターゲットの日付を ＋１０年
+		target_day.year+=10;
+		calendar_year_creat();
+	});
+	addListener(document.getElementById("back-100year"), 'click', function(){
+		// ターゲットの日付を －１００年
+		target_day.year-=100;
+		calendar_year_creat();
+	});
+	addListener(document.getElementById("next-100year"), 'click', function(){
+		// ターゲットの日付を ＋１００年
+		target_day.year+=100;
+		calendar_year_creat();
+	});
+
+</script>
+
+<script type="text/javascript">
+	function selectMenu( list, eventHandler, eventParameter ) {
+		var element = document.createElement('SELECT');
+		for (var idx=0,len=list.length;idx<len;idx++) {
+			var	option = document.createElement('OPTION');
+			var	op = list[idx];
+			if( op.text && String(op.text).length )		option.innerText = String(op.text);
+			else										option.innerText = String(idx);
+			if( op.value && String(op.value).length )	option.setAttribute('value', String(op.value));
+			else										option.setAttribute('value', String(idx));
+			element.options.add(option);
+		}
+		if (eventHandler) {
+			element.select_eventParameter = eventParameter;
+			element.select_eventHandler  = eventHandler ;
+			element.onchange = function ( event ) {
+				this.select_eventHandler( event, this, this.select_eventParameter );
+			};
+		}
+		return element;
+	}
+</script>
+
+<script type="text/javascript">
+	var	list_country = [
+		 {text:'JP'		, value:'JP'	}
+		,{text:'US'		, value:'US'	}
+//		,{text:'EU'		, value:'EU'	}
+//		,{text:'GB'		, value:'GB'	}
+		,{text:'GB-ENG'	, value:'GB-ENG'}
+		,{text:'GB-NIR'	, value:'GB-NIR'}
+		,{text:'GB-SCT'	, value:'GB-SCT'}
+		,{text:'GB-WLS'	, value:'GB-WLS'}
+	];
+	var	select_country_callback = function ( event, elem) {
+		var	opt = elem.children[elem.selectedIndex];
+		calendar_option.countryCode = opt.value;
+		calendar = new Calendar.HtmlMonth(eventday, calendar_option );
+		calendar_year_creat();
+	};
+	var	select_country_menu = selectMenu( list_country, select_country_callback );
+	for(var idx in list_country) {
+		if(list_country[idx].text == countryCode) {
+			select_country_menu.selectedIndex = idx;	//default index
+			break;
+		}
+	}
+	document.getElementById('select-country-menu').appendChild(select_country_menu);
+
+</script>
+
+<script type="text/javascript">
+	var	list_moon = [
+		 {text:'moon'		, value:true	}
+		,{text:'non moon'	, value:false	}
+	];
+	var	select_moon_callback = function ( event, elem) {
+		var	opt = elem.children[elem.selectedIndex];
+		if(opt.text == 'moon')	calendar_option.moonImage = true;
+		else					calendar_option.moonImage = false;
+		calendar = new Calendar.HtmlMonth(eventday, calendar_option );
+		calendar_year_creat();
+	};
+	var	select_moon_menu = selectMenu( list_moon, select_moon_callback );
+	for(var idx in list_moon) {
+		if(list_moon[idx].value == calendar_option.moonImage) {
+			select_moon_menu.selectedIndex = idx;	//default index
+			break;
+		}
+	}
+	document.getElementById('select-moon-menu').appendChild(select_moon_menu);
+
+</script>
+
+<script type="text/javascript">
+	var	list_text = [
+		 {text:'all text'		, value:'all text'			}
+		,{text:'holiday only'	, value:'holiday only'		}
+		,{text:'seasonFest only', value:'seasonFest only'	}
+		,{text:'event only'		, value:'event only'		}
+		,{text:'non holiday'	, value:'non holiday'		}
+		,{text:'non text'		, value:'non text'			}
+	];
+	var	select_text_callback = function ( event, elem) {
+		var	opt = elem.children[elem.selectedIndex];
+		if(opt.text == 'all text')	{
+			calendar_option.holiday = true;
+			calendar_option.seasonFest = true;
+			calendar_option.event = true;
+		}else
+		if(opt.text == 'holiday only')	{
+			calendar_option.holiday = true;
+			calendar_option.seasonFest = false;
+			calendar_option.event = false;
+		}else
+		if(opt.text == 'seasonFest only')	{
+			calendar_option.holiday = false;
+			calendar_option.seasonFest = true;
+			calendar_option.event = false;
+		}else
+		if(opt.text == 'event only')	{
+			calendar_option.holiday = false;
+			calendar_option.seasonFest = false;
+			calendar_option.event = true;
+		}else
+		if(opt.text == 'non holiday')	{
+			calendar_option.holiday = false;
+			calendar_option.seasonFest = true;
+			calendar_option.event = true;
+		}else
+		{
+			calendar_option.holiday = false;
+			calendar_option.seasonFest = false;
+			calendar_option.event = false;
+		}
+		calendar = new Calendar.HtmlMonth(eventday, calendar_option );
+		calendar_year_creat();
+	};
+	var	select_text_menu = selectMenu( list_text, select_text_callback );
+	document.getElementById('select-text-menu').appendChild(select_text_menu);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ベランダで育てられる果樹の特徴一覧</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #16a085;
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --border-color: #e2e8f0;
+            --badge-strong: #e74c3c;
+            --badge-medium: #f39c12;
+            --badge-weak: #3498db;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+            text-align: left;
+            padding: 14px 16px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+            transition: background-color 0.2s ease;
+        }
+
+        .fruit-name {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .sub-name {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .badge.strong { background-color: var(--badge-strong); }
+        .badge.medium { background-color: var(--badge-medium); }
+        .badge.weak { background-color: var(--badge-weak); }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        @media screen and (max-width: 768px) {
+            body { padding: 15px 5px; }
+            .container { padding: 15px; border-radius: 8px; }
+            h1 { font-size: 1.4rem; margin-bottom: 20px; }
+            td, th { padding: 10px 12px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>果樹の特徴一覧</h1>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>果樹名</th>
+                    <th>耐寒性の目安</th>
+                    <th>棘（トゲ）</th>
+                    <th>観賞価値（ビジュアル）</th>
+                    <th>果実の特徴</th>
+                    <th>栽培のアドバイス</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="fruit-name">1. キンカンライム</span>
+                        <span class="sub-name">(ライムクワート)</span>
+                    </td>
+                    <td><span class="badge medium">中程度</span><br>-5℃前後</td>
+                    <td><span class="highlight">あり</span></td>
+                    <td>白い花、青い実、黄色い実が同時に混在する愛らしい姿。</td>
+                    <td>金柑サイズ（10〜20g）。薄皮ごと食べられ、マイルドな酸味。</td>
+                    <td>金柑よりは強いが霜よけが必要。寒冷地では鉢植え推奨。</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="fruit-name">2. レモン</span>
+                        <span class="sub-name">アレンユーレカ</span>
+                    </td>
+                    <td><span class="badge weak">やや弱い</span><br>-5℃程度</td>
+                    <td>少ない / 小さい<br><small>(若木時は一部あり)</small></td>
+                    <td>樹勢が優しくコンパクト。おしゃれな鉢植えに映える。</td>
+                    <td>果汁が非常に豊富。爽やかで強いレモンの香りが素晴らしい。</td>
+                    <td>リスボン等よりトゲがなく扱いやすい。冬場は風や霜の防寒が必要。</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="fruit-name">3. ユスラウメ</span>
+                        <span class="sub-name">(梅桃)</span>
+                    </td>
+                    <td><span class="badge strong">最高に強い</span><br>全国で露地越冬可</td>
+                    <td>なし</td>
+                    <td>春にサクラに似た花が満開になり、初夏に真っ赤な実が鈴なり。</td>
+                    <td>サクランボに似た小さな丸い実。甘酸っぱく生食やジャムに。</td>
+                    <td>非常に強健で病害虫にも強い。寒冷地でも地植えで問題なく育つ。</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="fruit-name">4. みかん</span>
+                        <span class="sub-name">(ゆら早生)</span>
+                    </td>
+                    <td><span class="badge medium">普通</span><br>-5℃程度</td>
+                    <td>なし</td>
+                    <td>開帳性で樹が大きくならず、秋に橙色の実が庭を彩る。</td>
+                    <td>極早生なのに最高峰の糖度。薄皮が極薄でとろける食味。</td>
+                    <td>トゲがないため作業が安全。柑橘類の中ではトップクラスの人気品種。</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="fruit-name">5. グアバ</span>
+                        <span class="sub-name">(キバンジロウ)</span>
+                    </td>
+                    <td><span class="badge weak">熱帯果樹では強め</span><br>0℃〜-2℃</td>
+                    <td>なし</td>
+                    <td>光沢のある美しい常緑葉。秋に黄色い実がびっしり実る。</td>
+                    <td>完熟するとイチゴのような甘い芳香。普通のグアバより甘みが強い。</td>
+                    <td>観葉植物として優秀。5℃以上が安全なため、冬は室内へ取り込む鉢植え推奨。</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="fruit-name">6. フェイジョア</span>
+                    </td>
+                    <td><span class="badge strong">強い</span><br>-10℃前後</td>
+                    <td>なし</td>
+                    <td>葉の裏が<span class="highlight">美しいシルバーホワイト</span>。夏に咲くエキゾチックな花も綺麗。</td>
+                    <td>パイナップルとバナナを合わせた芳香。西洋ナシのような食感。</td>
+                    <td>オリーブに似た洗練された雰囲気。関東以南なら常緑のまま地植え可。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

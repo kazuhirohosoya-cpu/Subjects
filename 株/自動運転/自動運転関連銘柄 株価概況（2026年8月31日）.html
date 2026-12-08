@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>自動運転関連銘柄 株価概況（2026年8月31日）</title>
+	<style>
+		:root {
+			--bg-color: #f8fafc;
+			--card-bg: #ffffff;
+			--text-main: #1e293b;
+			--text-muted: #64748b;
+			--accent-red: #ef4444;
+			--accent-gold: #eab308;
+			--border-color: #e2e8f0;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+			background-color: var(--bg-color);
+			color: var(--text-main);
+			line-height: 1.6;
+			margin: 0;
+			padding: 20px;
+		}
+
+		.container {
+			max-width: 1000px;
+			margin: 0 auto;
+		}
+
+		.header {
+			text-align: center;
+			margin-bottom: 30px;
+			padding-bottom: 20px;
+			border-bottom: 2px solid var(--border-color);
+		}
+
+		.header h1 {
+			font-size: 1.8rem;
+			margin: 0 0 10px 0;
+			color: #0f172a;
+		}
+
+		.header .date {
+			font-size: 0.95rem;
+			color: var(--text-muted);
+		}
+
+		.market-alert {
+			background-color: #fef2f2;
+			border-left: 4px solid var(--accent-red);
+			padding: 15px;
+			border-radius: 4px;
+			margin-bottom: 25px;
+			font-size: 0.95rem;
+		}
+
+		.table-wrapper {
+			background: var(--card-bg);
+			border-radius: 8px;
+			box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+			overflow-x: auto;
+			margin-bottom: 25px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			text-align: left;
+			font-size: 0.95rem;
+		}
+
+		th {
+			background-color: #f1f5f9;
+			color: #475569;
+			font-weight: 600;
+			padding: 14px 16px;
+			border-bottom: 1px solid var(--border-color);
+		}
+
+		td {
+			padding: 16px;
+			border-bottom: 1px solid var(--border-color);
+			vertical-align: middle;
+		}
+
+		tr:last-child td {
+			border-bottom: none;
+		}
+
+		.code {
+			font-family: monospace;
+			font-weight: bold;
+			background: #f1f5f9;
+			padding: 2px 6px;
+			border-radius: 4px;
+		}
+
+		.stock-name {
+			font-weight: 600;
+		}
+
+		.market-badge {
+			display: inline-block;
+			padding: 2px 8px;
+			border-radius: 12px;
+			font-size: 0.75rem;
+			font-weight: 600;
+			background: #e2e8f0;
+			color: #475569;
+		}
+
+		.price {
+			font-weight: bold;
+			font-size: 1.05rem;
+			text-align: right;
+		}
+
+		.change-up {
+			color: var(--accent-red);
+			font-weight: bold;
+			text-align: right;
+		}
+
+		.status-badge {
+			display: inline-block;
+			padding: 4px 8px;
+			border-radius: 4px;
+			font-size: 0.8rem;
+			font-weight: bold;
+			background-color: var(--accent-red);
+			color: white;
+			animation: pulse 2s infinite;
+		}
+
+		@keyframes pulse {
+			0% { opacity: 1; }
+			50% { opacity: 0.8; }
+			100% { opacity: 1; }
+		}
+
+		.details-section {
+			background: var(--card-bg);
+			border-radius: 8px;
+			padding: 25px;
+			box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+		}
+
+		.details-section h2 {
+			font-size: 1.3rem;
+			margin-top: 0;
+			margin-bottom: 20px;
+			color: #0f172a;
+		}
+
+		.stock-memo {
+			margin-bottom: 15px;
+			padding-bottom: 15px;
+			border-bottom: 1px dashed var(--border-color);
+		}
+
+		.stock-memo:last-child {
+			margin-bottom: 0;
+			padding-bottom: 0;
+			border-bottom: none;
+		}
+
+		.memo-title {
+			font-weight: bold;
+			margin-bottom: 4px;
+		}
+
+		.memo-text {
+			font-size: 0.9rem;
+			color: #475569;
+			margin: 0;
+		}
+	</style>
+</head>
+<body>
+
+<div class="container">
+
+	<div class="header">
+		<h1>📊 自動運転関連銘柄 株価概況</h1>
+		<div class="date">データ基準：2026年8月31日（月）大引け（15:00）</div>
+	</div>
+
+	<div class="market-alert">
+		<strong>【市場概況】</strong> トヨタ自動車の乗用車への自動運転システム搭載報道を契機に「自動運転テーマ」に資金が猛烈に集中。本日、日経平均が反落（-66,311円93銭）する地合いの中、指定の5銘柄<b>すべてがストップ高</b>を達成する異例の全面高となりました。
+	</div>
+
+	<div class="table-wrapper">
+		<table>
+			<thead>
+				<tr>
+					<th>コード</th>
+					<th>銘柄名</th>
+					<th>市場</th>
+					<th style="text-align: right;">終値</th>
+					<th style="text-align: right;">前日比 (騰落率)</th>
+					<th style="text-align: center;">ステータス</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><span class="code">593A</span></td>
+					<td><span class="stock-name">ティアフォー</span></td>
+					<td><span class="market-badge">グロース</span></td>
+					<td class="price">2,399円</td>
+					<td class="change-up">+400円 (+20.01%)</td>
+					<td style="text-align: center;"><span class="status-badge">ストップ高</span></td>
+				</tr>
+				<tr>
+					<td><span class="code">4667</span></td>
+					<td><span class="stock-name">アイサンテクノロジー</span></td>
+					<td><span class="market-badge">スタンダード</span></td>
+					<td class="price">3,165円</td>
+					<td class="change-up">+504円 (+18.94%)</td>
+					<td style="text-align: center;"><span class="status-badge">ストップ高</span></td>
+				</tr>
+				<tr>
+					<td><span class="code">336A</span></td>
+					<td><span class="stock-name">ダイナミックマップＰＦ</span></td>
+					<td><span class="market-badge">グロース</span></td>
+					<td class="price">1,351円</td>
+					<td class="change-up">+300円 (+28.54%)</td>
+					<td style="text-align: center;"><span class="status-badge">ストップ高</span></td>
+				</tr>
+				<tr>
+					<td><span class="code">4440</span></td>
+					<td><span class="stock-name">ヴィッツ</span></td>
+					<td><span class="market-badge">スタンダード</span></td>
+					<td class="price">1,785円</td>
+					<td class="change-up">+300円 (+20.20%)</td>
+					<td style="text-align: center;"><span class="status-badge">ストップ高</span></td>
+				</tr>
+				<tr>
+					<td><span class="code">4052</span></td>
+					<td><span class="stock-name">フィーチャ</span></td>
+					<td><span class="market-badge">グロース</span></td>
+					<td class="price">745円</td>
+					<td class="change-up">+100円 (+15.50%)</td>
+					<td style="text-align: center;"><span class="status-badge">ストップ高</span></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="details-section">
+		<h2>🔍 各銘柄の足元の動きと背景</h2>
+		
+		<div class="stock-memo">
+			<div class="memo-title">📌 593A ティアフォー</div>
+			<p class="memo-text">今回の物色の中心地。直近の安値（871円）からわずか3週間ほどで株価は約2.8倍に大化けし、上場来高値を連日更新中。</p>
+		</div>
+
+		<div class="stock-memo">
+			<div class="memo-title">📌 4667 アイサンテクノロジー</div>
+			<p class="memo-text">ティアフォーの大株主（保有比率3.42％）であることから、連動性が最も高い「本命株」として強力な買いを集め年初来高値を更新。</p>
+		</div>
+
+		<div class="stock-memo">
+			<div class="memo-title">📌 336A ダイナミックマッププラットフォーム</div>
+			<p class="memo-text">自動運転に必須な高精度3次元地図データを提供する国策的な直近IPO。自動運転レベル3以上の実現に絶対に欠かせないインフラ基盤として一気に資金が流入し、年初来高値を更新。</p>
+			
+			<!-- ダイナミックマップPFの詳細解説を追加 -->
+			<div style="margin-top: 10px; padding: 12px; background-color: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 0.88rem;">
+				<b style="color: #0f172a; display: block; margin-bottom: 6px;">🗺️ 自動運転へのかかわり：ミリメートル・センチ精度の3D地図（HDマップ）</b>
+				<ul style="margin: 0; padding-left: 20px; color: #475569;">
+					<li style="margin-bottom: 4px;"><b>センサーの死角を予知：</b>豪雨や前方の大型トラックなどで車載カメラ・LiDARが遮られても、地図データにより「100m先の急カーブや信号の位置」を完璧に先読み（予知）可能。</li>
+					<li style="margin-bottom: 0;"><b>ハンズオフ（手放し運転）の土台：</b>日産のプロパイロット2.0など、高速道路でハンドルから手を離して走行する高度な支援機能は、同社の3D地図データがベースになって初めて作動する仕組み。</li>
+				</ul>
+				
+				<b style="color: #0f172a; display: block; margin: 10px 0 6px 0;">🚗 大手自動車メーカーとのつながり：オールジャパンの国策体制</b>
+				<ul style="margin: 0; padding-left: 20px; color: #475569;">
+					<li style="margin-bottom: 4px;"><b>国内主要メーカーが総出資：</b>政府系ファンド（INCJ）主導のもと、トヨタ、日産、ホンダ、マツダ、スバル、三菱自動車、スズキなどが共同出資して設立された「国策インフラ企業」。</li>
+					<li style="margin-bottom: 0;"><b>日米の自動運転を支配：</b>国内の高速道路データ化は100%完了。さらに米国の地図ベンチャーを買収したことで、米ゼネラルモーターズ（GM）の高級自動運転システム「スーパークルーズ」にも全面採用。</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="stock-memo">
+			<div class="memo-title">📌 4440 ヴィッツ</div>
+			<p class="memo-text">車載の組み込みソフトや仮想シミュレーション環境を手がける。業績上方修正の土台もあり、完璧に波を捉えて年初来高値。</p>
+		</div>
+
+		<div class="stock-memo">
+			<div class="memo-title">📌 4052 フィーチャ</div>
+			<p class="memo-text">車載カメラ向けの画像認識AIソフトウェアを展開。前週に今期黒字転換の好決算を発表していたことも手伝い、ソフト関連株の急騰に追随してストップ高を達成。</p>
+			
+			<!-- フィーチャの詳細解説を追加 -->
+			<div style="margin-top: 10px; padding: 12px; background-color: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 0.88rem;">
+				<b style="color: #0f172a; display: block; margin-bottom: 6px;">🤖 自動運転へのかかわり：カメラ映像のリアルタイム解析</b>
+				<ul style="margin: 0; padding-left: 20px; color: #475569;">
+					<li style="margin-bottom: 4px;"><b>ADAS（先進運転支援）：</b>車載カメラから歩行者・車両・標識・白線を瞬時に検知。自動運転のベースとなる危険回避制御に直結。</li>
+					<li style="margin-bottom: 4px;"><b>DMS（ドライバー監視）：</b>運転手の視線や顔の動きから居眠り・よそ見を検知。自動運転レベル3等で「人間への運転交代」を監視する必須技術。</li>
+					<li style="margin-bottom: 0;"><b>OMS（乗員認識）：</b>無人自動運転タクシー等で、車内の置き去り防止や乗員の安全・体格を識別する需要が急増中。</li>
+				</ul>
+				
+				<b style="color: #0f172a; display: block; margin: 10px 0 6px 0;">🚗 大手自動車メーカー（ティア1）とのつながり</b>
+				<ul style="margin: 0; padding-left: 20px; color: #475569;">
+					<li style="margin-bottom: 4px;"><b>トヨタグループ（デンソー等）：</b>デンソーの車載製品（ドライブレコーダーや安全カメラシステム）等への技術採用・共同開発実績があり、メガサプライチェーンへ間接的に深く関与。</li>
+					<li style="margin-bottom: 0;"><b>量産化によるロイヤリティ：</b>一度メーカーの量産モデルに採用されれば、その車種が販売される数年間にわたり安定したライセンス収入が得られるビジネスモデル。</li>
+				</ul>
+			</div>
+		</div>
+
+	</div>
+
+
+	<!-- 自動運転レベル1〜5の定義一覧セクション（ここから追加） -->
+	<div class="details-section" style="margin-top: 25px;">
+		<h2>📊 自動運転レベル1〜5の定義と違い</h2>
+		<p class="memo-text" style="margin-bottom: 15px;">自動運転のレベルは、<b>「運転の責任（主体）が人間にあるか、システム（AI）にあるか」</b>によって分けられており、<b>レベル3を境に世界が大きく変わり</b>ます。</p>
+		
+		<div class="table-wrapper" style="box-shadow: none; border: 1px solid var(--border-color); margin-bottom: 0;">
+			<table style="font-size: 0.9rem;">
+				<thead>
+					<tr style="background-color: #f8fafc;">
+						<th style="width: 15%;">レベル</th>
+						<th style="width: 25%;">名称</th>
+						<th style="width: 15%;">運転の主体</th>
+						<th style="width: 15%;">責任の所在</th>
+						<th>具体的な機能・状態</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><b>レベル1</b></td>
+						<td>運転支援</td>
+						<td>👤 人間</td>
+						<td>👤 人間</td>
+						<td class="memo-text">自動ブレーキや前方の車に追従する機能（ACC）など、<b>「走る・曲がる・止まる」のいずれか一つ</b>をサポート。</td>
+					</tr>
+					<tr>
+						<td><b>レベル2</b></td>
+						<td>高度な運転支援</td>
+						<td>👤 人間</td>
+						<td>👤 人間</td>
+						<td class="memo-text">複数の機能を組み合わせ、高速道路で<b>ハンドルから手を離せる（ハンズオフ）</b>走行や、自動での車線変更が可能。</td>
+					</tr>
+					<!-- 境界線の行 -->
+					<tr style="background-color: #fff7ed;">
+						<td colspan="5" style="text-align: center; color: #c2410c; font-weight: bold; font-size: 0.85rem; padding: 10px; border-top: 2px solid #fdba74; border-bottom: 2px solid #fdba74;">
+							⚠️ 【ここに巨大な壁】 レベル3から運転の主体が「システム（AI）」に切り替わります
+						</td>
+					</tr>
+					<tr>
+						<td><b>レベル3</b></td>
+						<td>条件付自動運転</td>
+						<td>🤖 <b>システム</b></td>
+						<td>🤖 <b>システム</b><br><span style="font-size: 0.75rem; color: var(--text-muted);">(緊急時は人間)</span></td>
+						<td class="memo-text">高速道路など特定の場所で<b>システムが全ての運転を行う</b>。スマホを見ても良いが、システムから要請があれば<b>即座に人間が運転を代わる</b>必要がある。</td>
+					</tr>
+					<tr>
+						<td><b>レベル4</b></td>
+						<td>高度自動運転</td>
+						<td>🤖 <b>システム</b></td>
+						<td>🤖 <b>システム</b></td>
+						<td class="memo-text">特定のエリア内（過疎地、特定ルートなど）において<b>完全に無人で自動運転</b>を行う。緊急時もシステムが安全に停止するため、車内に運転手が不要。</td>
+					</tr>
+					<tr>
+						<td><b>level 5</b></td>
+						<td>完全自動運転</td>
+						<td>🤖 <b>システム</b></td>
+						<td>🤖 <b>システム</b></td>
+						<td class="memo-text">場所や天候の制限なく、地球上のあらゆる道路を<b>AIが完璧に運転</b>する最終形態。ハンドルやアクセルペダル自体が不要になる。</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+	<!-- 自動運転レベル1〜5の定義一覧セクション（ここまで追加） -->
+
+
+	<!-- 競合比較セクション（ここから追加） -->
+	<div class="details-section" style="margin-top: 25px;">
+		<h2>📊 フィーチャと国内外の競合企業比較（売上・シェア）</h2>
+		<p class="memo-text" style="margin-bottom: 15px;">フィーチャ（4052）は独自の「軽量化AI」に強みを持ちますが、売上や世界シェアの面では、世界的な巨人と<b>「特定のニッチ領域（汎用マイコン・後付けドラレコ等）」</b>で戦っている段階にあります。</p>
+		
+		<div class="table-wrapper" style="box-shadow: none; border: 1px solid var(--border-color); margin-bottom: 20px;">
+			<table style="font-size: 0.9rem;">
+				<thead>
+					<tr style="background-color: #f8fafc;">
+						<th style="width: 20%;">企業名 (国)</th>
+						<th style="width: 15%; text-align: right;">売上高(直近)</th>
+						<th style="width: 25%;">主要ターゲット / シェア</th>
+						<th>自動運転・画像認識における強み・特徴</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style="background-color: #fffaf0;">
+						<td><b>フィーチャ (4052)</b><br><span class="market-badge" style="transform: scale(0.85); margin-top:4px;">🇯🇵 日本 / 成長</span></td>
+						<td class="price" style="color: var(--accent-red);">5.4億円</td>
+						<td class="memo-text"><b>限定的（拡大中）</b><br>新車向け累計330万台超。後付けドラレコや特定車種に強み。</td>
+						<td class="memo-text">高価なAIチップ不要で、安価な汎用マイコンでサクサク動く<b>「超省電力・軽量化AI」</b>が最大の武器。</td>
+					</tr>
+					<tr>
+						<td><b>モルフォ (3653)</b><br><span class="market-badge" style="transform: scale(0.85); margin-top:4px; background:#e2e8f0; color:#475569;">🇯🇵 日本 / 成長</span></td>
+						<td class="price">24.5億円</td>
+						<td class="memo-text"><b>国内スマホ・車載上位</b><br>スマホ向け画像処理から車載へ拡大。デンソー等と連携。</td>
+						<td class="memo-text">スマホで培った強力な<b>「画像復元・ぶれ補正技術」</b>を車載に転用。夜間や悪天候時の認識に強み。</td>
+					</tr>
+					<tr>
+						<td><b>モービルアイ (MBLY)</b><br><span class="market-badge" style="transform: scale(0.85); margin-top:4px; background:#dbeafe; color:#1e40af;">🇺🇸 米/🇮🇱 イスラエル</span></td>
+						<td class="price">約2,700億円</td>
+						<td class="memo-text"><b>世界トップ（約70%）</b><br>先進運転支援（ADAS）用の画像認識で市場を圧倒。</td>
+						<td class="memo-text">ソフト単体ではなく、<b>専用半導体（EyeQチップ）とセット</b>で世界の大手自動車メーカーに標準採用される絶対王者。</td>
+					</tr>
+					<tr>
+						<td><b>スマートアイ (SE)</b><br><span class="market-badge" style="transform: scale(0.85); margin-top:4px; background:#f3e8ff; color:#6b21a8;">🇸🇪 スウェーデン</span></td>
+						<td class="price">約80億円</td>
+						<td class="memo-text"><b>世界DMS首位級</b><br>世界の大手20社以上、300車種以上のDMSに採用。</td>
+						<td class="memo-text"><b>ドライバー監視（DMS）の専門性で世界最高峰。</b>高級車や自動運転レベル3以上の高精度な視線追跡に実績。</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div style="padding: 12px; background-color: #f1f5f9; border-radius: 6px; font-size: 0.85rem; color: #475569;">
+			<b>💡 投資視点での補足：</b> フィーチャの売上規模が小さく見えるのは、ハードを売らずに「純粋なソフトウェアのライセンス（知財）収入」モデルであるためです。粗利率が高く、自動車メーカーの量産車への採用台数が爆発するフェーズに入れば、利益が急拡大しやすい特性（レバレッジ）を持っています。
+		</div>
+	</div>
+	<!-- 競合比較セクション（ここまで追加） -->
+
+</div>
+
+</body>
+</html>

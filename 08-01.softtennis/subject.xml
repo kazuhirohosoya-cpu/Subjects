@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss
+    version="2.0"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+>
+  <channel>
+    <title>ソフトテニス</title>
+    <link>http://members2.jcom.home.ne.jp/9262iieo/</link>
+    <theme-color web-color="#00519A">瑠璃色</theme-color>
+    <description/>
+<!--########################################################################-->
+    <group>
+      <title>大会</title>
+      <description/>
+      <item>
+        <title>'13 全日本ソフトテニス選手権大会 男子決勝</title>
+        <link>https://www.youtube.com/watch?v=onj6hHjhuSU</link>
+        <description/>
+        <imgUrl>https://www.youtube.com/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>'12 全日本ソフトテニス選手権大会 男子決勝</title>
+        <link>https://www.youtube.com/watch?v=PQLlGMjZxQI</link>
+        <description/>
+        <imgUrl>https://www.youtube.com/favicon.ico</imgUrl>
+      </item>
+    </group>
+<!--########################################################################-->
+    <group>
+      <title>その他</title>
+      <description/>
+      <item>
+        <title>仙台市市民利用施設予約システム</title>
+        <link>https://www.cm2.epss.jp/sendai/web/view/user/c019RsvEmptyState.html?te-uniquekey=1467474c961</link>
+        <description>今泉運動場
+        </description>
+      </item>
+      <item>
+        <title>仙台市　今泉運動場</title>
+        <link>http://www.yokobs.net/sitei_kanri/imaizumi.html</link>
+        <description/>
+      </item>
+      <item>
+        <title>仙台市中学校体育連盟（市中体連）</title>
+        <link>http://sendai-ctr.com/event/index.html</link>
+        <description/>
+      </item>
+      <item>
+        <title>日本学生ソフトテニス連盟</title>
+        <link>http://www.jssta.jp/</link>
+        <description/>
+        <imgUrl>http://www.jssta.jp/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>日本ソフトテニス連盟</title>
+        <link>http://www.soft-tennis.com/</link>
+        <description/>
+        <imgUrl>http://www.soft-tennis.com/wp-content/uploads/img/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>ソフトテニスハンドブック(pdf)</title>
+        <link>http://www11.plala.or.jp/tennis/other/rulebook.pdf</link>
+        <description/>
+      </item>
+      <item>
+        <title>ソフトテニス 審判の方法（新ルール）(pdf)</title>
+        <link>http://www.kjst.net/how_to.pdf</link>
+        <description>京都府中学校体育連盟
+        </description>
+      </item>
+      <item>
+        <title>ソフトテニスジュニア審判員検定　模擬試験</title>
+        <link>http://sports.geocities.jp/softtenis_suposyo/test.html</link>
+        <description>大熊町ソフトテニススポーツ少年団
+        </description>
+      </item>
+    </group>
+  </channel>
+</rss>

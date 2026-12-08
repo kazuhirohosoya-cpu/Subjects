@@ -1,0 +1,723 @@
+@charset "utf-8";
+:root {
+	stady-nornal-color:	#343434;		/*墨色*/
+	stady-title-color:	#F0F0F0;		/*白色*/
+	stady-theme-color:	#207955;		/*あお（青）≪古代≫*/
+/*						#006ab6;	*/	/*（青）≪現代≫*/
+	stady-link-color:	#00519A;		/*るりいろ（瑠璃色）*/
+/*						#384D98;	*/	/*ぐんじょういろ（群青色）*/
+/*						#353573;	*/	/*こんあい（紺藍）*/
+
+}
+/* ==========================================================================
+	template : main
+=========================================================================== */
+	table#main-table {
+		width: 100%;
+	}
+	table#title-table {
+		width: 100%;
+		color: #343434;				/*data(stady-nornal-color);*/
+	}
+	#title-td1 {
+		width: 1%;
+	}
+	#title-td2 {
+		width: 99%;
+		padding: 5px 0px 5px 20px;
+		font-weight: bold;
+	/*
+	 *	padding: 2px;				… ［上下左右］ を指定
+	 *	padding: 2px 4px;			… ［上下］ と ［左右］ を指定
+	 *	padding: 2px 4px 6px;		… ［上］ と ［左右］ と ［下］ を指定
+	 *	padding: 2px 4px 6px 8px;	… ［上］ と ［右］ と ［下］ と ［左］ を指定
+	*/
+	}
+	/* group mainの文字色 rgbでやってみた */
+	   td[theme-color="default"		]	{			color: #207955;}	/*data(stady-theme-color);*/
+	   td[theme-color="鴇色"		]	{			color: #FA9CB8;}
+	   td[theme-color="朱華"		]	{			color: #EBA0A2;}
+	   td[theme-color="躑躅色"		]	{			color: #CF4078;}
+	   td[theme-color="薄色"		]	{			color: #FFD3E1;}
+	   td[theme-color="梅鼠"		]	{			color: #A4888F;}
+	   td[theme-color="濃色"		]	{			color: #654D53;}
+	   td[theme-color="桜色"		]	{			color: #FBDADE;}
+	   td[theme-color="今様色"		]	{			color: #BF526B;}
+	   td[theme-color="苺色"		]	{			color: #A23A54;}
+	   td[theme-color="海老色"		]	{			color: #6D3843;}
+	   td[theme-color="薔薇色"		]	{			color: #D53E62;}
+	   td[theme-color="韓紅色"		]	{			color: #E64B6B;}
+	   td[theme-color="珊瑚色"		]	{			color: #FF7F8F;}
+	   td[theme-color="紅梅色"		]	{			color: #DF828A;}
+	   td[theme-color="桃色"		]	{			color: #E38089;}
+	   td[theme-color="真紅"		]	{			color: #A2143C;}
+	   td[theme-color="長春色"		]	{			color: #BC6A71;}
+	   td[theme-color="桜鼠"		]	{			color: #B09697;}
+	   td[theme-color="紅色"		]	{			color: #BE003F;}
+	   td[theme-color="薄紅"		]	{			color: #E87E81;}
+	   td[theme-color="臙脂色"		]	{			color: #AD3140;}
+	   td[theme-color="蘇芳"		]	{			color: #94474B;}
+	   td[theme-color="茜色"		]	{			color: #9E2236;}
+	   td[theme-color="灰桜"		]	{			color: #CDB1AF;}
+	   td[theme-color="退紅"		]	{			color: #DB9996;}
+	   td[theme-color="赤"			]	{			color: #BE0032;}
+	   td[theme-color="朱色"		]	{			color: #EF454A;}
+	   td[theme-color="水柿"		]	{			color: #B8807D;}
+	   td[theme-color="紅樺色"		]	{			color: #9E413F;}
+	   td[theme-color="紅緋"		]	{			color: #EF4644;}
+	   td[theme-color="真赭"		]	{			color: #D97365;}
+	   td[theme-color="浅緋"		]	{			color: #D67567;}
+	   td[theme-color="猩々緋"		]	{			color: #DD3935;}
+	   td[theme-color="鉛丹色"		]	{			color: #D1483E;}
+	   td[theme-color="潤朱"		]	{			color: #B85C50;}
+	   td[theme-color="緋"			]	{			color: #BB4138;}
+	   td[theme-color="深緋"		]	{			color: #773B41;}
+	   td[theme-color="紅海老茶"	]	{			color: #6D3A33;}
+	   td[theme-color="鳶色"		]	{			color: #7A453D;}
+	   td[theme-color="小豆色"		]	{			color: #905D54;}
+	   td[theme-color="弁柄色"		]	{			color: #863E33;}
+	   td[theme-color="空五倍子色"	]	{			color: #644C4E;}
+	   td[theme-color="海老茶"		]	{			color: #693C34;}
+	   td[theme-color="洗朱"		]	{			color: #D07862;}
+	   td[theme-color="照柿"		]	{			color: #D3614C;}
+	   td[theme-color="赤茶"		]	{			color: #AD4E39;}
+	   td[theme-color="赤錆色"		]	{			color: #8D3927;}
+	   td[theme-color="曙色"		]	{			color: #FF9C77;}
+	   td[theme-color="一斤染"		]	{			color: #F5A489;}
+	   td[theme-color="赤香"		]	{			color: #E9A994;}
+	   td[theme-color="黄丹"		]	{			color: #EB6940;}
+	   td[theme-color="柿色"		]	{			color: #DB5C35;}
+	   td[theme-color="丹色"		]	{			color: #CF6442;}
+	   td[theme-color="肉桂色"		]	{			color: #B5725C;}
+	   td[theme-color="赭"			]	{			color: #AA654D;}
+	   td[theme-color="宗伝唐茶"	]	{			color: #9F6855;}
+	   td[theme-color="樺色"		]	{			color: #B64826;}
+	   td[theme-color="柿茶"		]	{			color: #A55439;}
+	   td[theme-color="煉瓦色"		]	{			color: #914C35;}
+	   td[theme-color="栗梅"		]	{			color: #88503E;}
+	   td[theme-color="赤銅色"		]	{			color: #703927;}
+	   td[theme-color="錆色"		]	{			color: #624035;}
+	   td[theme-color="桧皮色"		]	{			color: #8B614F;}
+	   td[theme-color="糸 ﾍﾝﾆ 熏"	]	{			color: #CE7B51;}
+	   td[theme-color="土器色"		]	{			color: #B37455;}
+	   td[theme-color="樺茶"		]	{			color: #945E43;}
+	   td[theme-color="黄櫨染"		]	{			color: #64402F;}
+	   td[theme-color="栗色"		]	{			color: #704B38;}
+	   td[theme-color="代赭色"		]	{			color: #B26235;}
+	   td[theme-color="洗柿"		]	{			color: #E6AB8C;}
+	   td[theme-color="梅染"		]	{			color: #B2866F;}
+	   td[theme-color="渋紙色"		]	{			color: #7F553E;}
+	   td[theme-color="茶褐色"		]	{			color: #7F4422;}
+	   td[theme-color="薄茶"		]	{			color: #CDA185;}
+	   td[theme-color="赤白橡"		]	{			color: #E5AC8A;}
+	   td[theme-color="駱駝色"		]	{			color: #B0764F;}
+	   td[theme-color="黄茶"		]	{			color: #B1632A;}
+	   td[theme-color="肌色"		]	{			color: #F1BB93;}
+	   td[theme-color="紅鬱金"		]	{			color: #F19548;}
+	   td[theme-color="橙色"		]	{			color: #EF810F;}
+	   td[theme-color="赤朽葉"		]	{			color: #BF8353;}
+	   td[theme-color="江戸茶"		]	{			color: #BC8458;}
+	   td[theme-color="胡桃色"		]	{			color: #B17648;}
+	   td[theme-color="焦香"		]	{			color: #AB7851;}
+	   td[theme-color="団十郎茶"	]	{			color: #9A6D4B;}
+	   td[theme-color="丁子茶"		]	{			color: #976E4F;}
+	   td[theme-color="唐茶"		]	{			color: #8A6244;}
+	   td[theme-color="礪茶"		]	{			color: #9C6C4E;}
+	   td[theme-color="茶色"		]	{			color: #6D4C33;}
+	   td[theme-color="焦茶"		]	{			color: #564539;}
+	   td[theme-color="柑子色"		]	{			color: #FAA55C;}
+	   td[theme-color="杏色"		]	{			color: #D89F6D;}
+	   td[theme-color="蜜柑色"		]	{			color: #EB8400;}
+	   td[theme-color="褐色"		]	{			color: #6B3E08;}
+	   td[theme-color="伽羅色"		]	{			color: #D79F6C;}
+	   td[theme-color="黄唐茶"		]	{			color: #725A44;}
+	   td[theme-color="萱草色"		]	{			color: #F8A748;}
+	   td[theme-color="芝翫茶"		]	{			color: #BA9673;}
+	   td[theme-color="狐色"		]	{			color: #C1833C;}
+	   td[theme-color="丁子染"		]	{			color: #BA864D;}
+	   td[theme-color="土色"		]	{			color: #9F6C31;}
+	   td[theme-color="煙草色"		]	{			color: #846545;}
+	   td[theme-color="小麦色"		]	{			color: #D4A168;}
+	   td[theme-color="琥珀色"		]	{			color: #AA7A40;}
+	   td[theme-color="砥粉色"		]	{			color: #D5B28A;}
+	   td[theme-color="白茶"		]	{			color: #C1A589;}
+	   td[theme-color="金茶"		]	{			color: #B47700;}
+	   td[theme-color="柴染"		]	{			color: #94805E;}
+	   td[theme-color="薄卵色"		]	{			color: #EBD0AF;}
+	   td[theme-color="雄黄"		]	{			color: #F9BB5E;}
+	   td[theme-color="卵色"		]	{			color: #F4BD6B;}
+	   td[theme-color="薄香"		]	{			color: #DCC1A1;}
+	   td[theme-color="亜麻色"		]	{			color: #D5C3AD;}
+	   td[theme-color="山吹色"		]	{			color: #F8A900;}
+	   td[theme-color="橙黄色"		]	{			color: #EFAC3D;}
+	   td[theme-color="枯色"		]	{			color: #D6B282;}
+	   td[theme-color="飴色"		]	{			color: #C09658;}
+	   td[theme-color="黄土色"		]	{			color: #B8883B;}
+	   td[theme-color="桑茶"		]	{			color: #B48947;}
+	   td[theme-color="黄橡"		]	{			color: #A98B63;}
+	   td[theme-color="生壁色"		]	{			color: #90806D;}
+	   td[theme-color="朽葉色"		]	{			color: #847461;}
+	   td[theme-color="涅色"		]	{			color: #534636;}
+	   td[theme-color="路考茶"		]	{			color: #826634;}
+	   td[theme-color="櫨色"		]	{			color: #D9A025;}
+	   td[theme-color="向日葵色"	]	{			color: #FFBB00;}
+	   td[theme-color="鬱金色"		]	{			color: #EDAE00;}
+	   td[theme-color="木蘭"		]	{			color: #C7A66C;}
+	   td[theme-color="練色"		]	{			color: #EDE0CD;}
+	   td[theme-color="雌黄"		]	{			color: #F6BE3D;}
+	   td[theme-color="香色"		]	{			color: #D0B484;}
+	   td[theme-color="黄朽葉"		]	{			color: #DDB25D;}
+	   td[theme-color="砂色"		]	{			color: #C5B69E;}
+	   td[theme-color="桑染"		]	{			color: #A68C60;}
+	   td[theme-color="灰汁色"		]	{			color: #9C8E78;}
+	   td[theme-color="媚茶"		]	{			color: #78694F;}
+	   td[theme-color="芥子色"		]	{			color: #C8A65D;}
+	   td[theme-color="支子"		]	{			color: #E7C357;}
+	   td[theme-color="淡黄色"		]	{			color: #FBE28B;}
+	   td[theme-color="黄"			]	{			color: #E3C700;}
+	   td[theme-color="蒲公英色"	]	{			color: #E3C700;}
+	   td[theme-color="油色"		]	{			color: #9F8F5C;}
+	   td[theme-color="鳥の子色"	]	{			color: #EAE1CC;}
+	   td[theme-color="鶯茶"		]	{			color: #6A5F37;}
+	   td[theme-color="利休茶"		]	{			color: #8D8363;}
+	   td[theme-color="刈安色"		]	{			color: #EAD56B;}
+	   td[theme-color="菜の花色"	]	{			color: #DCC820;}
+	   td[theme-color="璃寛茶"		]	{			color: #726B4B;}
+	   td[theme-color="鶸茶"		]	{			color: #8C845B;}
+	   td[theme-color="青朽葉"		]	{			color: #AD9E49;}
+	   td[theme-color="黄檗色"		]	{			color: #D6C949;}
+	   td[theme-color="海松色"		]	{			color: #6B6B4A;}
+	   td[theme-color="柳茶"		]	{			color: #A69F55;}
+	   td[theme-color="女郎花色"	]	{			color: #D0CD00;}
+	   td[theme-color="鶸色"		]	{			color: #C2BD3D;}
+	   td[theme-color="鶯色"		]	{			color: #706C3E;}
+	   td[theme-color="抹茶色"		]	{			color: #ACB767;}
+	   td[theme-color="黄緑"		]	{			color: #BBC000;}
+	   td[theme-color="苔色"		]	{			color: #7C7A37;}
+	   td[theme-color="御召茶"		]	{			color: #7A785E;}
+	   td[theme-color="海松茶"		]	{			color: #57543D;}
+	   td[theme-color="若草色"		]	{			color: #AAB300;}
+	   td[theme-color="萌黄"		]	{			color: #97A61E;}
+	   td[theme-color="苗色"		]	{			color: #A9B06B;}
+	   td[theme-color="柳色"		]	{			color: #A7B166;}
+	   td[theme-color="梅幸茶"		]	{			color: #8F9272;}
+	   td[theme-color="草色"		]	{			color: #737C3E;}
+	   td[theme-color="青白橡"		]	{			color: #767A55;}
+	   td[theme-color="藍海松茶"	]	{			color: #424C38;}
+	   td[theme-color="鶸萌黄"		]	{			color: #82AA3E;}
+	   td[theme-color="岩井茶"		]	{			color: #6A6B5F;}
+	   td[theme-color="若葉色"		]	{			color: #A9C087;}
+	   td[theme-color="山葵色"		]	{			color: #A8C08F;}
+	   td[theme-color="松葉色"		]	{			color: #687E52;}
+	   td[theme-color="裏葉柳"		]	{			color: #C2DBB8;}
+	   td[theme-color="若緑"		]	{			color: #92D78F;}
+	   td[theme-color="浅緑"		]	{			color: #99C395;}
+	   td[theme-color="薄緑"		]	{			color: #AFDFBB;}
+	   td[theme-color="青丹"		]	{			color: #667428;}
+	   td[theme-color="灰緑"		]	{			color: #5F7E66;}
+	   td[theme-color="柳煤竹"		]	{			color: #5A6152;}
+	   td[theme-color="白緑"		]	{			color: #BADBC7;}
+	   td[theme-color="緑"			]	{			color: #00B66E;}
+	   td[theme-color="柳鼠"		]	{			color: #86928B;}
+	   td[theme-color="常磐色"		]	{			color: #007B50;}
+	   td[theme-color="古代-青"		]	{			color: #207955;}
+	   td[theme-color="緑青色"		]	{			color: #4D8169;}
+	   td[theme-color="千歳緑"		]	{			color: #3C6754;}
+	   td[theme-color="革色"		]	{			color: #41584E;}
+	   td[theme-color="緑"			]	{			color: #29603A;}
+	   td[theme-color="深緑"		]	{			color: #005638;}
+	   td[theme-color="暗緑色"		]	{			color: #1B513F;}
+	   td[theme-color="萌葱色"		]	{			color: #00533E;}
+	   td[theme-color="若竹色"		]	{			color: #00A37E;}
+	   td[theme-color="青磁色"		]	{			color: #6DA895;}
+	   td[theme-color="木賊色"		]	{			color: #3C7564;}
+	   td[theme-color="虫襖"		]	{			color: #335B51;}
+	   td[theme-color="青竹色"		]	{			color: #6AA89D;}
+	   td[theme-color="鉄色"		]	{			color: #24433E;}
+	   td[theme-color="青緑"		]	{			color: #008E94;}
+	   td[theme-color="錆浅葱"		]	{			color: #608A8E;}
+	   td[theme-color="御納戸茶"	]	{			color: #3D6569;}
+	   td[theme-color="高麗納戸"	]	{			color: #264E52;}
+	   td[theme-color="水浅葱"		]	{			color: #6D969C;}
+	   td[theme-color="秘色"		]	{			color: #BCD8DD;}
+	   td[theme-color="新橋色"		]	{			color: #53A8B7;}
+	   td[theme-color="浅葱色"		]	{			color: #00859B;}
+	   td[theme-color="白群"		]	{			color: #73B3C1;}
+	   td[theme-color="納戸色"		]	{			color: #00687C;}
+	   td[theme-color="錆御納戸"	]	{			color: #4E6F7B;}
+	   td[theme-color="瓶覗"		]	{			color: #7EB1C1;}
+	   td[theme-color="水色"		]	{			color: #9DCCE0;}
+	   td[theme-color="花浅葱"		]	{			color: #19738D;}
+	   td[theme-color="千草色"		]	{			color: #318BAF;}
+	   td[theme-color="藍鼠"		]	{			color: #576D79;}
+	   td[theme-color="褐返し"		]	{			color: #1C3743;}
+	   td[theme-color="舛花色"		]	{			color: #577B8F;}
+	   td[theme-color="空色"		]	{			color: #89BDDE;}
+	   td[theme-color="薄藍"		]	{			color: #86A0B1;}
+	   td[theme-color="薄縹"		]	{			color: #95ACBF;}
+	   td[theme-color="青"			]	{			color: #006AB6;}
+	   td[theme-color="鉄御納戸"	]	{			color: #445562;}
+	   td[theme-color="浅縹"		]	{			color: #7C9FC3;}
+	   td[theme-color="藍色"		]	{			color: #2B4B65;}
+	   td[theme-color="濃藍"		]	{			color: #223546;}
+	   td[theme-color="薄花色"		]	{			color: #7E9FC3;}
+	   td[theme-color="勿忘草色"	]	{			color: #89ACD7;}
+	   td[theme-color="露草色"		]	{			color: #007BC3;}
+	   td[theme-color="縹色"		]	{			color: #2B618F;}
+	   td[theme-color="青藍"		]	{			color: #204973;}
+	   td[theme-color="紺青"		]	{			color: #3A4861;}
+	   td[theme-color="藍鉄色"		]	{			color: #383E49;}
+	   td[theme-color="瑠璃色"		]	{			color: #00519A;}
+	   td[theme-color="瑠璃紺"		]	{			color: #27477A;}
+	   td[theme-color="紺色"		]	{			color: #343D55;}
+	   td[theme-color="青褐"		]	{			color: #393D4C;}
+	   td[theme-color="花色"		]	{			color: #3B5BA0;}
+	   td[theme-color="杜若色"		]	{			color: #435AA0;}
+	   td[theme-color="褐色"		]	{			color: #3A3C4F;}
+	   td[theme-color="群青色"		]	{			color: #384D98;}
+	   td[theme-color="鉄紺"		]	{			color: #292934;}
+	   td[theme-color="藍錆"		]	{			color: #42446B;}
+	   td[theme-color="藤鼠"		]	{			color: #817EA4;}
+	   td[theme-color="藤納戸"		]	{			color: #69639A;}
+	   td[theme-color="紫苑色"		]	{			color: #6A658A;}
+	   td[theme-color="桔梗色"		]	{			color: #4347A2;}
+	   td[theme-color="紺藍"		]	{			color: #353573;}
+	   td[theme-color="藤色"		]	{			color: #A294C8;}
+	   td[theme-color="藤紫"		]	{			color: #9883C9;}
+	   td[theme-color="楝色"		]	{			color: #9985BB;}
+	   td[theme-color="青紫"		]	{			color: #7445AA;}
+	   td[theme-color="菫色"		]	{			color: #714C99;}
+	   td[theme-color="鳩羽色"		]	{			color: #665971;}
+	   td[theme-color="花紫"		]	{			color: #563C70;}
+	   td[theme-color="半色"		]	{			color: #A16BBD;}
+	   td[theme-color="菖蒲色"		]	{			color: #744B98;}
+	   td[theme-color="江戸紫"		]	{			color: #614876;}
+	   td[theme-color="似紫"		]	{			color: #70547B;}
+	   td[theme-color="二藍"		]	{			color: #5F4C65;}
+	   td[theme-color="薄色"		]	{			color: #A797A9;}
+	   td[theme-color="紅藤"		]	{			color: #BD8CBC;}
+	   td[theme-color="紫"			]	{			color: #A757A8;}
+	   td[theme-color="京紫"		]	{			color: #785078;}
+	   td[theme-color="古代紫"		]	{			color: #765276;}
+	   td[theme-color="茄子紺"		]	{			color: #473946;}
+	   td[theme-color="紫紺"		]	{			color: #422C41;}
+	   td[theme-color="菖蒲色"		]	{			color: #C573B2;}
+	   td[theme-color="紅紫"		]	{			color: #8D427E;}
+	   td[theme-color="滅紫"		]	{			color: #564251;}
+	   td[theme-color="葡萄染"		]	{			color: #705765;}
+	   td[theme-color="葡萄鼠"		]	{			color: #6D5964;}
+	   td[theme-color="黒紫"		]	{			color: #2B1838;}
+	   td[theme-color="牡丹色"		]	{			color: #C94093;}
+	   td[theme-color="殷紅色"		]	{			color: #723057;}
+	   td[theme-color="石竹色"		]	{			color: #E7A4BE;}
+	   td[theme-color="赤紫"		]	{			color: #DA508F;}
+	   td[theme-color="撫子色"		]	{			color: #D997AF;}
+	   td[theme-color="白"			]	{			color: #F0F0F0;}
+	   td[theme-color="胡粉色"		]	{			color: #EBE7E1;}
+	   td[theme-color="生成色"		]	{			color: #EAE0D5;}
+	   td[theme-color="象牙色"		]	{			color: #DED2BF;}
+	   td[theme-color="灰白色"		]	{			color: #D3D3D3;}
+	   td[theme-color="深川鼠"		]	{			color: #A0AE9F;}
+	   td[theme-color="薄鈍色"		]	{			color: #AAAAAA;}
+	   td[theme-color="銀鼠"		]	{			color: #9C9C9C;}
+	   td[theme-color="薄鼠"		]	{			color: #938D98;}
+	   td[theme-color="茶鼠"		]	{			color: #998D86;}
+	   td[theme-color="薄墨色"		]	{			color: #8F8F8F;}
+	   td[theme-color="鼠色"		]	{			color: #838383;}
+	   td[theme-color="山鳩色"		]	{			color: #777866;}
+	   td[theme-color="利休鼠"		]	{			color: #6E7972;}
+	   td[theme-color="鉛色"		]	{			color: #72777D;}
+	   td[theme-color="灰色"		]	{			color: #767676;}
+	   td[theme-color="青鈍"		]	{			color: #606D69;}
+	   td[theme-color="鈍色"		]	{			color: #5E5E5F;}
+	   td[theme-color="錆鼠"		]	{			color: #455659;}
+	   td[theme-color="煤竹色"		]	{			color: #5D5245;}
+	   td[theme-color="濃鼠"		]	{			color: #4A474D;}
+	   td[theme-color="千歳茶"		]	{			color: #48493F;}
+	   td[theme-color="紅消鼠"		]	{			color: #4E4546;}
+	   td[theme-color="憲法色"		]	{			color: #4E473F;}
+	   td[theme-color="黒橡"		]	{			color: #484848;}
+	   td[theme-color="消炭色"		]	{			color: #3E3E3E;}
+	   td[theme-color="黒茶"		]	{			color: #3E312B;}
+	   td[theme-color="檳榔子染"	]	{			color: #423D3B;}
+	   td[theme-color="墨"			]	{			color: #343434;}
+	   td[theme-color="紫黒色"		]	{			color: #2D292E;}
+	   td[theme-color="黒"			]	{			color: #2A2A2A;}
+	   td[theme-color="漆黒"		]	{			color: #212121;}
+
+/* ==========================================================================
+	template : group処理
+=========================================================================== */
+	/* group タイトルの帯背景色 */
+	table[theme-color="default"		]	{background-color: #207955;}	/*data(stady-theme-color);*/
+	table[theme-color="鴇色"		]	{background-color: #FA9CB8;}
+	table[theme-color="朱華"		]	{background-color: #EBA0A2;}
+	table[theme-color="躑躅色"		]	{background-color: #CF4078;}
+	table[theme-color="薄色"		]	{background-color: #FFD3E1;}
+	table[theme-color="梅鼠"		]	{background-color: #A4888F;}
+	table[theme-color="濃色"		]	{background-color: #654D53;}
+	table[theme-color="桜色"		]	{background-color: #FBDADE;}
+	table[theme-color="今様色"		]	{background-color: #BF526B;}
+	table[theme-color="苺色"		]	{background-color: #A23A54;}
+	table[theme-color="海老色"		]	{background-color: #6D3843;}
+	table[theme-color="薔薇色"		]	{background-color: #D53E62;}
+	table[theme-color="韓紅色"		]	{background-color: #E64B6B;}
+	table[theme-color="珊瑚色"		]	{background-color: #FF7F8F;}
+	table[theme-color="紅梅色"		]	{background-color: #DF828A;}
+	table[theme-color="桃色"		]	{background-color: #E38089;}
+	table[theme-color="真紅"		]	{background-color: #A2143C;}
+	table[theme-color="長春色"		]	{background-color: #BC6A71;}
+	table[theme-color="桜鼠"		]	{background-color: #B09697;}
+	table[theme-color="紅色"		]	{background-color: #BE003F;}
+	table[theme-color="薄紅"		]	{background-color: #E87E81;}
+	table[theme-color="臙脂色"		]	{background-color: #AD3140;}
+	table[theme-color="蘇芳"		]	{background-color: #94474B;}
+	table[theme-color="茜色"		]	{background-color: #9E2236;}
+	table[theme-color="灰桜"		]	{background-color: #CDB1AF;}
+	table[theme-color="退紅"		]	{background-color: #DB9996;}
+	table[theme-color="赤"			]	{background-color: #BE0032;}
+	table[theme-color="朱色"		]	{background-color: #EF454A;}
+	table[theme-color="水柿"		]	{background-color: #B8807D;}
+	table[theme-color="紅樺色"		]	{background-color: #9E413F;}
+	table[theme-color="紅緋"		]	{background-color: #EF4644;}
+	table[theme-color="真赭"		]	{background-color: #D97365;}
+	table[theme-color="浅緋"		]	{background-color: #D67567;}
+	table[theme-color="猩々緋"		]	{background-color: #DD3935;}
+	table[theme-color="鉛丹色"		]	{background-color: #D1483E;}
+	table[theme-color="潤朱"		]	{background-color: #B85C50;}
+	table[theme-color="緋"			]	{background-color: #BB4138;}
+	table[theme-color="深緋"		]	{background-color: #773B41;}
+	table[theme-color="紅海老茶"	]	{background-color: #6D3A33;}
+	table[theme-color="鳶色"		]	{background-color: #7A453D;}
+	table[theme-color="小豆色"		]	{background-color: #905D54;}
+	table[theme-color="弁柄色"		]	{background-color: #863E33;}
+	table[theme-color="空五倍子色"	]	{background-color: #644C4E;}
+	table[theme-color="海老茶"		]	{background-color: #693C34;}
+	table[theme-color="洗朱"		]	{background-color: #D07862;}
+	table[theme-color="照柿"		]	{background-color: #D3614C;}
+	table[theme-color="赤茶"		]	{background-color: #AD4E39;}
+	table[theme-color="赤錆色"		]	{background-color: #8D3927;}
+	table[theme-color="曙色"		]	{background-color: #FF9C77;}
+	table[theme-color="一斤染"		]	{background-color: #F5A489;}
+	table[theme-color="赤香"		]	{background-color: #E9A994;}
+	table[theme-color="黄丹"		]	{background-color: #EB6940;}
+	table[theme-color="柿色"		]	{background-color: #DB5C35;}
+	table[theme-color="丹色"		]	{background-color: #CF6442;}
+	table[theme-color="肉桂色"		]	{background-color: #B5725C;}
+	table[theme-color="赭"			]	{background-color: #AA654D;}
+	table[theme-color="宗伝唐茶"	]	{background-color: #9F6855;}
+	table[theme-color="樺色"		]	{background-color: #B64826;}
+	table[theme-color="柿茶"		]	{background-color: #A55439;}
+	table[theme-color="煉瓦色"		]	{background-color: #914C35;}
+	table[theme-color="栗梅"		]	{background-color: #88503E;}
+	table[theme-color="赤銅色"		]	{background-color: #703927;}
+	table[theme-color="錆色"		]	{background-color: #624035;}
+	table[theme-color="桧皮色"		]	{background-color: #8B614F;}
+	table[theme-color="糸 ﾍﾝﾆ 熏"	]	{background-color: #CE7B51;}
+	table[theme-color="土器色"		]	{background-color: #B37455;}
+	table[theme-color="樺茶"		]	{background-color: #945E43;}
+	table[theme-color="黄櫨染"		]	{background-color: #64402F;}
+	table[theme-color="栗色"		]	{background-color: #704B38;}
+	table[theme-color="代赭色"		]	{background-color: #B26235;}
+	table[theme-color="洗柿"		]	{background-color: #E6AB8C;}
+	table[theme-color="梅染"		]	{background-color: #B2866F;}
+	table[theme-color="渋紙色"		]	{background-color: #7F553E;}
+	table[theme-color="茶褐色"		]	{background-color: #7F4422;}
+	table[theme-color="薄茶"		]	{background-color: #CDA185;}
+	table[theme-color="赤白橡"		]	{background-color: #E5AC8A;}
+	table[theme-color="駱駝色"		]	{background-color: #B0764F;}
+	table[theme-color="黄茶"		]	{background-color: #B1632A;}
+	table[theme-color="肌色"		]	{background-color: #F1BB93;}
+	table[theme-color="紅鬱金"		]	{background-color: #F19548;}
+	table[theme-color="橙色"		]	{background-color: #EF810F;}
+	table[theme-color="赤朽葉"		]	{background-color: #BF8353;}
+	table[theme-color="江戸茶"		]	{background-color: #BC8458;}
+	table[theme-color="胡桃色"		]	{background-color: #B17648;}
+	table[theme-color="焦香"		]	{background-color: #AB7851;}
+	table[theme-color="団十郎茶"	]	{background-color: #9A6D4B;}
+	table[theme-color="丁子茶"		]	{background-color: #976E4F;}
+	table[theme-color="唐茶"		]	{background-color: #8A6244;}
+	table[theme-color="礪茶"		]	{background-color: #9C6C4E;}
+	table[theme-color="茶色"		]	{background-color: #6D4C33;}
+	table[theme-color="焦茶"		]	{background-color: #564539;}
+	table[theme-color="柑子色"		]	{background-color: #FAA55C;}
+	table[theme-color="杏色"		]	{background-color: #D89F6D;}
+	table[theme-color="蜜柑色"		]	{background-color: #EB8400;}
+	table[theme-color="褐色"		]	{background-color: #6B3E08;}
+	table[theme-color="伽羅色"		]	{background-color: #D79F6C;}
+	table[theme-color="黄唐茶"		]	{background-color: #725A44;}
+	table[theme-color="萱草色"		]	{background-color: #F8A748;}
+	table[theme-color="芝翫茶"		]	{background-color: #BA9673;}
+	table[theme-color="狐色"		]	{background-color: #C1833C;}
+	table[theme-color="丁子染"		]	{background-color: #BA864D;}
+	table[theme-color="土色"		]	{background-color: #9F6C31;}
+	table[theme-color="煙草色"		]	{background-color: #846545;}
+	table[theme-color="小麦色"		]	{background-color: #D4A168;}
+	table[theme-color="琥珀色"		]	{background-color: #AA7A40;}
+	table[theme-color="砥粉色"		]	{background-color: #D5B28A;}
+	table[theme-color="白茶"		]	{background-color: #C1A589;}
+	table[theme-color="金茶"		]	{background-color: #B47700;}
+	table[theme-color="柴染"		]	{background-color: #94805E;}
+	table[theme-color="薄卵色"		]	{background-color: #EBD0AF;}
+	table[theme-color="雄黄"		]	{background-color: #F9BB5E;}
+	table[theme-color="卵色"		]	{background-color: #F4BD6B;}
+	table[theme-color="薄香"		]	{background-color: #DCC1A1;}
+	table[theme-color="亜麻色"		]	{background-color: #D5C3AD;}
+	table[theme-color="山吹色"		]	{background-color: #F8A900;}
+	table[theme-color="橙黄色"		]	{background-color: #EFAC3D;}
+	table[theme-color="枯色"		]	{background-color: #D6B282;}
+	table[theme-color="飴色"		]	{background-color: #C09658;}
+	table[theme-color="黄土色"		]	{background-color: #B8883B;}
+	table[theme-color="桑茶"		]	{background-color: #B48947;}
+	table[theme-color="黄橡"		]	{background-color: #A98B63;}
+	table[theme-color="生壁色"		]	{background-color: #90806D;}
+	table[theme-color="朽葉色"		]	{background-color: #847461;}
+	table[theme-color="涅色"		]	{background-color: #534636;}
+	table[theme-color="路考茶"		]	{background-color: #826634;}
+	table[theme-color="櫨色"		]	{background-color: #D9A025;}
+	table[theme-color="向日葵色"	]	{background-color: #FFBB00;}
+	table[theme-color="鬱金色"		]	{background-color: #EDAE00;}
+	table[theme-color="木蘭"		]	{background-color: #C7A66C;}
+	table[theme-color="練色"		]	{background-color: #EDE0CD;}
+	table[theme-color="雌黄"		]	{background-color: #F6BE3D;}
+	table[theme-color="香色"		]	{background-color: #D0B484;}
+	table[theme-color="黄朽葉"		]	{background-color: #DDB25D;}
+	table[theme-color="砂色"		]	{background-color: #C5B69E;}
+	table[theme-color="桑染"		]	{background-color: #A68C60;}
+	table[theme-color="灰汁色"		]	{background-color: #9C8E78;}
+	table[theme-color="媚茶"		]	{background-color: #78694F;}
+	table[theme-color="芥子色"		]	{background-color: #C8A65D;}
+	table[theme-color="支子"		]	{background-color: #E7C357;}
+	table[theme-color="淡黄色"		]	{background-color: #FBE28B;}
+	table[theme-color="黄"			]	{background-color: #E3C700;}
+	table[theme-color="蒲公英色"	]	{background-color: #E3C700;}
+	table[theme-color="油色"		]	{background-color: #9F8F5C;}
+	table[theme-color="鳥の子色"	]	{background-color: #EAE1CC;}
+	table[theme-color="鶯茶"		]	{background-color: #6A5F37;}
+	table[theme-color="利休茶"		]	{background-color: #8D8363;}
+	table[theme-color="刈安色"		]	{background-color: #EAD56B;}
+	table[theme-color="菜の花色"	]	{background-color: #DCC820;}
+	table[theme-color="璃寛茶"		]	{background-color: #726B4B;}
+	table[theme-color="鶸茶"		]	{background-color: #8C845B;}
+	table[theme-color="青朽葉"		]	{background-color: #AD9E49;}
+	table[theme-color="黄檗色"		]	{background-color: #D6C949;}
+	table[theme-color="海松色"		]	{background-color: #6B6B4A;}
+	table[theme-color="柳茶"		]	{background-color: #A69F55;}
+	table[theme-color="女郎花色"	]	{background-color: #D0CD00;}
+	table[theme-color="鶸色"		]	{background-color: #C2BD3D;}
+	table[theme-color="鶯色"		]	{background-color: #706C3E;}
+	table[theme-color="抹茶色"		]	{background-color: #ACB767;}
+	table[theme-color="黄緑"		]	{background-color: #BBC000;}
+	table[theme-color="苔色"		]	{background-color: #7C7A37;}
+	table[theme-color="御召茶"		]	{background-color: #7A785E;}
+	table[theme-color="海松茶"		]	{background-color: #57543D;}
+	table[theme-color="若草色"		]	{background-color: #AAB300;}
+	table[theme-color="萌黄"		]	{background-color: #97A61E;}
+	table[theme-color="苗色"		]	{background-color: #A9B06B;}
+	table[theme-color="柳色"		]	{background-color: #A7B166;}
+	table[theme-color="梅幸茶"		]	{background-color: #8F9272;}
+	table[theme-color="草色"		]	{background-color: #737C3E;}
+	table[theme-color="青白橡"		]	{background-color: #767A55;}
+	table[theme-color="藍海松茶"	]	{background-color: #424C38;}
+	table[theme-color="鶸萌黄"		]	{background-color: #82AA3E;}
+	table[theme-color="岩井茶"		]	{background-color: #6A6B5F;}
+	table[theme-color="若葉色"		]	{background-color: #A9C087;}
+	table[theme-color="山葵色"		]	{background-color: #A8C08F;}
+	table[theme-color="松葉色"		]	{background-color: #687E52;}
+	table[theme-color="裏葉柳"		]	{background-color: #C2DBB8;}
+	table[theme-color="若緑"		]	{background-color: #92D78F;}
+	table[theme-color="浅緑"		]	{background-color: #99C395;}
+	table[theme-color="薄緑"		]	{background-color: #AFDFBB;}
+	table[theme-color="青丹"		]	{background-color: #667428;}
+	table[theme-color="灰緑"		]	{background-color: #5F7E66;}
+	table[theme-color="柳煤竹"		]	{background-color: #5A6152;}
+	table[theme-color="白緑"		]	{background-color: #BADBC7;}
+	table[theme-color="緑"			]	{background-color: #00B66E;}
+	table[theme-color="柳鼠"		]	{background-color: #86928B;}
+	table[theme-color="常磐色"		]	{background-color: #007B50;}
+	table[theme-color="古代-青"		]	{background-color: #207955;}
+	table[theme-color="緑青色"		]	{background-color: #4D8169;}
+	table[theme-color="千歳緑"		]	{background-color: #3C6754;}
+	table[theme-color="革色"		]	{background-color: #41584E;}
+	table[theme-color="緑"			]	{background-color: #29603A;}
+	table[theme-color="深緑"		]	{background-color: #005638;}
+	table[theme-color="暗緑色"		]	{background-color: #1B513F;}
+	table[theme-color="萌葱色"		]	{background-color: #00533E;}
+	table[theme-color="若竹色"		]	{background-color: #00A37E;}
+	table[theme-color="青磁色"		]	{background-color: #6DA895;}
+	table[theme-color="木賊色"		]	{background-color: #3C7564;}
+	table[theme-color="虫襖"		]	{background-color: #335B51;}
+	table[theme-color="青竹色"		]	{background-color: #6AA89D;}
+	table[theme-color="鉄色"		]	{background-color: #24433E;}
+	table[theme-color="青緑"		]	{background-color: #008E94;}
+	table[theme-color="錆浅葱"		]	{background-color: #608A8E;}
+	table[theme-color="御納戸茶"	]	{background-color: #3D6569;}
+	table[theme-color="高麗納戸"	]	{background-color: #264E52;}
+	table[theme-color="水浅葱"		]	{background-color: #6D969C;}
+	table[theme-color="秘色"		]	{background-color: #BCD8DD;}
+	table[theme-color="新橋色"		]	{background-color: #53A8B7;}
+	table[theme-color="浅葱色"		]	{background-color: #00859B;}
+	table[theme-color="白群"		]	{background-color: #73B3C1;}
+	table[theme-color="納戸色"		]	{background-color: #00687C;}
+	table[theme-color="錆御納戸"	]	{background-color: #4E6F7B;}
+	table[theme-color="瓶覗"		]	{background-color: #7EB1C1;}
+	table[theme-color="水色"		]	{background-color: #9DCCE0;}
+	table[theme-color="花浅葱"		]	{background-color: #19738D;}
+	table[theme-color="千草色"		]	{background-color: #318BAF;}
+	table[theme-color="藍鼠"		]	{background-color: #576D79;}
+	table[theme-color="褐返し"		]	{background-color: #1C3743;}
+	table[theme-color="舛花色"		]	{background-color: #577B8F;}
+	table[theme-color="空色"		]	{background-color: #89BDDE;}
+	table[theme-color="薄藍"		]	{background-color: #86A0B1;}
+	table[theme-color="薄縹"		]	{background-color: #95ACBF;}
+	table[theme-color="青"			]	{background-color: #006AB6;}
+	table[theme-color="鉄御納戸"	]	{background-color: #445562;}
+	table[theme-color="浅縹"		]	{background-color: #7C9FC3;}
+	table[theme-color="藍色"		]	{background-color: #2B4B65;}
+	table[theme-color="濃藍"		]	{background-color: #223546;}
+	table[theme-color="薄花色"		]	{background-color: #7E9FC3;}
+	table[theme-color="勿忘草色"	]	{background-color: #89ACD7;}
+	table[theme-color="露草色"		]	{background-color: #007BC3;}
+	table[theme-color="縹色"		]	{background-color: #2B618F;}
+	table[theme-color="青藍"		]	{background-color: #204973;}
+	table[theme-color="紺青"		]	{background-color: #3A4861;}
+	table[theme-color="藍鉄色"		]	{background-color: #383E49;}
+	table[theme-color="瑠璃色"		]	{background-color: #00519A;}
+	table[theme-color="瑠璃紺"		]	{background-color: #27477A;}
+	table[theme-color="紺色"		]	{background-color: #343D55;}
+	table[theme-color="青褐"		]	{background-color: #393D4C;}
+	table[theme-color="花色"		]	{background-color: #3B5BA0;}
+	table[theme-color="杜若色"		]	{background-color: #435AA0;}
+	table[theme-color="褐色"		]	{background-color: #3A3C4F;}
+	table[theme-color="群青色"		]	{background-color: #384D98;}
+	table[theme-color="鉄紺"		]	{background-color: #292934;}
+	table[theme-color="藍錆"		]	{background-color: #42446B;}
+	table[theme-color="藤鼠"		]	{background-color: #817EA4;}
+	table[theme-color="藤納戸"		]	{background-color: #69639A;}
+	table[theme-color="紫苑色"		]	{background-color: #6A658A;}
+	table[theme-color="桔梗色"		]	{background-color: #4347A2;}
+	table[theme-color="紺藍"		]	{background-color: #353573;}
+	table[theme-color="藤色"		]	{background-color: #A294C8;}
+	table[theme-color="藤紫"		]	{background-color: #9883C9;}
+	table[theme-color="楝色"		]	{background-color: #9985BB;}
+	table[theme-color="青紫"		]	{background-color: #7445AA;}
+	table[theme-color="菫色"		]	{background-color: #714C99;}
+	table[theme-color="鳩羽色"		]	{background-color: #665971;}
+	table[theme-color="花紫"		]	{background-color: #563C70;}
+	table[theme-color="半色"		]	{background-color: #A16BBD;}
+	table[theme-color="菖蒲色"		]	{background-color: #744B98;}
+	table[theme-color="江戸紫"		]	{background-color: #614876;}
+	table[theme-color="似紫"		]	{background-color: #70547B;}
+	table[theme-color="二藍"		]	{background-color: #5F4C65;}
+	table[theme-color="薄色"		]	{background-color: #A797A9;}
+	table[theme-color="紅藤"		]	{background-color: #BD8CBC;}
+	table[theme-color="紫"			]	{background-color: #A757A8;}
+	table[theme-color="京紫"		]	{background-color: #785078;}
+	table[theme-color="古代紫"		]	{background-color: #765276;}
+	table[theme-color="茄子紺"		]	{background-color: #473946;}
+	table[theme-color="紫紺"		]	{background-color: #422C41;}
+	table[theme-color="菖蒲色"		]	{background-color: #C573B2;}
+	table[theme-color="紅紫"		]	{background-color: #8D427E;}
+	table[theme-color="滅紫"		]	{background-color: #564251;}
+	table[theme-color="葡萄染"		]	{background-color: #705765;}
+	table[theme-color="葡萄鼠"		]	{background-color: #6D5964;}
+	table[theme-color="黒紫"		]	{background-color: #2B1838;}
+	table[theme-color="牡丹色"		]	{background-color: #C94093;}
+	table[theme-color="殷紅色"		]	{background-color: #723057;}
+	table[theme-color="石竹色"		]	{background-color: #E7A4BE;}
+	table[theme-color="赤紫"		]	{background-color: #DA508F;}
+	table[theme-color="撫子色"		]	{background-color: #D997AF;}
+	table[theme-color="白"			]	{background-color: #F0F0F0;}
+	table[theme-color="胡粉色"		]	{background-color: #EBE7E1;}
+	table[theme-color="生成色"		]	{background-color: #EAE0D5;}
+	table[theme-color="象牙色"		]	{background-color: #DED2BF;}
+	table[theme-color="灰白色"		]	{background-color: #D3D3D3;}
+	table[theme-color="深川鼠"		]	{background-color: #A0AE9F;}
+	table[theme-color="薄鈍色"		]	{background-color: #AAAAAA;}
+	table[theme-color="銀鼠"		]	{background-color: #9C9C9C;}
+	table[theme-color="薄鼠"		]	{background-color: #938D98;}
+	table[theme-color="茶鼠"		]	{background-color: #998D86;}
+	table[theme-color="薄墨色"		]	{background-color: #8F8F8F;}
+	table[theme-color="鼠色"		]	{background-color: #838383;}
+	table[theme-color="山鳩色"		]	{background-color: #777866;}
+	table[theme-color="利休鼠"		]	{background-color: #6E7972;}
+	table[theme-color="鉛色"		]	{background-color: #72777D;}
+	table[theme-color="灰色"		]	{background-color: #767676;}
+	table[theme-color="青鈍"		]	{background-color: #606D69;}
+	table[theme-color="鈍色"		]	{background-color: #5E5E5F;}
+	table[theme-color="錆鼠"		]	{background-color: #455659;}
+	table[theme-color="煤竹色"		]	{background-color: #5D5245;}
+	table[theme-color="濃鼠"		]	{background-color: #4A474D;}
+	table[theme-color="千歳茶"		]	{background-color: #48493F;}
+	table[theme-color="紅消鼠"		]	{background-color: #4E4546;}
+	table[theme-color="憲法色"		]	{background-color: #4E473F;}
+	table[theme-color="黒橡"		]	{background-color: #484848;}
+	table[theme-color="消炭色"		]	{background-color: #3E3E3E;}
+	table[theme-color="黒茶"		]	{background-color: #3E312B;}
+	table[theme-color="檳榔子染"	]	{background-color: #423D3B;}
+	table[theme-color="墨"			]	{background-color: #343434;}
+	table[theme-color="紫黒色"		]	{background-color: #2D292E;}
+	table[theme-color="黒"			]	{background-color: #2A2A2A;}
+	table[theme-color="漆黒"		]	{background-color: #212121;}
+
+	#group-title-table {
+		width: 100%;
+		color: #F0F0F0;				/*data(stady-title-color);*/
+	}
+	#group-title-td {
+		padding: 1px 0px 1px 30px;
+		font-weight: bold;
+	}
+
+/* ==========================================================================
+	template : 出力
+=========================================================================== */
+	#item-data-01 {
+		width: 2%;
+		text-align: center;
+		vertical-align: top;
+	/*
+	 *	text-align
+	 *	（水平方向） 	left 		左寄せ
+	 *					center 		中央揃え
+	 *					right 		右寄せ
+	 *					justify 	両端揃え
+	 *	vertical-align
+	 *	（垂直方向） 	baseline 	1行目のベースラインを揃える
+	 *					top 		上揃え
+	 *					middle	 	中央揃え
+	 *					bottom 		下揃え
+	 */
+	}
+	#item-data-01 img {
+		max-width: 24px;
+/*		width: 24px;*/
+	}
+	#item-data-02 {
+		width: 25%;
+		color:#00519A;				/*data(stady-link-color);*/
+		text-decoration:underline;
+		line-height: 150%;
+	}
+	#item-data-03 {
+		color:#343434;				/*data(stady-nornal-color);*/
+		font-size: 90%;
+	}
+	a:visited {	/* 訪問済みリンク */
+		color:				#00519A;				/*data(stady-link-color);*/
+		text-decoration:	none;
+	}
+	a:hover {	/* カーソルが上に乗った状態のリンク */
+		color:				#00519A;				/*data(stady-link-color);*/
+		text-decoration:	underline;
+		font-weight:		bold;
+	}
+	a:link {	/* 未訪問のリンク */
+		color:				#00519A;				/*data(stady-link-color);*/
+		text-decoration:	none;
+	}
+	a:alink {	/* クリックしたとき */
+		color:				#00519A;
+		text-decoration:	underline;
+		font-weight:		bold;
+	}

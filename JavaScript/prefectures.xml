@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<prefectures>
+	<prefecture id="1">
+		<name>北海道</name>
+		<capital>札幌</capital>
+		<area unit="sqkm">78420</area>
+		<population>5691737</population>
+	</prefecture>
+	<prefecture id="2">
+		<name>青森県</name>
+		<capital>青森</capital>
+		<area unit="sqkm">9606</area>
+		<population>1504358</population>
+	</prefecture>
+	<prefecture id="3">
+		<name>岩手県</name>
+		<capital>盛岡</capital>
+		<area unit="sqkm">15278</area>
+		<population>1427987</population>
+	</prefecture>
+	<prefecture id="4">
+		<name>宮城県</name>
+		<capital>仙台</capital>
+		<area unit="sqkm">7285</area>
+		<population>2340145</population>
+	</prefecture>
+	<prefecture id="5">
+		<name>秋田県</name>
+		<capital>秋田</capital>
+		<area unit="sqkm">11613</area>
+		<population>1209196</population>
+	</prefecture>
+	<prefecture id="6">
+		<name>山形県</name>
+		<capital>山形</capital>
+		<area unit="sqkm">9323</area>
+		<population>1249165</population>
+	</prefecture>
+	<prefecture id="7">
+		<name>福島県</name>
+		<capital>福島</capital>
+		<area unit="sqkm">13782</area>
+		<population>2138605</population>
+	</prefecture>
+	<prefecture id="8">
+		<name>茨城県</name>
+		<capital>水戸</capital>
+		<area unit="sqkm">6094</area>
+		<population>2990472</population>
+	</prefecture>
+	<prefecture id="9">
+		<name>栃木県</name>
+		<capital>宇都宮</capital>
+		<area unit="sqkm">6408</area>
+		<population>1998186</population>
+	</prefecture>
+	<prefecture id="10">
+		<name>群馬県</name>
+		<capital>前橋</capital>
+		<area unit="sqkm">6363</area>
+		<population>2013753</population>
+	</prefecture>
+	<prefecture id="11">
+		<name>埼玉県</name>
+		<capital>浦和</capital>
+		<area unit="sqkm">3797</area>
+		<population>6838164</population>
+	</prefecture>
+	<prefecture id="12">
+		<name>千葉県</name>
+		<capital>千葉</capital>
+		<area unit="sqkm">5156</area>
+		<population>5863182</population>
+	</prefecture>
+	<prefecture id="13">
+		<name>東京都</name>
+		<capital>東京</capital>
+		<area unit="sqkm">2189</area>
+		<population>11680490</population>
+	</prefecture>
+	<prefecture id="14">
+		<name>神奈川県</name>
+		<capital>横浜</capital>
+		<area unit="sqkm">2414</area>
+		<population>8324355</population>
+	</prefecture>
+	<prefecture id="15">
+		<name>新潟県</name>
+		<capital>新潟</capital>
+		<area unit="sqkm">12582</area>
+		<population>2487980</population>
+	</prefecture>
+	<prefecture id="16">
+		<name>富山県</name>
+		<capital>富山</capital>
+		<area unit="sqkm">4246</area>
+		<population>1126782</population>
+	</prefecture>
+	<prefecture id="17">
+		<name>石川県</name>
+		<capital>金沢</capital>
+		<area unit="sqkm">4185</area>
+		<population>1175511</population>
+	</prefecture>
+	<prefecture id="18">
+		<name>福井県</name>
+		<capital>福井</capital>
+		<area unit="sqkm">4188</area>
+		<population>828087</population>
+	</prefecture>
+	<prefecture id="19">
+		<name>山梨県</name>
+		<capital>甲府</capital>
+		<area unit="sqkm">4465</area>
+		<population>883847</population>
+	</prefecture>
+	<prefecture id="20">
+		<name>長野県</name>
+		<capital>長野</capital>
+		<area unit="sqkm">13585</area>
+		<population>2299468</population>
+	</prefecture>
+	<prefecture id="21">
+		<name>岐阜県</name>
+		<capital>岐阜</capital>
+		<area unit="sqkm">10598</area>
+		<population>2108530</population>
+	</prefecture>
+	<prefecture id="22">
+		<name>静岡県</name>
+		<capital>静岡</capital>
+		<area unit="sqkm">7779</area>
+		<population>3754758</population>
+	</prefecture>
+	<prefecture id="23">
+		<name>愛知県</name>
+		<capital>名古屋</capital>
+		<area unit="sqkm">5151</area>
+		<population>6875723</population>
+	</prefecture>
+	<prefecture id="24">
+		<name>三重県</name>
+		<capital>津</capital>
+		<area unit="sqkm">5774</area>
+		<population>1855860</population>
+	</prefecture>
+	<prefecture id="25">
+		<name>滋賀県</name>
+		<capital>大津</capital>
+		<area unit="sqkm">4107</area>
+		<population>1316331</population>
+	</prefecture>
+	<prefecture id="26">
+		<name>奈良県</name>
+		<capital>奈良</capital>
+		<area unit="sqkm">3691</area>
+		<population>1447496</population>
+	</prefecture>
+	<prefecture id="27">
+		<name>和歌山県</name>
+		<capital>和歌山</capital>
+		<area unit="sqkm">4724</area>
+		<population>1094120</population>
+	</prefecture>
+	<prefecture id="28">
+		<name>京都府</name>
+		<capital>京都</capital>
+		<area unit="sqkm">4612</area>
+		<population>2561860</population>
+	</prefecture>
+	<prefecture id="29">
+		<name>大阪府</name>
+		<capital>大阪</capital>
+		<area unit="sqkm">1892</area>
+		<population>8624045</population>
+	</prefecture>
+	<prefecture id="30">
+		<name>兵庫県</name>
+		<capital>神戸</capital>
+		<area unit="sqkm">8387</area>
+		<population>5500842</population>
+	</prefecture>
+	<prefecture id="31">
+		<name>岡山県</name>
+		<capital>岡山</capital>
+		<area unit="sqkm">7111</area>
+		<population>1958385</population>
+	</prefecture>
+	<prefecture id="32">
+		<name>鳥取県</name>
+		<capital>鳥取</capital>
+		<area unit="sqkm">3507</area>
+		<population>618868</population>
+	</prefecture>
+	<prefecture id="33">
+		<name>島根県</name>
+		<capital>松江</capital>
+		<area unit="sqkm">6706</area>
+		<population>765980</population>
+	</prefecture>
+	<prefecture id="34">
+		<name>広島県</name>
+		<capital>広島</capital>
+		<area unit="sqkm">8475</area>
+		<population>2876405</population>
+	</prefecture>
+	<prefecture id="35">
+		<name>山口県</name>
+		<capital>山口</capital>
+		<area unit="sqkm">6110</area>
+		<population>1540354</population>
+	</prefecture>
+	<prefecture id="36">
+		<name>徳島県</name>
+		<capital>徳島</capital>
+		<area unit="sqkm">4144</area>
+		<population>835781</population>
+	</prefecture>
+	<prefecture id="37">
+		<name>香川県</name>
+		<capital>高松</capital>
+		<area unit="sqkm">1875</area>
+		<population>1035579</population>
+	</prefecture>
+	<prefecture id="38">
+		<name>愛媛県</name>
+		<capital>松山</capital>
+		<area unit="sqkm">5675</area>
+		<population>1517190</population>
+	</prefecture>
+	<prefecture id="39">
+		<name>高知県</name>
+		<capital>高知</capital>
+		<area unit="sqkm">7104</area>
+		<population>821199</population>
+	</prefecture>
+	<prefecture id="40">
+		<name>福岡県</name>
+		<capital>福岡</capital>
+		<area unit="sqkm">4968</area>
+		<population>4955439</population>
+	</prefecture>
+	<prefecture id="41">
+		<name>佐賀県</name>
+		<capital>佐賀</capital>
+		<area unit="sqkm">2439</area>
+		<population>883960</population>
+	</prefecture>
+	<prefecture id="42">
+		<name>長崎県</name>
+		<capital>長崎</capital>
+		<area unit="sqkm">4091</area>
+		<population>1537280</population>
+	</prefecture>
+	<prefecture id="43">
+		<name>大分県</name>
+		<capital>大分</capital>
+		<area unit="sqkm">6337</area>
+		<population>1238496</population>
+	</prefecture>
+	<prefecture id="44">
+		<name>熊本県</name>
+		<capital>熊本</capital>
+		<area unit="sqkm">7402</area>
+		<population>1870473</population>
+	</prefecture>
+	<prefecture id="45">
+		<name>宮崎県</name>
+		<capital>宮崎</capital>
+		<area unit="sqkm">7734</area>
+		<population>1188341</population>
+	</prefecture>
+	<prefecture id="46">
+		<name>鹿児島県</name>
+		<capital>鹿児島</capital>
+		<area unit="sqkm">9186</area>
+		<population>1790437</population>
+	</prefecture>
+	<prefecture id="47">
+		<name>沖縄県</name>
+		<capital>那覇</capital>
+		<area unit="sqkm">2266</area>
+		<population>1313804</population>
+	</prefecture>
+</prefectures>

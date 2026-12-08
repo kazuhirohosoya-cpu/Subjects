@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高気圧・低気圧が生成される仕組み</title>
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --high-pressure-color: #2980b9;
+      --low-pressure-color: #d35400;
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-color: #333333;
+      --border-color: #e9ecef;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      border-bottom: 3px solid var(--primary-color);
+      padding-bottom: 0.5rem;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-left: 0.75rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .high-pressure-header {
+      color: var(--high-pressure-color);
+      border-left: 5px solid var(--high-pressure-color);
+    }
+
+    .low-pressure-header {
+      color: var(--low-pressure-color);
+      border-left: 5px solid var(--low-pressure-color);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #495057;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    .lead-text {
+      font-size: 1.05rem;
+      background-color: #eef2f5;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 2rem;
+    }
+
+    ul {
+      margin-top: 0;
+      margin-bottom: 1.25rem;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .section-card {
+      background: #fafafa;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Table Styles */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #6c757d;
+      margin-top: 1rem;
+      background-color: #fff3cd;
+      border: 1px solid #ffeeba;
+      color: #856404;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.25rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>高気圧・低気圧が生成される仕組み</h1>
+  
+  <p class="lead-text">
+    高気圧と低気圧は、主に<strong>「空気の温度変化（熱力学的な要因）」</strong>と<strong>「地球の自転や上空の風の流れ（動力学的な要因）」</strong>の2つのメカニズムによって発生します。<br>
+    地表付近では、高気圧の場所からは風が吹き出し、低気圧の場所には風が吹き込みます。
+  </p>
+
+  <div class="section-card">
+    <h2 class="high-pressure-header">1. 高気圧が生成される仕組み</h2>
+    <p>高気圧は、<strong>周りよりも空気の密度が高く、空気の重さ（気圧）が大きい場所</strong>です。上空から空気が降りてくる「下降気流」が発生することで形成されます。</p>
+
+    <h3>① 熱的要因（冷やされて重くなる）</h3>
+    <ul>
+      <li><strong>代表例：</strong>シベリア高気圧 など</li>
+      <li>冷たい地表面や海面によって下層の空気が冷やされると、空気分子が凝縮して密度が大きく（重く）なります。</li>
+      <li>重くなった空気は下降し、地表付近に押し込められて気圧が高くなります。</li>
+    </ul>
+
+    <h3>② 動力学的要因（上空で空気が集まって落ちてくる）</h3>
+    <ul>
+      <li><strong>代表例：</strong>太平洋高気圧（亜熱帯高気圧）など</li>
+      <li>赤道付近で温められて上昇した空気は、上空を通って南北の緯度30度付近へと向かいます。</li>
+      <li>緯度30度付近に達すると、上空で風が集まり（収束）、行き場を失った空気が強制的に押し下げられて下降気流となります。これによって地表の気圧が高くなります。</li>
+    </ul>
+  </div>
+
+  <div class="section-card">
+    <h2 class="low-pressure-header">2. 低気圧が生成される仕組み</h2>
+    <p>低気圧は、<strong>周りよりも空気の密度が低く、押し付ける力が弱い場所</strong>です。空気が上空へ昇っていく「上昇気流」が発生することで形成されます。</p>
+
+    <h3>① 熱的要因（温められて軽くなる・水蒸気の熱エネルギー）</h3>
+    <ul>
+      <li><strong>代表例：</strong>熱帯低気圧（台風のたまご）や夏の局地的な低気圧</li>
+      <li>太陽光などで地表や海面が強く温められると、膨張した空気は密度が小さく（軽く）なって上昇します。</li>
+      <li>特に熱帯の海の上では、海面から大量の水蒸気が蒸発します。水蒸気が上空で雲（水滴）に変わるときに「潜熱（熱エネルギー）」を放出し、周囲の空気の温度をさらに上げて強力な上昇気流を生み出します。</li>
+    </ul>
+
+    <h3>② 動力学的要因（上空の風の蛇行と偏西風）</h3>
+    <ul>
+      <li><strong>代表例：</strong>温帯低気圧（日本付近でよく発生する低気圧）</li>
+      <li>日本などの温帯地域では、北からの「冷たい空気」と南からの「温かい空気」がぶつかり合う境界（前線）が存在します。</li>
+      <li>上空を流れる強力な西風（偏西風）が南北に蛇行すると、上空で風が広がり（拡散）、上空の風が「吸い上げポンプ」のような役割を果たします。</li>
+      <li>下層の空気が上空へ引き上げられることで地表の気圧が下がり、温風と冷風が渦を巻きながら交じることで温帯低気圧が生成・発達します。</li>
+    </ul>
+  </div>
+  <div class="table-wrapper">
+    <h2>仕組みのまとめ</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>種類</th>
+          <th>気流の向き</th>
+          <th>生成の主なトリガー</th>
+          <th>地表での風</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>高気圧</strong></td>
+          <td><strong>下降気流</strong><br>（上空から吹き下りる）</td>
+          <td>空気が冷やされる、または上空で風が集まり押し下げられる</td>
+          <td>時計回りに吹き出す</td>
+        </tr>
+        <tr>
+          <td><strong>低気圧</strong></td>
+          <td><strong>上昇気流</strong><br>（地表から吹き上がる）</td>
+          <td>空気が温められる、または上空の偏西風が空気を吸い上げる</td>
+          <td>反時計回りに吹き込む</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    ※北半球の場合、地球の自転による力（コリオリ力）の影響を受けるため、高気圧からは<strong>時計回り</strong>に風が吹き出し、低気圧には<strong>反時計回り</strong>に風が吹き込みます。
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss
+    version="2.0"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+>
+  <channel>
+    <title>憲法・六法</title>
+    <link>http://members2.jcom.home.ne.jp/9262iieo/</link>
+    <theme-color>青朽葉</theme-color>
+    <description/>
+<!--########################################################################-->
+    <group>
+      <title>憲法</title>
+      <description/>
+      <item>
+        <title>日本国憲法全文</title>
+        <link>http://www.jicl.jp/kenpou_all/kenpou.html</link>
+        <description>日本国憲法の全文。英訳
+        </description>
+      </item>
+      <item>
+        <title>憲法全文</title>
+        <link>http://kokkororen.com/old/kenpo/zenbun.htm</link>
+        <description>
+        </description>
+      </item>
+    </group>
+<!--########################################################################-->
+    <group>
+      <title>六法</title>
+      <description/>
+      <item>
+        <title>インターネット六法</title>
+        <link>http://インターネット六法.com/</link>
+        <description>
+        </description>
+        <imgUrl>http://xn--eckucmux0ukcy120betvc.com/wp-content/themes/responsive_chilled/images/favicon.ico</imgUrl>
+      </item>
+      <item>
+        <title>法令データ提供システム</title>
+        <link>http://law.e-gov.go.jp/cgi-bin/idxsearch.cgi</link>
+        <description>電子政府の総合窓口e-Gov イーガブ
+        </description>
+      </item>
+      <item>
+        <title>裁判例情報</title>
+        <link>http://www.courts.go.jp/app/hanrei_jp/search1</link>
+        <description>
+        </description>
+      </item>
+    </group>
+  </channel>
+</rss>

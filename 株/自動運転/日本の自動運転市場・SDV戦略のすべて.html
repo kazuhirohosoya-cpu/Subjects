@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本の自動運転市場・SDV戦略のすべて</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            margin-top: 40px;
+            font-size: 1.5rem;
+        }
+
+        .market-summary {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: var(--card-bg);
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .badge-toyota { background-color: #e11d48; }
+        .badge-nissan-honda { background-color: #2563eb; }
+
+        .security-section {
+            background-color: #fffbeb;
+            border: 1px solid #fef3c7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .security-section h3 {
+            color: #b45309;
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>日本の自動運転・SDV市場ロードマップ</h1>
+        <p>法整備、主要メーカーの戦略、そして国家標準化のすべて</p>
+    </header>
+
+    <div class="market-summary">
+        💡 <strong>市場の現状：</strong><br>
+        日本の自動運転市場はすでに約7,600億円規模に達しており、年間約24%の高い成長率を維持しながら、2027年には<strong>「1兆円規模」</strong>へ突入します。さらに2035年には約6兆円規模に達する見通しです。
+    </div>
+
+    <h2>1. 市場拡大を支える3つの背景</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>⚖️ 法整備と規制緩和</h3>
+            <ul>
+                <li>改正道路交通法等により「レベル4（特定自動運行）」の商用導入が全国の自治体で本格化。</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🚚 物流の自動化需要</h3>
+            <ul>
+                <li>深刻なドライバー不足解消に向け、高速道路での自動運転トラックや隊列走行の実証が加速。</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>💻 技術基盤のシフト</h3>
+            <ul>
+                <li>「EV先行」から、ソフトウェアで車の価値を高める「SDV（Software Defined Vehicle）」への投資集中。</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>2. 主要メーカーの具体的な計画</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>🚗 トヨタ自動車</h3>
+            <ul>
+                <li><strong>2027年度：</strong> 運転手不要の「レベル4」車両を一般市場へ投入。移動サービス向け「e-Palette」も進化。</li>
+                <li><strong>AI投資：</strong> NTTと5,000億円規模の共同投資を行い、安全な自動運転AIと通信インフラを構築。</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🚙 日産自動車</h3>
+            <ul>
+                <li><strong>2027年度：</strong> 3〜4の自治体で「自動運転モビリティ（ロボタクシー等）」の有償サービスを開始。</li>
+                <li><strong>市販車：</strong> 独自AIを組み込み、2027年度に「一般道での手放し（ハンズオフ）運転」を搭載へ。</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🏎 本田技研工業（ホンダ）</h3>
+            <ul>
+                <li><strong>2028年：</strong> 次世代End-to-End AI自動運転技術を投入（北米EV失速を受け、HV車への搭載を優先）。</li>
+                <li><strong>技術展開：</strong> 運転手監視下での「市街地自動走行」を比較的安価な量産車へも拡大。</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>3. 次世代車載OS（ビークルOS）の2大陣営比較</h2>
+    <p>経済産業省の「モビリティDX戦略」に基づき、日本独自OSは以下の2大陣営へ集約され、他社との「協調領域」の共通化（API標準化）が進んでいます。</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>項目</th>
+                <th><span class="badge badge-toyota">トヨタ陣営</span> Arene（アレーン）</th>
+                <th><span class="badge badge-nissan-honda">日産・ホンダ陣営</span> 共通OSプラットフォーム</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <strong>主な構成</strong>
+                <td>OS、SDK（開発キット）、仮想検証ツール、走行データ基盤を含む包括的な開発エコシステム。</td>
+                <td>Linux等をベースとし、HAL、OTA、車両診断、セキュリティに特化した共通ミドルウェア基盤。</td>
+            </tr>
+            <tr>
+                <strong>ハードとの関係</strong>
+                <td>HAL APIを挟むことで、多種多様な車種・部品の差異をソフトウェア側で吸収・抽象化する。</td>
+                <td>OSの共通化にとどまらず、中核となる電子制御ユニット（中央ECU）というハード自体もセットで完全共通化。</td>
+            </tr>
+            <tr>
+                <strong>最大の強み</strong>
+                <td>実車がなくてもPC上で開発・自動テストを完結できる高品質なデジタルツイン環境。</td>
+                <td>日産・ホンダ（・三菱）の連合により、ハード・ソフト両面での巨額な開発・生産コスト削減とスピード。</td>
+            </tr>
+            <tr>
+                <strong>市場投入時期</strong>
+                <td>国内新型RAV4やレクサス新型ES等へ順次搭載を開始しており、すでに量産フェーズ。</td>
+                <td>2026年8月の正式合意を経て現在開発中。2029年頃の車両搭載を目指す。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="security-section">
+        <h3>🔒 避けて通れないサイバーセキュリティ国際規格</h3>
+        <p>ネットに常時接続するSDV時代において、安全基準を満たさない車両は販売ができません。日本市場でも以下の規制が厳格化されています。</p>
+        <ul>
+            <li><strong>UN-R155 (CSMS)：</strong> 設計から廃車までサイバー攻撃から車を守る管理体制の義務化。2026年5月よりすべての継続生産車を含む対象車で完全適合が必須。</li>
+            <li><strong>UN-R156 (SUMS)：</strong> 無線通信（OTA）によるソフト更新を安全・確実に管理する仕組みの義務化。</li>
+            <li><strong>開発の最新トレンド：</strong> バグ（メモリ脆弱性）を言語仕様レベルで排除できるプログラミング言語<strong>「Rust（ラスト）」</strong>の採用が、車載ソフト開発（JASPAR等）で本格化。</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>© 2026 日本の自動運転市場・SDV戦略まとめ</p>
+    </footer>
+</div>
+
+</body>
+</html>

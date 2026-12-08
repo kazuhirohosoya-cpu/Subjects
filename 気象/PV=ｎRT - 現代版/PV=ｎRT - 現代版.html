@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<title>3D P-V-T State Surface (With Axis Ticks)</title>
+	<style>
+		body { margin: 0; padding: 0; overflow: hidden; background-color: #EBE7E1; font-family: sans-serif; }
+		/* 観測都市ラベルのスタイル */
+		.city-label {
+			position: absolute;
+			padding: 4px 8px;
+			background: rgba(0, 0, 0, 0.7);
+			color: white;
+			font-size: 11px;
+			border-radius: 4px;
+			pointer-events: none;
+			transform: translate(-50%, -100%);
+			margin-top: -10px;
+			white-space: nowrap;
+		}
+		/* 軸名ラベルのスタイル */
+		.axis-title-label {
+			position: absolute;
+			padding: 4px 8px;
+			background: rgba(255, 255, 255, 0.9);
+			color: #111;
+			font-size: 13px;
+			font-weight: bold;
+			border: 2px solid #555;
+			border-radius: 4px;
+			pointer-events: none;
+			transform: translate(-50%, -50%);
+		}
+		/* メモリ（数値）ラベルのスタイル */
+		.tick-label {
+			position: absolute;
+			color: #444;
+			font-size: 10px;
+			font-weight: bold;
+			pointer-events: none;
+			transform: translate(-50%, -50%);
+			background: rgba(235, 231, 225, 0.6);
+			padding: 1px 3px;
+			border-radius: 2px;
+		}
+		#info {
+			position: absolute; top: 10px; left: 10px;
+			background: rgba(255,255,255,0.8); padding: 10px; border-radius: 5px;
+			z-index: 10;
+		}
+	</style>
+</head>
+<body>
+
+	<div id="info">
+		<h3>理想気体のP-V-T状態空間 (目盛り値付き)</h3>
+		<p>赤軸(X): 圧力 P (hPa) | 緑軸(Y): 温度 T (K) | 青軸(Z): 体積 V (L)</p>
+	</div>
+
+	<script src="three.min.js"></script>
+	<script src="OrbitControls.js"></script>
+
+	<script type="text/javascript">
+		// 軸の上限(MAX)
+		var lim_obj = {
+			x: { min: 0, max: 3000 }, // 圧力
+			y: { min: 0, max: 600 },  // 温度
+			z: { min: 0, max: 2500 }  // 体積
+		};
+
+		var scene = new THREE.Scene();
+		var camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 100000);
+		camera.position.set(lim_obj.x.max * 1.6, lim_obj.y.max * 2.5, lim_obj.z.max * 1.6);
+
+		var renderer = new THREE.WebGLRenderer({ antialias: true });
+		renderer.setSize(window.innerWidth, window.innerHeight);
+		renderer.setClearColor(0xEBE7E1);
+		document.body.appendChild(renderer.domElement);
+
+		var controls = new THREE.OrbitControls(camera, renderer.domElement);
+		controls.target.set(lim_obj.x.max / 2, lim_obj.y.max / 2, lim_obj.z.max / 2);
+
+		// 床面のグリッド
+		var gridHelper = new THREE.GridHelper(lim_obj.x.max, 15, 0x888888, 0xcccccc);
+		gridHelper.position.set(lim_obj.x.max / 2, 0, lim_obj.z.max / 2);
+		scene.add(gridHelper);
+
+		var axesHelper = new THREE.AxesHelper(lim_obj.x.max);
+		scene.add(axesHelper);
+
+		var number_of_moles = 10;
+		var gas_constant = 8.3144598;
+		var P_nRTpV = function(volume, temperature) { 
+			return (number_of_moles * gas_constant * temperature) / volume; 
+		};
+		var V_nRTpP = function(pressure, temperature) { 
+			return (number_of_moles * gas_constant * temperature) / pressure; 
+		};
+
+		// UI（文字・目盛りラベル）追従用の配列
+		var uiElements = []; 
+
+		// ラベルを作成して管理配列に追加する共通関数
+		var createLabel = function(text, className, x, y, z) {
+			var div = document.createElement('div');
+			div.className = className;
+			div.innerText = text;
+			document.body.appendChild(div);
+			uiElements.push({ element: div, pos: new THREE.Vector3(x, y, z) });
+		};
+
+		// 1. 軸名ラベルの配置
+		createLabel("Pressure P (hPa)", "axis-title-label", lim_obj.x.max + 120, 0, 0);
+		createLabel("Temperature T (K)", "axis-title-label", 0, lim_obj.y.max + 40, 0);
+		createLabel("Volume V (L)", "axis-title-label", 0, 0, lim_obj.z.max + 120);
+
+		// 2. メモリ（値）の自動配置
+		// 圧力軸 (X軸): 500 hPaごと
+		for (var xVal = 500; xVal <= lim_obj.x.max; xVal += 500) {
+			createLabel(xVal, "tick-label", xVal, -20, 0);
+		}
+		// 温度軸 (Y軸): 100 Kごと
+		for (var yVal = 100; yVal <= lim_obj.y.max; yVal += 100) {
+			createLabel(yVal + "K", "tick-label", -30, yVal, 0);
+		}
+		// 体積軸 (Z軸): 500 Lごと
+		for (var zVal = 500; zVal <= lim_obj.z.max; zVal += 500) {
+			createLabel(zVal, "tick-label", 0, -20, zVal);
+		}
+
+
+		// --- 等温線の描画 ---
+		for (var temperature = 150; temperature < lim_obj.y.max; temperature += 25) {
+			var hue = (temperature - 150) / (lim_obj.y.max - 150);
+			var color = new THREE.Color().setHSL(hue * 0.7, 1.0, 0.5);
+			var material = new THREE.LineBasicMaterial({ color: color, linewidth: 2 });
+			
+			var points = [];
+			for (var volume = 15; volume <= lim_obj.z.max; volume += 0.5) {
+				var pressure = P_nRTpV(volume, temperature);
+				if (pressure <= lim_obj.x.max) {
+					points.push(new THREE.Vector3(pressure, temperature, volume));
+				}
+			}
+			if (points.length > 1) {
+				var geometry = new THREE.BufferGeometry().setFromPoints(points);
+				var line = new THREE.Line(geometry, material);
+				scene.add(line);
+			}
+		}
+
+		// 都市をプロットする関数
+		var sphere = function(color, radius, pressure, temperature, memo) {
+			var volume = V_nRTpP(pressure, temperature);
+			
+			var geometry = new THREE.SphereGeometry(radius, 32, 32);
+			var material = new THREE.MeshPhongMaterial({ color: color });
+			var mesh = new THREE.Mesh(geometry, material);
+			mesh.position.set(pressure, temperature, volume);
+			scene.add(mesh);
+
+			createLabel(memo, "city-label", pressure, temperature, volume);
+		};
+
+		// 7つの都市・環境をプロット
+		sphere(0xD0CD00, 20, 430,	 -50.7 + 273.15, "McKinley (高山・極寒)");
+		sphere(0x1d62f0, 20, 1008.2,  28.0 + 273.15, "Sendai (標準・夏)");
+		sphere(0xf31053, 20, 780.0,	  27.0 + 273.15, "Mexico City (高地都市)");
+		sphere(0x9b59b6, 20, 650.0,	  15.0 + 273.15, "La Paz (超高地都市)");
+		sphere(0x3498db, 20, 1020.0, -40.0 + 273.15, "Yakutsk (シベリア極寒)");
+		sphere(0xe67e22, 20, 1010.0,  38.0 + 273.15, "Cairo (砂漠・酷暑)");
+		sphere(0x2ecc71, 20, 1060.0,  25.0 + 273.15, "Dead Sea (低地・高気圧)");
+
+		var directionalLight = new THREE.DirectionalLight(0xffffff, 0.9);
+		directionalLight.position.set(1, 1, 1).normalize();
+		scene.add(directionalLight);
+		var ambientLight = new THREE.AmbientLight(0x555555);
+		scene.add(ambientLight);
+
+		// アニメーション＆全UI要素の位置更新ループ
+		function render() {
+			requestAnimationFrame(render);
+			controls.update();
+			renderer.render(scene, camera);
+
+			// 都市名・軸ラベル・目盛り数値をまとめて3D空間に追従
+			uiElements.forEach(function(item) {
+				var wp = item.pos.clone();
+				wp.project(camera);
+				var x = (wp.x * .5 + .5) * window.innerWidth;
+				var y = (-(wp.y * .5) + .5) * window.innerHeight;
+				item.element.style.left = x + 'px';
+				item.element.style.top = y + 'px';
+				
+				// カメラの裏側に回り込んだラベルは非表示にする
+				if(wp.z > 1) {
+					item.element.style.display = 'none';
+				} else {
+					item.element.style.display = 'block';
+				}
+			});
+		}
+		render();
+
+		window.addEventListener('resize', function() {
+			renderer.setSize(window.innerWidth, window.innerHeight);
+			camera.aspect = window.innerWidth / window.innerHeight;
+			camera.updateProjectionMatrix();
+		}, false);
+	</script>
+</body>
+</html>

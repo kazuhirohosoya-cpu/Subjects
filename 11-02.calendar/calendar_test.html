@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" type="text/css" href="../JavaScript/calendar.css" media="screen,print" />
+	<script type="text/javascript" charset="utf-8" src="../JavaScript/calendar.js"></script>
+</head>
+<body>
+	<script type="text/javascript">
+		var counter=0;
+		document.write("<br>["+(++counter)+"] ");document.write("Calendar.VERSION_NUMBER=["		+Calendar.VERSION_NUMBER								+"]");
+		document.write("<br>");
+	</script>
+
+	<hr>
+	<div id='cal_1'></div>
+	<script type="text/javascript">
+		var	eventDays = [
+			// 開始年月日			 ,終了年月日			,"イベント名"            ,"関連URL"
+			  [new Date(2014, 4-1, 1),new Date(2014, 6-1, 9),"化学グランプリ申込"    ,"http://gp.csj.jp/next/gp2014.html"					]
+			, [new Date(2014, 5-1, 1),new Date(2014,10-1,31),"JJMO個人申込"          ,"http://www.imojp.org/mo2015/jjmo2015/recruit_j.html"	]
+			, [new Date(2014, 7-1,21),new Date(2014, 7-1,21),"化学グランプリ一次選考","http://gp.csj.jp/next/gp2014.html"					]
+			, [new Date(2014, 8-1, 1),new Date(2014, 9-1,18),"第2回 英検2級受付"     ,"https://www.eiken.or.jp/eiken/schedule/#anc01"		]
+			, [new Date(2014, 8-1,22),new Date(2014, 8-1,23),"化学グランプリ二次選考","http://gp.csj.jp/next/gp2014.html"					]
+			, [new Date(2014, 9-1, 1),new Date(2014,10-1,24),"3級地理検定受付"       ,"http://www.chiriken.jp/gaiyo.html"					]
+			, [new Date(2014,10-1,12),new Date(2014,10-1,12),"第2回 英検2級一次試験" ,"https://www.eiken.or.jp/eiken/schedule/#anc01"		]
+			, [new Date(2014,11-1, 9),new Date(2014,11-1, 9),"第2回 英検2級二次試験" ,"https://www.eiken.or.jp/eiken/schedule/#anc01"		]
+			, [new Date(2014,11-1,16),new Date(2014,11-1,16),"3級地理検定試験日"     ,"http://www.chiriken.jp/gaiyo.html"					]
+			, [new Date(2014,12-1, 1),new Date(2014,12-1,22),"第3回 英検2級受付"     ,"https://www.eiken.or.jp/eiken/schedule/#anc01"		]
+			, [new Date(2015, 1-1,12),new Date(2015, 1-1,12),"JJMO 予選"             ,"http://www.imojp.org/mo2015/jjmo2015/recruit_j.html"	]
+			, [new Date(2015, 1-1,25),new Date(2015, 1-1,25),"第3回 英検2級一次試験" ,"https://www.eiken.or.jp/eiken/schedule/#anc01"		]
+			, [new Date(2015, 2-1,11),new Date(2015, 2-1,11),"JJMO 本選"             ,"http://www.imojp.org/mo2015/jjmo2015/recruit_j.html"	]
+			, [new Date(2015, 2-1,22),new Date(2015, 2-1,22),"第3回 英検2級二次試験" ,"https://www.eiken.or.jp/eiken/schedule/#anc01"		]
+		];
+		var	mon = new Calendar.HtmlMonth(eventDays,true,false,true,true,true,false);
+		document.write("<br>["+(++counter)+"] ");document.write("Calendar.mon.eventday[0]=["	+mon.calendar_obj.eventday[0]	+"]");
+		document.write("<br>["+(++counter)+"] ");document.write("Calendar.HtmlMonth.mon.eventCheck(2014,5,17)=["	+mon.calendar_obj.__eventCheck(2014,5,17)	+"]");
+		document.getElementById('cal_1').appendChild(mon.calendar_obj.day_table(2014,5,5));
+		document.getElementById('cal_1').appendChild(mon.month_table(2014,5,(new Date())));
+		document.write("<br>");
+	</script>
+	<style type="text/css">
+	<!--
+		#cal_1 table.calendar_day_table {
+			width: 60px;
+			font-size: 100%;
+			text-align: center;
+/*
+			text-align: left;
+			text-align: center;
+			text-align: right;
+			text-align: justify;
+*/
+/*
+			background-color: #99cc00;
+*/
+		}
+		#cal_1 table.calendar_day_table tr {}
+		#cal_1 canvas.moon_canvas {
+			width: 50px;
+			height: 50px;
+		}
+		#cal_1 table.calendar_day_table td.caption_td {}
+		#cal_1 table.calendar_month_table {
+			border-spacing: 2px 2px;
+		}
+		#cal_1 table.calendar_month_table th.days_th {}
+		#cal_1 table.calendar_month_table td.days_td {
+			border: 1px solid #000;
+		}
+		#cal_1  #today_td {border: 3px solid #EB8400;}
+	-->
+	</style>
+
+
+
+	<hr>
+	<div id='cal_2'></div>
+	<script type="text/javascript">
+		var	mon = new Calendar.HtmlMonth(null,true,false,false,false,false,false);
+		document.write("<br>["+(++counter)+"] ");document.write("Calendar.HtmlMonth.mon.eventCheck(2014,5,17)=["	+mon.calendar_obj.__eventCheck(2014,5,17)	+"]");
+		document.getElementById('cal_2').appendChild(mon.calendar_obj.day_table(2014,5,5));
+		document.getElementById('cal_2').appendChild(mon.month_table(2014,5,(new Date())));
+		document.write("<br>");
+	</script>
+	<style type="text/css">
+	<!--
+		#cal_2 table.calendar_day_table {
+			width: 25px;
+		}
+		#cal_2 table.calendar_day_table tr {}
+		#cal_2 canvas.moon_canvas {}
+		#cal_2 table.calendar_day_table td.caption_td {}
+		#cal_2 table.calendar_month_table {}
+		#cal_2 table.calendar_month_table th.days_th {}
+		#cal_2 table.calendar_month_table td.days_td {}
+		#cal_2 #today_td {background-color: #ffcc00;}
+	-->
+	</style>
+
+
+	<hr>
+	<div id='cal_3'></div>
+	<script type="text/javascript">
+		var	mon = new Calendar.HtmlMonth(null,true,false,false,false,false,false);
+		document.write("<br>["+(++counter)+"] ");document.write("Calendar.HtmlMonth.mon.eventCheck(2014,5,17)=["	+mon.calendar_obj.__eventCheck(2014,5,17)	+"]");
+		document.getElementById('cal_3').appendChild(mon.calendar_obj.day_table(2014,5,5));
+		document.getElementById('cal_3').appendChild(mon.month_row(2014,5,(new Date())));
+		document.write("<br>");
+	</script>
+	<style type="text/css">
+	<!--
+		#cal_3 table.calendar_day_table {
+			width: 20px;
+		}
+		#cal_3 table.calendar_day_table tr {}
+		#cal_3 canvas.moon_canvas {}
+		#cal_3 table.calendar_day_table td.caption_td {}
+		#cal_3 table.calendar_month_row_table {}
+		#cal_3 table.calendar_month_row_table th.days_th {}
+		#cal_3 table.calendar_month_row_table td.days_td {
+		}
+		#cal_3 #today_td {background-color: #ffcc00;}
+	-->
+	</style>
+
+
+	<hr>
+	<div id='cal_4'></div>
+	<script type="text/javascript">
+		var	mon = new Calendar.HtmlMonth(null,true,true,false,false,false,false);
+		document.write("<br>["+(++counter)+"] ");document.write("Calendar.HtmlMonth.mon.eventCheck(2014,5,17)=["	+mon.calendar_obj.__eventCheck(2014,5,17)	+"]");
+		document.getElementById('cal_4').appendChild(mon.calendar_obj.day_table(2014,5,5));
+		document.getElementById('cal_4').appendChild(mon.month_row(2014,5,(new Date())));
+		document.write("<br>");
+	</script>
+	<style type="text/css">
+	<!--
+		#cal_4 table.calendar_day_table {}
+		#cal_4 table.calendar_day_table tr {}
+		#cal_4 canvas.moon_canvas {
+			width: 20px;
+			height: 20px;
+			display:block;
+			margin:0px auto;
+		}
+		#cal_4 table.calendar_day_table td.caption_td {}
+		#cal_4 table.calendar_month_row_table {}
+		#cal_4 table.calendar_month_row_table th.days_th {}
+		#cal_4 table.calendar_month_row_table td.days_td {
+		}
+		#cal_4 #today_td {background-color: #ffcc00;}
+	-->
+	</style>
+
+	<hr>
+	<div id='cal_5_moon_div'></div>
+	<script type="text/javascript">
+		// 今日の日付
+		var today = new Date();
+		var	mon = new Calendar.HtmlMonth(null,true,true,false,false,false,false);
+		// カレンダーの書き出し
+		for(idx=-6;idx<=6;idx++) {
+			var mm = new Date(today.getFullYear(),today.getMonth()+1+idx,1);
+			document.getElementById('cal_5_moon_div' ).appendChild(mon.month_row(mm.getFullYear(),mm.getMonth()+1, today));
+		}
+	</script>
+	<style type="text/css">
+	<!--
+		#cal_5_moon_div td {
+			margin: 0px;
+			padding: 0px;
+			text-align: center;
+		}
+		#cal_5_moon_div table.calendar_month_row_table th {
+			width: 45px;
+		}
+		#cal_5_moon_div canvas.moon_canvas {
+			width: 25px;
+			height: 25px;
+		}
+		#cal_5_moon_div #today_td {background-color: #ffcc00;}
+	-->
+	</style>
+
+
+	<hr>
+	<div id='cal_6'></div>
+	<script type="text/javascript">
+		// 今日の日付
+		var today = new Date();
+		var	mon = new Calendar.HtmlMonth(null,true,false,false,false,false,false);
+		// カレンダーの書き出し
+		for(idx=-6;idx<=6;idx++) {
+			var mm = new Date(today.getFullYear(),today.getMonth()+1+idx,1);
+			document.getElementById('cal_6' ).appendChild(mon.month_row(mm.getFullYear(),mm.getMonth()+1, today));
+		}
+	</script>
+	<style type="text/css">
+	<!--
+		#cal_6 td {
+			margin: 0px;
+			padding: 0px;
+			text-align: center;
+			width: 20px;
+			text-align: right;
+		}
+		#cal_6 table.calendar_month_row_table th {
+			width: 45px;
+		}
+		#cal_6 #today_td {background-color: #ffcc00;}
+	-->
+	</style>
+
+	<hr>
+	<table id='cal_7'>
+		<caption>2014</caption>
+		<tr valign="top"><td id='cal_min_1' ></td><td id='cal_min_2' ></td><td id='cal_min_3' ></td></tr>
+		<tr valign="top"><td id='cal_min_4' ></td><td id='cal_min_5' ></td><td id='cal_min_6' ></td></tr>
+		<tr valign="top"><td id='cal_min_7' ></td><td id='cal_min_8' ></td><td id='cal_min_9' ></td></tr>
+		<tr valign="top"><td id='cal_min_10'></td><td id='cal_min_11'></td><td id='cal_min_12'></td></tr>
+	</table>
+	<script type="text/javascript">
+		// 今日の日付
+		var today = new Date();
+		var	mon = new Calendar.HtmlMonth(null,true,false,false,false,false,false);
+		// カレンダーの書き出し
+		document.getElementById('cal_min_1' ).appendChild(mon.month_table(2014, 1, today));
+		document.getElementById('cal_min_2' ).appendChild(mon.month_table(2014, 2, today));
+		document.getElementById('cal_min_3' ).appendChild(mon.month_table(2014, 3, today));
+		document.getElementById('cal_min_4' ).appendChild(mon.month_table(2014, 4, today));
+		document.getElementById('cal_min_5' ).appendChild(mon.month_table(2014, 5, today));
+		document.getElementById('cal_min_6' ).appendChild(mon.month_table(2014, 6, today));
+		document.getElementById('cal_min_7' ).appendChild(mon.month_table(2014, 7, today));
+		document.getElementById('cal_min_8' ).appendChild(mon.month_table(2014, 8, today));
+		document.getElementById('cal_min_9' ).appendChild(mon.month_table(2014, 9, today));
+		document.getElementById('cal_min_10').appendChild(mon.month_table(2014,10, today));
+		document.getElementById('cal_min_11').appendChild(mon.month_table(2014,11, today));
+		document.getElementById('cal_min_12').appendChild(mon.month_table(2014,12, today));
+	</script>
+	<style type="text/css">
+	<!--
+		#cal_7 table.calendar_day_table {width: 25px;}
+		#cal_7 #today_td {background-color: #ffcc00;}
+	-->
+	</style>
+
+	<hr>
+	<table id='cal_8'>
+		<caption>2014</caption>
+		<tr valign="top"><td id='cal_col_1' ></td><td id='cal_col_2' ></td><td id='cal_col_3' ></td>
+						 <td id='cal_col_4' ></td><td id='cal_col_5' ></td><td id='cal_col_6' ></td>
+						 <td id='cal_col_7' ></td><td id='cal_col_8' ></td><td id='cal_col_9' ></td>
+						 <td id='cal_col_10'></td><td id='cal_col_11'></td><td id='cal_col_12'></td>
+		</tr>
+	</table>
+	<script type="text/javascript">
+		// 今日の日付
+		var today = new Date();
+		var	mon = new Calendar.HtmlMonth(null,true,false,false,false,false,false);
+		// カレンダーの書き出し
+		document.getElementById('cal_col_1' ).appendChild(mon.month_table(2014, 1, today));
+		document.getElementById('cal_col_2' ).appendChild(mon.month_table(2014, 2, today));
+		document.getElementById('cal_col_3' ).appendChild(mon.month_table(2014, 3, today));
+		document.getElementById('cal_col_4' ).appendChild(mon.month_table(2014, 4, today));
+		document.getElementById('cal_col_5' ).appendChild(mon.month_table(2014, 5, today));
+		document.getElementById('cal_col_6' ).appendChild(mon.month_table(2014, 6, today));
+		document.getElementById('cal_col_7' ).appendChild(mon.month_table(2014, 7, today));
+		document.getElementById('cal_col_8' ).appendChild(mon.month_table(2014, 8, today));
+		document.getElementById('cal_col_9' ).appendChild(mon.month_table(2014, 9, today));
+		document.getElementById('cal_col_10').appendChild(mon.month_table(2014,10, today));
+		document.getElementById('cal_col_11').appendChild(mon.month_table(2014,11, today));
+		document.getElementById('cal_col_12').appendChild(mon.month_table(2014,12, today));
+	</script>
+	<style type="text/css">
+	<!--
+		#cal_8 table.calendar_day_table {width: 25px;}
+		#cal_8 #today_td {background-color: #ffcc00;}
+	-->
+	</style>
+
+</body>
+</html>

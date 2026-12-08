@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<title>chapter  0:タイトルを書いてください</title>
+
+	<link rel="stylesheet" type="text/css" href="../JavaScript/calendar.css" media="screen,print" />
+	<script type="text/javascript" charset="utf-8" src="../JavaScript/calendar.js"></script>
+
+<script type="text/javascript">try{
+var	addListener = document.addEventListener ?
+	function(element,type,func){element.addEventListener(type,func,false);} :
+	function(element,type,func){element.attachEvent('on'+type,func);};
+
+var	calendar_month_element;
+var	target_day =  Calendar.Julian.caldat();
+}catch(e){alert(e);}
+</script>
+
+</head>
+<body>
+
+<style type="text/css">
+.header-menu {
+	margin: 0 auto;
+	width : 750px;
+	margin-bottom: 12px;
+	display: flex;
+	flex-direction: column;
+}
+.header-menu>div {
+	margin: 0 auto;
+	width : 100%;
+	display:flex;
+	flex-direction:row;
+	justify-content:space-between;
+}
+#calendar-year {
+	margin: 0 auto;
+	text-align:center;
+	font-size:3em;
+}
+#calendar-month {
+	margin:10px;
+	padding:10px;
+	/*白銀比*/
+	width : 714px;
+}
+</style>
+
+<div class="header-menu">
+	<div><div id="back-100year">&lt;&lt;&lt;&lt;</div>	<div id="next-100year">&gt;&gt;&gt;&gt;</div></div>
+	<div><div id="back-10year"     >&lt;&lt;&lt;</div>	<div id="next-10year" >&gt;&gt;&gt;</div>    </div>
+	<div><div id="back-1year"          >&lt;&lt;</div>	<div id="next-1year"  >&gt;&gt;</div>        </div>
+	<div><div id="back-month"              >&lt;</div>	<div id="next-month"  >&gt;</div>            </div>
+
+	<span id="calendar-year"></span>
+	<div id="calendar-month"></div>
+</div>
+
+<script type="text/javascript">try{
+	// １カ月のカレンダー作成関数
+	function calendar_month_creat() {
+		if(calendar_month_element)	document.getElementById("calendar-month").removeChild(calendar_month_element);
+		target_day = Calendar.Julian.caldatCorrection( target_day );
+		calendar_month_element = calendar.month_table( target_day.year, target_day.month );
+		document.getElementById("calendar-month").appendChild(calendar_month_element);
+		document.getElementById("calendar-year").innerHTML = target_day.year+"年";
+	}
+
+
+	// イベントの定義
+	var	eventday = [
+		// 開始年月日			 				,終了年月日								,"イベント名"				,"関連URL"
+		  [Calendar.Julian.julianday(2016, 5, 9),										,"フィリピン大統領選挙"
+		],[Calendar.Julian.julianday(2016, 5,22),										,"ベトナム総選挙"
+		],[Calendar.Julian.julianday(2016, 5,26),Calendar.Julian.julianday(2016, 5,27)	,"G8伊勢志摩サミット"
+		],[Calendar.Julian.julianday(2016, 8, 5),Calendar.Julian.julianday(2016, 8,21)	,"夏季オリンピック"
+		],[Calendar.Julian.julianday(2016, 8, 7),Calendar.Julian.julianday(2016, 8,21)	,"全国高等学校野球"
+		],[Calendar.Julian.julianday(2016, 9, 7),Calendar.Julian.julianday(2016, 9,18)	,"夏季パラリンピック"
+		],[Calendar.Julian.julianday(2016,11, 8),										,"アメリカ合衆国大統領選挙"
+		],[Calendar.Julian.julianday(2016, 2,11),Calendar.Julian.julianday(2016, 2,20)	,"記念日"					,"http://www.intl-anniv.org/"
+		]
+	];
+
+	// １カ月のカレンダー作成
+	var	option = { number:true, moonImage:true, holiday:true, solarTerm:true, seasonFest:true, event:true };
+	var	calendar = new Calendar.HtmlMonth(eventday, option );
+		calendar_month_creat();
+
+	// ハンドラ登録
+	addListener(document.getElementById("back-month"), 'click', function(){
+		// ターゲットの日付を －１カ月
+		target_day.month--;
+		calendar_month_creat();
+	});
+	addListener(document.getElementById("next-month"), 'click', function(){
+		// ターゲットの日付を ＋１カ月
+		target_day.month++;
+		calendar_month_creat();
+	});
+	addListener(document.getElementById("back-1year"), 'click', function(){
+		// ターゲットの日付を －１年
+		target_day.year--;
+		calendar_month_creat();
+	});
+	addListener(document.getElementById("next-1year"), 'click', function(){
+		// ターゲットの日付を ＋１年
+		target_day.year++;
+		calendar_month_creat();
+	});
+	addListener(document.getElementById("back-10year"), 'click', function(){
+		// ターゲットの日付を －１０年
+		target_day.year-=10;
+		calendar_month_creat();
+	});
+	addListener(document.getElementById("next-10year"), 'click', function(){
+		// ターゲットの日付を ＋１０年
+		target_day.year+=10;
+		calendar_month_creat();
+	});
+	addListener(document.getElementById("back-100year"), 'click', function(){
+		// ターゲットの日付を －１００年
+		target_day.year-=100;
+		calendar_month_creat();
+	});
+	addListener(document.getElementById("next-100year"), 'click', function(){
+		// ターゲットの日付を ＋１００年
+		target_day.year+=100;
+		calendar_month_creat();
+	});
+
+}catch(e){alert(e);}
+</script>
+
+</body>
+</html>

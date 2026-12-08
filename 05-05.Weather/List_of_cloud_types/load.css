@@ -1,0 +1,75 @@
+/* background */
+#file img { background:url(//upload.wikimedia.org/wikipedia/commons/5/5d/Checker-16x16.png) repeat }
+
+/* background-color */
+.infobox { background-color:#f9f9f9 }
+ol.references > li:target { background-color:#DEF }
+
+/* border */
+.infobox { border:1px solid #aaa }
+.infobox.bordered .borderless td { border:0 }
+.infobox.bordered .borderless th { border:0 }
+.infobox.bordered td { border:1px solid #aaa }
+.infobox.bordered th { border:1px solid #aaa }
+
+/* border-collapse */
+.infobox.bordered { border-collapse:collapse }
+
+/* clear */
+#signupend { clear:left }
+.infobox { clear:right }
+
+/* color */
+.infobox { color:black }
+
+/* float */
+.infobox { float:right }
+
+/* font-size */
+.infobox { font-size:88% }
+.infobox caption { font-size:125% }
+.infobox.sisterproject { font-size:90% }
+body { font-size:100% }
+div.refbegin { font-size:90% }
+html { font-size:100% }
+ol.references { font-size:90% }
+
+/* font-weight */
+.infobox caption { font-weight:bold }
+
+/* line-height */
+.infobox { line-height:1.5em }
+h1 { line-height:1.2em }
+sub { line-height:1em }
+
+
+/* margin */
+.infobox { margin:0.5em 0 0.5em 1em }
+.notice { margin:1em }
+
+/* margin-top */
+.infobox caption { margin-top:0.5em }
+
+/* padding */
+.infobox { padding:0.2em }
+.notice { padding:0.2em }
+
+/* text-align */
+.infobox { text-align:left }
+.notice { text-align:justify }
+
+/* vertical-align */
+.infobox td { vertical-align:top }
+.infobox th { vertical-align:top }
+
+/* white-space */
+.latitude { white-space:nowrap }
+.longitude { white-space:nowrap }
+.nowrap { white-space:nowrap }
+.nowraplinks .selflink { white-space:nowrap }
+.nowraplinks a { white-space:nowrap }
+.wrap { white-space:normal }
+.wraplinks a { white-space:normal }
+
+/* width */
+.infobox.sisterproject { width:20em }

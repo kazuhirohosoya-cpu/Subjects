@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相変化・大気中の水分・熱力学総合解説（完全版）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration & Script -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']]
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <main class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Header Section -->
+        <header class="bg-gradient-to-r from-blue-700 via-indigo-800 to-teal-800 text-white rounded-2xl p-6 sm:p-10 shadow-xl">
+            <div class="inline-block bg-blue-500/30 text-blue-100 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-3 backdrop-blur-sm">気象学・物理基礎・SI単位系</div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">相変化・大気中の水分・熱力学総合解説</h1>
+            <p class="mt-3 text-blue-100 text-sm sm:text-base leading-relaxed">
+                エネルギーの基本単位「ジュール（J）」の定義から、具体例、水の比熱・潜熱、気液平衡、飽和水蒸気圧と高度・沸点の関係、さらに飽和空気塊の断熱上昇・凝結と湿潤断熱減率についての総合解説。
+            </p>
+        </header>
+
+        <!-- PART 1: 1Jの定義とエネルギーの具体例 -->
+        <div class="border-b border-slate-200 pb-2">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Part 1: ジュール（J）の定義と具体例</h2>
+        </div>
+
+        <!-- Section 1: 1J（ジュール）の定義 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-bold">1</span>
+                <h2 class="text-xl font-bold text-slate-900">1J（ジュール）の定義</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-3">
+                    <h3 class="font-bold text-slate-800 text-sm">■ 力学的な定義</h3>
+                    <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl text-slate-800 text-xs sm:text-sm">
+                        1 ニュートン（N）の力が、物体をその力の方向に 1 メートル（m）動かしたときにする仕事。
+                    </div>
+                    <div class="bg-slate-900 text-emerald-400 font-mono p-3 rounded-xl text-center text-xs sm:text-sm">
+                        1 J = 1 N · m = 1 kg·m²/s²
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-bold text-slate-800 text-sm">■ 電気的・熱力学的定義</h3>
+                    <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl text-slate-800 text-xs sm:text-sm">
+                        1 V の電位差中で 1 C の電荷を運ぶ仕事。または 1 W の仕事率で 1 秒間に消費・発生する熱量。
+                    </div>
+                    <div class="bg-slate-900 text-emerald-400 font-mono p-3 rounded-xl text-center text-xs sm:text-sm">
+                        1 J = 1 V · C = 1 W · s
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <strong class="text-slate-800">💡 身近な1Jの例：</strong>
+                    <span>約100gの物体（リンゴ1個等）を1m持ち上げる仕事。</span>
+                </div>
+                <div class="text-slate-700 font-medium bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-center font-mono">
+                    1 cal ≈ 4.184 J / 1 J ≈ 0.239 cal
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 1000J & 30000J の具体例 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-bold">2</span>
+                <h2 class="text-xl font-bold text-slate-900">エネルギーの大きさの具体例</h2>
+            </div>
+
+            <!-- 1000J -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                    <span class="bg-emerald-500 text-white text-xs px-2 py-0.5 rounded font-mono">1,000 J (1 kJ / 約239 cal)</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <strong class="text-emerald-800 block mb-1">🏋️‍♂️ 運動</strong>
+                        100kgのバーベルを1m上に10回持ち上げる
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <strong class="text-teal-800 block mb-1">💡 電気</strong>
+                        10WのLED電球を約100秒間点灯
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <strong class="text-amber-800 block mb-1">☕ 加熱</strong>
+                        水2.4ml（数滴分）を室温から100℃まで沸騰
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <strong class="text-sky-800 block mb-1">🍞 人体</strong>
+                        安静時の成人が約10秒間に消費する代謝熱
+                    </div>
+                </div>
+            </div>
+
+            <!-- 30000J -->
+            <div class="space-y-3 pt-2">
+                <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                    <span class="bg-indigo-600 text-white text-xs px-2 py-0.5 rounded font-mono">30,000 J (30 kJ / 約7.17 kcal)</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100">
+                        <strong class="text-indigo-900 block mb-1">🏃‍♂️ 運動</strong>
+                        体重60kgの人が階段を約50m（15階分）登る
+                    </div>
+                    <div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100">
+                        <strong class="text-indigo-900 block mb-1">🔌 電気</strong>
+                        1000Wドライヤーを30秒間使用 / スマホ70%充電
+                    </div>
+                    <div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100">
+                        <strong class="text-indigo-900 block mb-1">☕ 加熱</strong>
+                        コップ1杯の水（90ml）を室温から100℃まで沸騰
+                    </div>
+                    <div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100">
+                        <strong class="text-indigo-900 block mb-1">🍙 栄養</strong>
+                        アーモンド1粒のカロリー / 早足徒歩2分間の消費
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2: 相変化と比熱・潜熱 -->
+        <div class="border-b border-slate-200 pb-2 pt-4">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Part 2: 水の相変化と熱力学・気象学</h2>
+        </div>
+
+        <!-- Section 3: 飽和水蒸気圧・密度の数値グラフ (0℃〜50℃) -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold">3</span>
+                <h2 class="text-xl font-bold text-slate-900">飽和水蒸気圧・飽和水蒸気密度のグラフ（0℃〜50℃）</h2>
+            </div>
+            
+            <p class="text-slate-600 text-sm leading-relaxed">
+                表3.3に掲載されている温度（0℃〜50℃）における<strong>飽和水蒸気圧（hPa）</strong>および<strong>飽和水蒸気密度（g m⁻³）</strong>のデータグラフです。温度の上昇に伴い、グラフが急上昇していく様子が確認できます。
+            </p>
+
+            <!-- Chart controls -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-slate-700">表示データの切替:</span>
+                <div class="flex space-x-2">
+                    <button id="btnBoth" onclick="updateChart('both')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm hover:bg-blue-700 transition">両方を表示</button>
+                    <button id="btnPress" onclick="updateChart('pressure')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">蒸気圧 (hPa)</button>
+                    <button id="btnDens" onclick="updateChart('density')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">密度 (g/m³)</button>
+                </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full h-80 sm:h-96">
+                <canvas id="vaporChart"></canvas>
+            </div>
+
+            <!-- Expandable Data Table -->
+            <details class="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                <summary class="p-3 text-xs font-bold text-slate-700 cursor-pointer hover:bg-slate-100 transition flex items-center justify-between">
+                    <span>📄 表3.3 の数値データ一覧（タップして開閉）</span>
+                    <span class="text-slate-400 font-normal text-xs">0℃ 〜 50℃</span>
+                </summary>
+                <div class="p-4 border-t border-slate-200 overflow-x-auto max-h-60">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-200 text-slate-800">
+                                <th class="p-2">温度 (°C)</th>
+                                <th class="p-2">飽和水蒸気圧 (hPa)</th>
+                                <th class="p-2">飽和水蒸気密度 (g m⁻³)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr><td class="p-1.5 font-medium">50</td><td class="p-1.5">123.3</td><td class="p-1.5">82.1</td></tr>
+                            <tr><td class="p-1.5 font-medium">48</td><td class="p-1.5">111.5</td><td class="p-1.5">75.6</td></tr>
+                            <tr><td class="p-1.5 font-medium">46</td><td class="p-1.5">100.9</td><td class="p-1.5">68.8</td></tr>
+                            <tr><td class="p-1.5 font-medium">44</td><td class="p-1.5">91.1</td><td class="p-1.5">62.5</td></tr>
+                            <tr><td class="p-1.5 font-medium">42</td><td class="p-1.5">82.0</td><td class="p-1.5">56.6</td></tr>
+                            <tr><td class="p-1.5 font-medium">40</td><td class="p-1.5">73.7</td><td class="p-1.5">51.2</td></tr>
+                            <tr><td class="p-1.5 font-medium">38</td><td class="p-1.5">66.2</td><td class="p-1.5">46.3</td></tr>
+                            <tr><td class="p-1.5 font-medium text-indigo-600 font-bold">37 (参照)</td><td class="p-1.5 text-indigo-600 font-bold">約 62.0</td><td class="p-1.5 text-indigo-600 font-bold">約 44.0</td></tr>
+                            <tr><td class="p-1.5 font-medium">36</td><td class="p-1.5">59.4</td><td class="p-1.5">41.8</td></tr>
+                            <tr><td class="p-1.5 font-medium">34</td><td class="p-1.5">53.2</td><td class="p-1.5">37.6</td></tr>
+                            <tr><td class="p-1.5 font-medium">32</td><td class="p-1.5">47.5</td><td class="p-1.5">33.8</td></tr>
+                            <tr><td class="p-1.5 font-medium">30</td><td class="p-1.5">42.43</td><td class="p-1.5">30.4</td></tr>
+                            <tr><td class="p-1.5 font-medium">28</td><td class="p-1.5">37.78</td><td class="p-1.5">27.3</td></tr>
+                            <tr><td class="p-1.5 font-medium">26</td><td class="p-1.5">33.65</td><td class="p-1.5">24.4</td></tr>
+                            <tr><td class="p-1.5 font-medium">24</td><td class="p-1.5">29.82</td><td class="p-1.5">21.8</td></tr>
+                            <tr><td class="p-1.5 font-medium">22</td><td class="p-1.5">26.40</td><td class="p-1.5">19.4</td></tr>
+                            <tr><td class="p-1.5 font-medium">20</td><td class="p-1.5">23.37</td><td class="p-1.5">17.31</td></tr>
+                            <tr><td class="p-1.5 font-medium">18</td><td class="p-1.5">20.61</td><td class="p-1.5">15.37</td></tr>
+                            <tr><td class="p-1.5 font-medium">16</td><td class="p-1.5">18.16</td><td class="p-1.5">13.65</td></tr>
+                            <tr><td class="p-1.5 font-medium">14</td><td class="p-1.5">15.98</td><td class="p-1.5">12.09</td></tr>
+                            <tr><td class="p-1.5 font-medium">12</td><td class="p-1.5">14.03</td><td class="p-1.5">10.68</td></tr>
+                            <tr><td class="p-1.5 font-medium">10</td><td class="p-1.5">12.28</td><td class="p-1.5">9.41</td></tr>
+                            <tr><td class="p-1.5 font-medium">8</td><td class="p-1.5">10.73</td><td class="p-1.5">8.29</td></tr>
+                            <tr><td class="p-1.5 font-medium">6</td><td class="p-1.5">9.35</td><td class="p-1.5">7.27</td></tr>
+                            <tr><td class="p-1.5 font-medium">4</td><td class="p-1.5">8.13</td><td class="p-1.5">6.37</td></tr>
+                            <tr><td class="p-1.5 font-medium">2</td><td class="p-1.5">7.05</td><td class="p-1.5">5.56</td></tr>
+                            <tr><td class="p-1.5 font-medium">0</td><td class="p-1.5">6.105</td><td class="p-1.5">4.85</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+
+        <!-- Section 4: 氷点下 (0℃〜-40℃) の過冷却水と氷の比較グラフ -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700 font-bold">4</span>
+                <h2 class="text-xl font-bold text-slate-900">氷点下 (0℃〜-40℃) における過冷却水と氷の比較</h2>
+            </div>
+            
+            <p class="text-slate-600 text-sm leading-relaxed">
+                0℃以下では、過冷却水に対する飽和水蒸気圧のほうが氷に対する数値よりもわずかに高くなります。この蒸気圧差が存在するため、雲の中では水滴から氷晶へ水蒸気が移動し、氷晶が急激に成長します。
+            </p>
+
+            <!-- Chart controls for sub-zero -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-slate-700">表示データの切替:</span>
+                <div class="flex space-x-2">
+                    <button id="subBtnPress" onclick="updateSubZeroChart('pressure')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 transition">飽和水蒸気圧 (hPa)</button>
+                    <button id="subBtnDens" onclick="updateSubZeroChart('density')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">飽和水蒸気密度 (g/m³)</button>
+                    <button id="subBtnDiff" onclick="updateSubZeroChart('diff')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">圧力差 (過冷却水 - 氷)</button>
+                </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full h-80 sm:h-96">
+                <canvas id="subZeroChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Section 5: 比熱 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold">5</span>
+                <h2 class="text-xl font-bold text-slate-900">温度を 1℃ 上げるのに必要な熱量（比熱）</h2>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                物質 1 kg の温度を 1 ℃（1 K）上昇させるのに必要な熱量を<strong class="text-blue-700">比熱（比熱容量）</strong>と呼びます。
+            </p>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="p-3 rounded-l-lg">状態（相）</th>
+                            <th class="p-3">比熱の単位</th>
+                            <th class="p-3 rounded-r-lg">水 1 kg (1 L) あたり (1℃上昇)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="p-3 font-medium text-slate-800">■ 固体（氷）</td>
+                            <td class="p-3 text-slate-600">J / kg·K</td>
+                            <td class="p-3 font-semibold text-blue-700">2.1 × 10<sup>3</sup> J / kg·K <span class="text-xs font-normal text-slate-500">(2,100 J)</span></td>
+                        </tr>
+                        <tr class="bg-blue-50/30">
+                            <td class="p-3 font-medium text-slate-800">■ 液体（水）</td>
+                            <td class="p-3 text-slate-600">J / kg·K</td>
+                            <td class="p-3 font-semibold text-blue-700">4.18 × 10<sup>3</sup> J / kg·K <span class="text-xs font-normal text-slate-500">(4,180 J)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-slate-800">■ 気体（水蒸気）</td>
+                            <td class="p-3 text-slate-600">J / kg·K</td>
+                            <td class="p-3 font-semibold text-blue-700">2.08 × 10<sup>3</sup> J / kg·K <span class="text-xs font-normal text-slate-500">(2,080 J / 定圧比熱)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500">
+                ※ 液体（水）は他の状態に比べて温まりにくく冷めにくい（比熱が非常に大きい）性質があります。
+            </p>
+        </section>
+
+        <!-- Section 6: 相変化と分子運動 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold">6</span>
+                <h2 class="text-xl font-bold text-slate-900">相変化と分子の運動</h2>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                物質は地球大気の温度範囲内で、<strong class="text-blue-700">固体（氷）・液体（水）・気体（水蒸気）</strong>と姿を変えます。これを<strong class="text-slate-900">相の内部変化（相変化）</strong>と呼びます。
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-blue-900 mb-1 text-sm">■ 固体（氷）</h3>
+                    <p class="text-xs text-slate-600">分子は電磁気的な力で相互に結合。位置は固定されているが少し振動する。</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-blue-900 mb-1 text-sm">■ 液体（水）</h3>
+                    <p class="text-xs text-slate-600">分子どうしが滑り合い形を変えられる。全体からは逃げ出せない。</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-blue-900 mb-1 text-sm">■ 気体（水蒸気）</h3>
+                    <p class="text-xs text-slate-600">分子の結合が絶たれ、不規則に飛び回って他の分子と衝突する。</p>
+                </div>
+            </div>
+
+            <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl text-xs sm:text-sm text-amber-900 mt-2">
+                <strong>融解中の温度不変：</strong> 固体を加熱して融解が始まると、全ての固体が液体になるまで温度は上がりません。加えられた熱は「分子の配置状態を変える（結合をゆるめる）」ために使われるためです。
+            </div>
+        </section>
+
+        <!-- Section 7: 潜熱 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold">7</span>
+                <h2 class="text-xl font-bold text-slate-900">相変化に必要な熱量（潜熱）</h2>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                相の変化（温度を変えずに状態だけを変える）に伴うエネルギーを<strong class="text-blue-700">潜熱（Latent Heat）</strong>と呼びます。
+            </p>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="p-3 rounded-l-lg">相変化の過程</th>
+                            <th class="p-3">熱の種類</th>
+                            <th class="p-3 rounded-r-lg">水 1 kg (1 L) あたりに必要な熱量</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="p-3 font-medium text-slate-800">固体 ➔ 液体（氷 ➔ 水）</td>
+                            <td class="p-3 text-slate-600">融解熱</td>
+                            <td class="p-3 font-semibold text-blue-700">3.34 × 10<sup>5</sup> J / kg</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-slate-800">液体 ➔ 気体（水 ➔ 水蒸気）</td>
+                            <td class="p-3 text-slate-600">蒸発熱（気化熱）</td>
+                            <td class="p-3 font-semibold text-blue-700">2.50 × 10<sup>6</sup> J / kg</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-slate-800">固体 ➔ 気体（氷 ➔ 水蒸気）</td>
+                            <td class="p-3 text-slate-600">昇華熱</td>
+                            <td class="p-3 font-semibold text-blue-700">2.83 × 10<sup>6</sup> J / kg</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-slate-800 text-slate-500">気体 ➔ 液体（水蒸気 ➔ 水）</td>
+                            <td class="p-3 text-slate-600">凝結熱</td>
+                            <td class="p-3 font-semibold text-emerald-700">2.50 × 10<sup>6</sup> J / kg 放出</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500">
+                ※ 液体から気体への変化（蒸発熱）は、固体から液体への変化（融解熱）よりも約7.5倍もの大きなエネルギーを必要とします。
+            </p>
+        </section>
+
+        <!-- Section 8: 蒸発・飽和・気液平衡 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold">8</span>
+                <h2 class="text-xl font-bold text-slate-900">蒸発と飽和（気液平衡）</h2>
+            </div>
+            <div class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                <p>
+                    密閉容器に水を入れると、水面から出ていく分子（蒸発）と、水面に入ってくる水蒸気分子が交わります。
+                </p>
+                <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 text-xs sm:text-sm">
+                    <ul class="list-disc list-inside space-y-1 text-slate-700">
+                        <li><strong>出ていく分子数：</strong> 分子相互の結合力を断つエネルギー（温度依存）</li>
+                        <li><strong>入ってくる分子数：</strong> 単位容積当たりの水蒸気分子数と運動速度（温度依存）</li>
+                    </ul>
+                </div>
+                <p>
+                    出入りする分子数が等しくなった状態を<strong class="text-slate-900">平衡状態</strong>、または空気（空間）が水蒸気で<strong class="text-blue-700">飽和（saturation）</strong>したと言います。
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <li class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs sm:text-sm">
+                        <strong class="text-slate-800">飽和水蒸気密度：</strong> 飽和時の水蒸気密度
+                    </li>
+                    <li class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs sm:text-sm">
+                        <strong class="text-slate-800">飽和水蒸気圧：</strong> 飽和時に水蒸気が及ぼす分圧
+                    </li>
+                </ul>
+                <p class="text-xs text-slate-500">※これらは<strong class="text-slate-700">温度だけ</strong>の関数であり、他気体の有無には関係しません。</p>
+            </div>
+        </section>
+
+        <!-- Section 9: 飽和水蒸気圧の特性と沸点・過冷却 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 font-bold">9</span>
+                <h2 class="text-xl font-bold text-slate-900">飽和水蒸気圧の重要な性質</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+                    <h3 class="font-bold text-blue-900 text-sm mb-1">ポイント①：急激な増加</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        温度の上昇とともに飽和水蒸気圧（密度）は急激に増えます。<strong>温度が約8℃高くなるごとに飽和水蒸気圧は倍増（約2倍）</strong>します。
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-cyan-50/60 border border-cyan-100">
+                    <h3 class="font-bold text-cyan-900 text-sm mb-1">ポイント②：過冷却水（Supercooled Water）</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        水をゆっくり冷やすと0℃以下でも凍らない（過冷却状態）。0℃以下では「過冷却水に対する飽和水蒸気圧」と「氷面に対する飽和水蒸気圧」の2つが存在し、雨が降る重要なメカニズムとなります。
+                    </p>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="font-bold text-slate-800 text-sm">沸点（Boiling Point）と気圧</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    水は<strong class="text-slate-900">「飽和水蒸気圧が周りの気圧と等しくなる温度」</strong>で沸騰します。標準大気圧での水の沸点が100℃であるため、気圧が低い高い山の頂上では100℃未満で沸騰し、料理に圧力鍋が必要となります。
+                </p>
+            </div>
+
+            <!-- 問題 3.6 -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="bg-indigo-500 text-white text-xs px-2 py-0.5 rounded font-mono">問題 3.6</span>
+                    <span class="text-xs text-slate-400">体温37℃での血液（水）の沸騰高度</span>
+                </div>
+                <p class="text-sm font-medium">
+                    人間の血液が水であるとし、体温を37℃とすれば、体内の血液が沸騰するのは高度何kmか？
+                </p>
+                <div class="bg-slate-800/80 p-3 rounded-lg text-xs sm:text-sm text-slate-300 space-y-2 border border-slate-700">
+                    <p><strong class="text-emerald-400">解答：約 19.4 km</strong></p>
+                    <p>
+                        ・37℃に対する飽和水蒸気圧は約 <strong>62 hPa</strong>。<br>
+                        ・この気圧に相当する高度を表から読み取ると <strong>約19.4 km</strong> となる。
+                    </p>
+                    <hr class="border-slate-700 my-1">
+                    <p class="text-xs text-slate-400">
+                        【目安の計算】高度が5.5 km増すごとに気圧は約半減する（地上1000 hPaとした場合）：<br>
+                        5.5km → 500 hPa | 11km → 250 hPa | 16.5km → 125 hPa | <strong>22km → 62.5 hPa</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: 大気中の水分（湿度・混合比・湿球温度） -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-100 text-teal-700 font-bold">10</span>
+                <h2 class="text-xl font-bold text-slate-900">大気中の水分と湿度の表現</h2>
+            </div>
+            
+            <p class="text-slate-600 text-sm leading-relaxed">
+                大気中に含まれる水蒸気量や空気の湿り気を表すためには、目的に応じて様々な物理量が用いられます。
+            </p>
+
+            <!-- 1. 相対湿度 -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                    <span class="bg-teal-600 text-white text-xs px-2 py-0.5 rounded font-mono">1</span>
+                    <span>相対湿度（Relative Humidity）</span>
+                </h3>
+                <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    単位容積内の水蒸気量（水蒸気密度）と、その時点の温度に対応する飽和水蒸気密度との比率（％）です。大気中の実際の水蒸気量は、気温と相対湿度の両方に大きく依存します。
+                </div>
+
+                <!-- 問題 3.7 -->
+                <div class="bg-slate-900 text-slate-100 rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-teal-500 text-white text-xs px-2 py-0.5 rounded font-mono">問題 3.7</span>
+                        <span class="text-xs text-slate-400">各地における水蒸気量の比較（1m³あたり）</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 font-mono text-xs">
+                        <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                            <span class="text-amber-400 font-bold block mb-0.5">サハラ砂漠</span>
+                            <span class="text-slate-400 text-xs">気温40℃ / 湿度20%</span>
+                            <p class="text-emerald-400 font-bold mt-1 text-sm">10.2 g/m³</p>
+                        </div>
+                        <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                            <span class="text-cyan-400 font-bold block mb-0.5">熱帯海洋上</span>
+                            <span class="text-slate-400 text-xs">気温30℃ / 湿度80%</span>
+                            <p class="text-emerald-400 font-bold mt-1 text-sm">24.3 g/m³</p>
+                        </div>
+                        <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                            <span class="text-sky-300 font-bold block mb-0.5">南極大陸</span>
+                            <span class="text-slate-400 text-xs">気温-40℃ / 湿度80%</span>
+                            <p class="text-emerald-400 font-bold mt-1 text-sm">0.1 g/m³</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 混合比と仮温度 -->
+            <div class="space-y-3 pt-2">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                    <span class="bg-teal-600 text-white text-xs px-2 py-0.5 rounded font-mono">2</span>
+                    <span>混合比（Mixing Ratio）と仮温度</span>
+                </h3>
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    水蒸気密度 $ho_v$ と乾燥空気の密度 $ho_d$ の比を<strong>混合比 $w$</strong>($= ho_v / ho_d$) と呼びます。水蒸気の凝結や雨粒からの蒸発がない限り、空気塊の上昇・移動に伴う圧力変化の影響を受けず値が保存されるため、気象解析（気団や前線の追跡）で広く用いられます。
+                </p>
+
+                <!-- 空気塊の混合比が変化しない（保存される）理由と3つの条件 -->
+                <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200 space-y-2.5 text-xs sm:text-sm text-slate-700">
+                    <strong class="text-teal-900 block font-bold">🍃 なぜ気象学で混合比が重宝されるのか？（保存性と3つの条件）</strong>
+                    <p class="leading-relaxed">
+                        風とともに空気塊が移動し、上昇気流によって温度や圧力が大きく変化しても、以下の<strong>3つの条件</strong>がすべて満たされていれば、その空気塊の混合比 $w$ は変化しません（保存されます）。
+                    </p>
+                    <ul class="space-y-1.5 bg-white/90 p-3.5 rounded-lg border border-teal-100 text-xs sm:text-sm">
+                        <li><strong class="text-teal-700 font-mono">(a)</strong> 空気塊が<strong>不飽和</strong>であり、水蒸気の<strong>凝結が起こらない</strong>こと</li>
+                        <li><strong class="text-teal-700 font-mono">(b)</strong> 上方から雨粒が落ちてきて、<strong>雨粒からの蒸発が起こらない</strong>こと</li>
+                        <li><strong class="text-teal-700 font-mono">(c)</strong> まわりの<strong>違った混合比をもつ空気と混合しない</strong>こと</li>
+                    </ul>
+                    <p class="text-xs text-slate-600 leading-relaxed pt-0.5">
+                        <strong>💡 解析上のメリット：</strong> これらの条件が満たされているとき、大気中の混合比の分布がどう変化しているかを追跡することで、<strong>大気がどのように動いているか（気流や気団の移動経路）の見当をつける</strong>ことができます。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+                        <strong class="text-slate-800 block">■ 混合比の近似式</strong>
+                        <div class="font-mono text-slate-700 bg-white p-2 rounded border border-slate-200 text-center my-1">
+                            $w \approx 0.622 \times (e / p)$
+                        </div>
+                        <p class="text-slate-500 text-xs">※ $e$: 水蒸気分圧, $p$: 全気圧</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+                        <strong class="text-slate-800 block">■ 仮温度（Virtual Temperature: $T_v$）</strong>
+                        <div class="font-mono text-slate-700 bg-white p-2 rounded border border-slate-200 text-center my-1">
+                            $T_v = (1 + 0.61 w) T$
+                        </div>
+                        <p class="text-slate-500 text-xs">湿潤空気を乾燥空気の状態方程式と同じ形式で扱うための仮想温度。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 日常生活における混合比の目安 -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                <strong class="text-slate-900 block font-bold text-sm">📊 日常生活における混合比の目安</strong>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                        <span class="text-blue-600 font-bold block">冬の晴れた日（非常に乾燥）</span>
+                        <span class="text-slate-800 font-mono font-semibold">約 1 〜 3 g/kg</span>
+                        <p class="text-slate-500 text-xs">気温が低く、空気中に存在できる水蒸気そのものが非常に少ない状態です。</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                        <span class="text-emerald-600 font-bold block">春・秋の快適な日</span>
+                        <span class="text-slate-800 font-mono font-semibold">約 5 〜 8 g/kg</span>
+                        <p class="text-slate-500 text-xs">肌寒くも暑くもない、人間にとって過ごしやすい標準的な湿度です。</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                        <span class="text-amber-600 font-bold block">夏のジメジメした日（蒸し暑い）</span>
+                        <span class="text-slate-800 font-mono font-semibold">約 15 〜 18 g/kg</span>
+                        <p class="text-slate-500 text-xs">気温・湿度ともに高く、不快指数が上がる日本の典型的な夏の空気です。</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                        <span class="text-rose-600 font-bold block">熱帯地方や台風周辺（極めて湿潤）</span>
+                        <span class="text-slate-800 font-mono font-semibold">20 g/kg 以上</span>
+                        <p class="text-slate-500 text-xs">熱帯夜やゲリラ豪雨、台風の発生源となるような、大量の水蒸気を含んだ空気塊です。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="bg-teal-500 text-white text-xs px-2 py-0.5 rounded font-mono">問題 3.8</span>
+                    <span class="text-xs text-slate-400">地上空気 ($p=1000\text{ hPa}, T=20^\circ\text{C}, RH=50\%$)</span>
+                </div>
+                
+                <p class="text-xs sm:text-sm text-slate-200">
+                    問題3.8の条件（気圧 1,000 hPa、温度 20℃、相対湿度 50%）における、乾燥空気の密度と水蒸気密度の目安は以下のようになります。
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                        <span class="text-slate-400 block text-xs mb-1">乾燥空気の密度 ($\rho_d$)</span>
+                        <p class="text-emerald-400 font-bold">約 $1.17\text{ kg/m}^3$ <span class="text-xs font-normal text-slate-300">（約 $1,170\text{ g/m}^3$）</span></p>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                        <span class="text-slate-400 block text-xs mb-1">水蒸気密度 ($\rho_v$)</span>
+                        <p class="text-emerald-400 font-bold">約 $0.0086\text{ kg/m}^3$ <span class="text-xs font-normal text-slate-300">（約 $8.6\text{ g/m}^3$）</span></p>
+                    </div>
+                </div>
+
+                <!-- 【計算の補足】 -->
+                <div class="bg-slate-800/90 p-4 rounded-lg border border-slate-700 text-xs text-slate-300 space-y-3 leading-relaxed">
+                    <strong class="text-emerald-400 block font-bold text-sm">【計算の補足】</strong>
+                    
+                    <div class="space-y-1">
+                        <p class="font-bold text-white">1. 飽和水蒸気圧と水蒸気分圧 ($e$):</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5 text-slate-300">
+                            <li>20℃のときの飽和水蒸気圧は約 $23.37\text{ hPa}$ です。</li>
+                            <li>相対湿度 50% であるため、水蒸気分圧 $e = 23.37 \times 0.5 \approx 11.69\text{ hPa}$ となります。これを国際単位系（Pa）に換算すると $1169\text{ Pa}$ となります。</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="font-bold text-white">2. 水蒸気密度（絶対湿度 $\rho_v$）の計算過程:</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5 text-slate-300">
+                            <li>絶対温度 $T = 20 + 273.15 = 293.15\text{ K}$ と水蒸気の気体定数 $R_v \approx 461.5\text{ J/(kg\cdot K)}$ を用い、状態方程式 $e = \rho_v R_v T$ を水蒸気密度 $\rho_v$ について解きます。</li>
+                            <li>$\rho_v = \frac{e}{R_v T} = \frac{1169\text{ Pa}}{461.5\text{ J/(kg\cdot K)} \times 293.15\text{ K}} \approx 0.00864\text{ kg/m}^3$ と求められます。</li>
+                            <li>これをグラムに換算すると約 $8.64\text{ g/m}^3$（約 $8.6\text{ g/m}^3$）になります。</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="font-bold text-white">3. 乾燥空気の密度 ($\rho_d$):</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5 text-slate-300">
+                            <li>乾燥空気の分圧 $p - e = 1000 - 11.69 = 988.31\text{ hPa}$（$98831\text{ Pa}$）から、乾燥空気の気体定数 $R_d = 287.05\text{ J/(kg\cdot K)}$ を用いて状態方程式 $\rho_d = \frac{p_d}{R_d T}$ から約 $1.17\text{ kg/m}^3$ となります。</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="font-bold text-white">4. 混合比 ($w$):</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5 text-slate-300">
+                            <li>これらから混合比を求めると $w = \frac{\rho_v}{\rho_d} \approx \frac{8.6\text{ g/m}^3}{1174\text{ g/m}^3} \approx 7.3 \times 10^{-3}\text{ kg kg}^{-1}$ となり、問題の解答（$7.3 \times 10^{-3}\text{ kg kg}^{-1}$）に一致します。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 露点温度と湿球温度 -->
+            <div class="space-y-3 pt-2">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                    <span class="bg-teal-600 text-white text-xs px-2 py-0.5 rounded font-mono">3</span>
+                    <span>露点温度・湿球温度と体感温度</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <strong class="text-slate-900 block font-bold mb-1">■ 露点温度（ $T_d$ ）</strong>
+                        空気を冷やしていき、含まれる水蒸気が飽和して露（結露）を結び始める温度。露点温度が高いほど実際の水蒸気量が多い。
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <strong class="text-slate-900 block font-bold mb-1">■ 湿球温度（ $T_w$ ）</strong>
+                        湿ったガーゼで包んだ温度計から水分が蒸発する際の「潜熱冷却」で下がる温度。
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-100 text-xs text-slate-700 space-y-1">
+                    <div class="font-bold text-indigo-900">💡 各温度の大小関係： $T_d \le T_w \le T$ （露点温度 ≤ 湿球温度 ≤ 気温）</div>
+                    <p class="text-slate-600">※湿度が100%（飽和状態）のとき、すべて等しくなります ($T_d = T_w = T$)。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: 図3.8 計算図表グラフと問題3.9 -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700 font-bold">📊</span>
+                <h2 class="text-xl font-bold text-slate-900">図 3.8 相対湿度・湿球温度計算図表</h2>
+            </div>
+            
+            <p class="text-slate-600 text-sm leading-relaxed">
+                気温（横軸）と相対湿度（各曲線）から<strong>湿球温度（縦軸）</strong>を読み取る計算図表のインタラクティブグラフです。問題 3.9 の条件 (a) と (b) をプロットしています。
+            </p>
+
+            <!-- Chart Container -->
+            <div class="relative w-full h-80 sm:h-[420px]">
+                <canvas id="psychrometricChart"></canvas>
+            </div>
+
+            <!-- 解説カード -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-xs sm:text-sm text-slate-700">
+                <strong class="text-slate-900 block font-bold">📊 図 3.8 計算図表の使い方例（S. D. Gedzelman）</strong>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                        <span class="text-indigo-600 font-bold block mb-1">(a) 湿度の求め方</span>
+                        温度 = 30℃、湿球温度 = 20℃ ならば <br>➔ <strong>相対湿度 = 40%</strong>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                        <span class="text-indigo-600 font-bold block mb-1">(b) 湿球温度の求め方</span>
+                        温度 = 20℃、相対湿度 = 24% ならば <br>➔ <strong>湿球温度 = 10℃</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 問題 3.9 解説ボックス -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="bg-indigo-500 text-white text-xs px-2 py-0.5 rounded font-mono">問題 3.9</span>
+                    <span class="text-xs text-slate-400">プールから上がったときの体感比較</span>
+                </div>
+                <p class="text-sm font-medium">
+                    次の2つのうち、どちらの場合に余計冷たく感じるか？<br>
+                    (a) $T = 40^\circ\text{C}$ で相対湿度 = $10\%$<br>
+                    (b) $T = 25^\circ\text{C}$ で相対湿度 = $80\%$
+                </p>
+                <div class="bg-slate-800/80 p-3.5 rounded-lg text-xs sm:text-sm text-slate-300 space-y-2 border border-slate-700">
+                    <p><strong class="text-emerald-400">解答：(a) の方が余計に冷たく感じる</strong></p>
+                    <p class="text-xs text-slate-400">
+                        • 図3.8の計算図表によれば、(a) の場合は <span class="text-red-400 font-bold">$T_w \approx 18.5^\circ\text{C}$</span>、(b) の場合は <span class="text-purple-400 font-bold">$T_w \approx 22.5^\circ\text{C}$</span> となる。<br>
+                        • 気温が $40^\circ\text{C}$ と高くても、乾燥していて皮膚からの蒸発が盛んに起これば、湿球温度（体感温度の目安）が低い (a) の方により強い冷感を感じる。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: 飽和空気塊の断熱上昇と余分な水蒸気の凝結 (NEW) -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-700 font-bold">12</span>
+                <h2 class="text-xl font-bold text-slate-900">飽和空気塊の断熱上昇と余分な水蒸気の凝結</h2>
+            </div>
+
+            <p class="text-slate-600 text-sm leading-relaxed">
+                <strong>水蒸気で飽和している空気塊を断熱的に上昇させたとき</strong>、外圧低下に伴う膨張仕事によって内部エネルギーが消費され、<strong>空気塊の温度は下がります</strong>。このとき、気体として存在できる水蒸気の上限（飽和水蒸気量・飽和水蒸気圧・飽和水蒸気密度）も温度低下に伴って急激に小さくなり、保持しきれなくなった<strong>余分な水蒸気が凝結</strong>します。
+            </p>
+
+            <!-- ステップ解説 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                    <h3 class="font-bold text-sky-900">① 上昇と断熱膨張による冷却</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        高度が上がると周囲の気圧が下がるため、空気塊は膨張します。外部との熱の出入りがない断熱変化では、周囲を押しのける膨張仕事に内部エネルギーが使われるため、<strong>気温が低下</strong>します。
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                    <h3 class="font-bold text-sky-900">② 膨張による密度低下 vs 飽和水蒸気上限の急減</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        膨張して体積が増えると実際の水蒸気密度も下がりますが、それ以上に<strong>「温度低下に伴う飽和水蒸気密度（上限）の落ち込み」の方が指数関数的に急激</strong>です（約8℃下がるごとに約半分近くへ急減）。
+                    </p>
+                </div>
+                <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200 space-y-1.5">
+                    <h3 class="font-bold text-sky-900">③ 過飽和と「余分な水蒸気」の凝結</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        膨張で薄まる効果だけでは上限の急減に追いつかないため、下がった温度での飽和水蒸気量（上限）を超えた<strong>余分な水蒸気が気体でいられなくなり、水滴や氷晶へと凝結</strong>します（雲の発生）。
+                    </p>
+                </div>
+                <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-1.5">
+                    <h3 class="font-bold text-amber-900">④ 凝結熱の放出と湿潤断熱減率</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        水蒸気が凝結する際には<strong>凝結熱（潜熱）</strong>が放出されて空気塊を温めようとするため、断熱膨張による冷却の一部が打ち消されます。その結果、気温の下がり方は乾燥断熱減率（約 $10\,\mathrm{K/km}$）より緩やかな<strong>湿潤断熱減率</strong>となります。
+                    </p>
+                </div>
+            </div>
+
+            <!-- まとめボックス -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-2 text-xs sm:text-sm">
+                <div class="font-bold text-sky-400">💡 凝結が起こる本質まとめ</div>
+                <p class="text-slate-200 leading-relaxed">
+                    飽和空気塊が断熱上昇すると、<strong>「膨張による実際の水蒸気密度の減少」</strong>よりも<strong>「冷却による飽和水蒸気密度（上限）の急減」</strong>が大きく上回ります。その結果、抱えきれなくなった余分な水蒸気が凝結して潜熱を放出しながら雲粒へと成長していきます。
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 13: 湿潤断熱減率（moist adiabatic lapse rate） (NEW) -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 space-y-6">
+            <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 text-violet-700 font-bold">13</span>
+                <h2 class="text-xl font-bold text-slate-900">湿潤断熱減率（moist adiabatic lapse rate）</h2>
+            </div>
+
+            <p class="text-slate-600 text-sm leading-relaxed">
+                飽和している気塊（空気塊）が断熱的に上昇するとき、高度とともに温度が減少する割合を<strong>湿潤断熱減率（moist adiabatic lapse rate）</strong>といいます。乾燥空気の断熱減率（一定値：約 $9.8^\circ\mathrm{C}\,\mathrm{km^{-1}}$）と異なり、湿潤断熱減率は<strong>空気塊のはじめの温度や圧力によって値が変化する</strong>のが大きな特徴です。
+            </p>
+
+            <!-- 変化のメカニズム -->
+            <div class="bg-violet-50/70 p-4 rounded-xl border border-violet-200 space-y-2 text-xs sm:text-sm text-slate-700">
+                <h3 class="font-bold text-violet-900">🌡️ なぜ温度や高度によって値が変わるのか？</h3>
+                <p class="leading-relaxed">
+                    温度が高いほど、飽和している空気塊が含みうる水蒸気の量は大きくなります。そのため、暖かい空気塊が上昇すると<strong>凝結する水蒸気の量が多くなり、放出される凝結熱（潜熱）も大きくなる</strong>ため、冷却が打ち消されて<strong>温度の下がり方は少なく（減率が小さく）</strong>なります。
+                </p>
+            </div>
+
+            <!-- 高度・層ごとの目安カード -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                    <span class="inline-block bg-rose-100 text-rose-800 text-xs font-bold px-2 py-0.5 rounded">大気下層（暖かい空気塊）</span>
+                    <p class="text-lg font-extrabold text-slate-900 font-mono pt-1">約 $4^\circ\mathrm{C}\,\mathrm{km^{-1}}$ くらい</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        気温が高く飽和水蒸気量が大きいため、上昇時の凝結量・潜熱放出が多く、温度の減少割合が最も小さくなります。
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-0.5 rounded">対流圏中層（典型的な値）</span>
+                    <p class="text-lg font-extrabold text-slate-900 font-mono pt-1">約 $6 \sim 7^\circ\mathrm{C}\,\mathrm{km^{-1}}$</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        大気中層における標準的な湿潤断熱減率の目安です（気象学の一般的な計算でも $6.5^\circ\mathrm{C/km}$ 前後がよく参照されます）。
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                    <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-2 py-0.5 rounded">対流圏上層（低温・乾燥）</span>
+                    <p class="text-lg font-extrabold text-slate-900 font-mono pt-1">乾燥断熱減率とほぼ同じ</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        温度が低く含みうる水蒸気量も非常に少ないため、凝結による潜熱加熱がほとんど働かず、乾燥断熱減率（約 $9.8^\circ\mathrm{C}\,\mathrm{km^{-1}}$）とほとんど変わらなくなります。
+                    </p>
+                </div>
+            </div>
+
+            <!-- まとめボックス -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-2 text-xs sm:text-sm">
+                <div class="font-bold text-violet-400">💡 湿潤断熱減率のポイント整理</div>
+                <p class="text-slate-200 leading-relaxed">
+                    湿潤断熱減率は「断熱膨張による冷却」と「水蒸気の凝結に伴う潜熱加熱」の差し引きで決まります。したがって、<strong>暖かい大気下層では小さく（約 $4^\circ\mathrm{C}\,\mathrm{km^{-1}}$）、対流圏中層では $6 \sim 7^\circ\mathrm{C}\,\mathrm{km^{-1}}$ 程度となり、冷たく水蒸気量の少ない対流圏上層では乾燥断熱減率に漸近</strong>します。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chart.js グラフ描画スクリプト（すべて1つに統合） -->
+    <script>
+        // Data for Chart 1: Table 3.3 (0℃〜50℃)
+        const chartData = [
+            { temp: 0, press: 6.105, dens: 4.85 },
+            { temp: 2, press: 7.05, dens: 5.56 },
+            { temp: 4, press: 8.13, dens: 6.37 },
+            { temp: 6, press: 9.35, dens: 7.27 },
+            { temp: 8, press: 10.73, dens: 8.29 },
+            { temp: 10, press: 12.28, dens: 9.41 },
+            { temp: 12, press: 14.03, dens: 10.68 },
+            { temp: 14, press: 15.98, dens: 12.09 },
+            { temp: 16, press: 18.16, dens: 13.65 },
+            { temp: 18, press: 20.61, dens: 15.37 },
+            { temp: 20, press: 23.37, dens: 17.31 },
+            { temp: 22, press: 26.40, dens: 19.4 },
+            { temp: 24, press: 29.82, dens: 21.8 },
+            { temp: 26, press: 33.65, dens: 24.4 },
+            { temp: 28, press: 37.78, dens: 27.3 },
+            { temp: 30, press: 42.43, dens: 30.4 },
+            { temp: 32, press: 47.5, dens: 33.8 },
+            { temp: 34, press: 53.2, dens: 37.6 },
+            { temp: 36, press: 59.4, dens: 41.8 },
+            { temp: 38, press: 66.2, dens: 46.3 },
+            { temp: 40, press: 73.7, dens: 51.2 },
+            { temp: 42, press: 82.0, dens: 56.6 },
+            { temp: 44, press: 91.1, dens: 62.5 },
+            { temp: 46, press: 100.9, dens: 68.8 },
+            { temp: 48, press: 111.5, dens: 75.6 },
+            { temp: 50, press: 123.3, dens: 82.1 }
+        ];
+
+        const labels = chartData.map(d => d.temp + '℃');
+        const pressureData = chartData.map(d => d.press);
+        const densityData = chartData.map(d => d.dens);
+
+        // Data for Chart 2: Sub-zero Data (0℃〜-40℃)
+        const subTemps = [0, -2, -4, -6, -8, -10, -12, -14, -16, -18, -20, -22, -24, -26, -28, -30, -32, -34, -36, -38, -40];
+        const supercooledPressure = [6.105, 5.27, 4.54, 3.90, 3.34, 2.86, 2.44, 2.07, 1.75, 1.48, 1.24, null, null, null, null, null, null, null, null, null, null];
+        const icePressure = [6.105, 5.17, 4.37, 3.69, 3.10, 2.60, 2.18, 1.80, 1.51, 1.25, 1.04, 0.854, 0.702, 0.576, 0.468, 0.381, 0.310, 0.205, 0.202, 0.163, 0.131];
+        const supercooledDensity = [4.85, 4.22, 3.66, 3.17, 2.74, 2.36, 2.03, 1.74, 1.48, 1.26, 1.07, null, null, null, null, null, null, null, null, null, null];
+        const iceDensity = [4.85, 4.14, 3.53, 3.00, 2.54, 2.14, 1.81, 1.51, 1.28, 1.06, 0.892, 0.738, 0.612, 0.506, 0.414, 0.340, 0.279, 0.227, 0.185, 0.151, 0.122];
+        const pressureDiff = supercooledPressure.map((p, i) => p !== null ? +(p - icePressure[i]).toFixed(3) : null);
+
+        // Data for Chart 3: 図3.8 グラフ計算データ (-5℃〜40℃)
+        const temps38 = Array.from({ length: 46 }, (_, i) => i - 5);
+
+        function calcTw(T, RH) {
+            const es = 6.1078 * Math.pow(10, (7.5 * T) / (237.3 + T));
+            const e = es * (RH / 100);
+            let Tw = T;
+            for (let i = 0; i < 20; i++) {
+                const ew = 6.1078 * Math.pow(10, (7.5 * Tw) / (237.3 + Tw));
+                const f = ew - 0.000662 * 1013.25 * (T - Tw) - e;
+                const df = ew * ((7.5 * 237.3 * Math.LN10) / Math.pow(237.3 + Tw, 2)) + 0.000662 * 1013.25;
+                Tw = Tw - f / df;
+            }
+            return +Tw.toFixed(2);
+        }
+
+        const rhLevels = [100, 80, 60, 40, 20, 10];
+        const colors = ['#000000', '#2563eb', '#0284c7', '#059669', '#d97706', '#dc2626'];
+
+        const datasets38 = rhLevels.map((rh, index) => {
+            return {
+                label: `相対湿度 ${rh}%`,
+                data: temps38.map(t => ({ x: t, y: calcTw(t, rh) })),
+                borderColor: colors[index],
+                borderWidth: rh === 100 ? 2.5 : 1.5,
+                fill: false,
+                pointRadius: 0,
+                tension: 0.3
+            };
+        });
+
+        datasets38.push({
+            label: '問題3.9 (a) T=40℃, 10%',
+            data: [{ x: 40, y: 18.5 }],
+            backgroundColor: '#dc2626',
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            pointRadius: 7,
+            pointHoverRadius: 9,
+            showLine: false
+        });
+
+        datasets38.push({
+            label: '問題3.9 (b) T=25℃, 80%',
+            data: [{ x: 25, y: 22.5 }],
+            backgroundColor: '#9333ea',
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            pointRadius: 7,
+            pointHoverRadius: 9,
+            showLine: false
+        });
+
+        let vaporChart = null;
+        let subZeroChart = null;
+        let psychrometricChart = null;
+
+        // 全グラフの一括初期化処理
+        window.onload = function() {
+            // Chart 1 初期化 (0℃〜50℃)
+            const ctx1 = document.getElementById('vaporChart').getContext('2d');
+            vaporChart = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '飽和水蒸気圧 (hPa)',
+                            data: pressureData,
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            borderWidth: 2.5,
+                            tension: 0.3,
+                            fill: true,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: '飽和水蒸気密度 (g/m³)',
+                            data: densityData,
+                            borderColor: '#059669',
+                            backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                            borderWidth: 2.5,
+                            tension: 0.3,
+                            fill: true,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        x: { title: { display: true, text: '温度 (°C)', font: { weight: 'bold' } } },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: '水蒸気圧 (hPa)', color: '#2563eb', font: { weight: 'bold' } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: '水蒸気密度 (g/m³)', color: '#059669', font: { weight: 'bold' } },
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2 初期化 (0℃〜-40℃)
+            const ctx2 = document.getElementById('subZeroChart').getContext('2d');
+            subZeroChart = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: subTemps.map(t => t + '℃'),
+                    datasets: [
+                        {
+                            label: '過冷却水に対する飽和水蒸気圧 (hPa)',
+                            data: supercooledPressure,
+                            borderColor: '#dc2626',
+                            backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                            borderWidth: 2.5,
+                            tension: 0.2
+                        },
+                        {
+                            label: '氷に対する飽和水蒸気圧 (hPa)',
+                            data: icePressure,
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            borderWidth: 2.5,
+                            tension: 0.2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        x: { title: { display: true, text: '温度 (°C)', font: { weight: 'bold' } } },
+                        y: { title: { display: true, text: '数値', font: { weight: 'bold' } } }
+                    }
+                }
+            });
+
+            // Chart 3 初期化 (図3.8 計算図表)
+            const ctx3 = document.getElementById('psychrometricChart').getContext('2d');
+            psychrometricChart = new Chart(ctx3, {
+                type: 'line',
+                data: { datasets: datasets38 },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            min: -5,
+                            max: 40,
+                            title: { display: true, text: '温度 T (°C)', font: { weight: 'bold' } },
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                        },
+                        y: {
+                            min: -10,
+                            max: 40,
+                            title: { display: true, text: '湿球温度 Tw (°C)', font: { weight: 'bold' } },
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { boxWidth: 12, font: { size: 11 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: (${context.raw.x}℃, ${context.raw.y}℃)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+
+        // ボタン制御関数 (Chart 1)
+        function updateChart(type) {
+            const btnBoth = document.getElementById('btnBoth');
+            const btnPress = document.getElementById('btnPress');
+            const btnDens = document.getElementById('btnDens');
+
+            [btnBoth, btnPress, btnDens].forEach(btn => {
+                btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+            });
+
+            if (type === 'both') {
+                btnBoth.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm hover:bg-blue-700 transition";
+                vaporChart.data.datasets[0].hidden = false;
+                vaporChart.data.datasets[1].hidden = false;
+                vaporChart.options.scales.y.display = true;
+                vaporChart.options.scales.y1.display = true;
+            } else if (type === 'pressure') {
+                btnPress.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm hover:bg-blue-700 transition";
+                vaporChart.data.datasets[0].hidden = false;
+                vaporChart.data.datasets[1].hidden = true;
+                vaporChart.options.scales.y.display = true;
+                vaporChart.options.scales.y1.display = false;
+            } else if (type === 'density') {
+                btnDens.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition";
+                vaporChart.data.datasets[0].hidden = true;
+                vaporChart.data.datasets[1].hidden = false;
+                vaporChart.options.scales.y.display = false;
+                vaporChart.options.scales.y1.display = true;
+            }
+            vaporChart.update();
+        }
+
+        // ボタン制御関数 (Chart 2)
+        function updateSubZeroChart(mode) {
+            const subBtnPress = document.getElementById('subBtnPress');
+            const subBtnDens = document.getElementById('subBtnDens');
+            const subBtnDiff = document.getElementById('subBtnDiff');
+
+            [subBtnPress, subBtnDens, subBtnDiff].forEach(btn => {
+                btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+            });
+
+            if (mode === 'pressure') {
+                subBtnPress.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 transition";
+                subZeroChart.data.datasets = [
+                    { label: '過冷却水に対する飽和水蒸気圧 (hPa)', data: supercooledPressure, borderColor: '#dc2626', backgroundColor: 'rgba(220, 38, 38, 0.1)', borderWidth: 2.5, tension: 0.2 },
+                    { label: '氷に対する飽和水蒸気圧 (hPa)', data: icePressure, borderColor: '#2563eb', backgroundColor: 'rgba(37, 99, 235, 0.1)', borderWidth: 2.5, tension: 0.2 }
+                ];
+            } else if (mode === 'density') {
+                subBtnDens.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 transition";
+                subZeroChart.data.datasets = [
+                    { label: '過冷却水に対する飽和水蒸気密度 (g/m³)', data: supercooledDensity, borderColor: '#dc2626', backgroundColor: 'rgba(220, 38, 38, 0.1)', borderWidth: 2.5, tension: 0.2 },
+                    { label: '氷に対する飽和水蒸気密度 (g/m³)', data: iceDensity, borderColor: '#2563eb', backgroundColor: 'rgba(37, 99, 235, 0.1)', borderWidth: 2.5, tension: 0.2 }
+                ];
+            } else if (mode === 'diff') {
+                subBtnDiff.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 transition";
+                subZeroChart.data.datasets = [
+                    { label: '水と氷の圧力差 (過冷却水 - 氷) [hPa]', data: pressureDiff, borderColor: '#9333ea', backgroundColor: 'rgba(147, 51, 234, 0.15)', borderWidth: 2.5, tension: 0.2, fill: true }
+                ];
+            }
+            subZeroChart.update();
+        }
+    </script>
+</body>
+</html>

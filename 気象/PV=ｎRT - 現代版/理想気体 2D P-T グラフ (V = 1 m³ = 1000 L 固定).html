@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>理想気体 2D P-T グラフ (V = 1 m³ = 1000 L 固定)</title>
+  <style>
+	* {
+	  box-sizing: border-box;
+	  margin: 0;
+	  padding: 0;
+	}
+
+	html, body {
+	  width: 100%;
+	  height: 100%;
+	  overflow: hidden;
+	  background-color: #EBE7E1;
+	  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+	  color: #2c2a27;
+	}
+
+	#canvas-container {
+	  position: fixed;
+	  inset: 0;
+	  width: 100%;
+	  height: 100%;
+	}
+
+	#labels-layer {
+	  position: fixed;
+	  inset: 0;
+	  width: 100%;
+	  height: 100%;
+	  pointer-events: none;
+	  overflow: hidden;
+	  z-index: 10;
+	}
+
+	.label-2d {
+	  position: absolute;
+	  transform: translate(-50%, -50%);
+	  white-space: nowrap;
+	  user-select: none;
+	  will-change: transform, left, top;
+	}
+
+	.axis-title {
+	  font-size: 13px;
+	  font-weight: 700;
+	  padding: 4px 10px;
+	  border-radius: 6px;
+	  background: rgba(255, 255, 255, 0.9);
+	  border: 1px solid rgba(44, 42, 39, 0.16);
+	  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	}
+
+	.axis-title.axis-x {
+	  color: #b91c1c;
+	  border-color: rgba(185, 28, 28, 0.35);
+	}
+
+	.axis-title.axis-y {
+	  color: #15803d;
+	  border-color: rgba(21, 128, 61, 0.35);
+	}
+
+	.tick-label {
+	  font-size: 11px;
+	  font-weight: 500;
+	  color: #4a4640;
+	  padding: 1px 5px;
+	  border-radius: 4px;
+	  background: rgba(235, 231, 225, 0.85);
+	}
+
+	.city-label {
+	  font-size: 12px;
+	  font-weight: 600;
+	  color: #1f1d1a;
+	  padding: 3px 8px;
+	  border-radius: 999px;
+	  background: rgba(255, 255, 255, 0.94);
+	  border: 1px solid rgba(31, 29, 26, 0.22);
+	  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+	  transform: translate(-50%, -140%);
+	}
+
+	.city-label span.city-meta {
+	  font-size: 10px;
+	  font-weight: 400;
+	  color: #6b655e;
+	  margin-left: 4px;
+	}
+
+	#hud-panel {
+	  position: fixed;
+	  top: 16px;
+	  left: 16px;
+	  z-index: 20;
+	  max-width: 350px;
+	  padding: 14px 16px;
+	  border-radius: 10px;
+	  background: rgba(255, 255, 255, 0.86);
+	  backdrop-filter: blur(8px);
+	  border: 1px solid rgba(44, 42, 39, 0.14);
+	  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+	  font-size: 12px;
+	  line-height: 1.55;
+	}
+
+	#hud-panel h1 {
+	  font-size: 15px;
+	  font-weight: 700;
+	  margin-bottom: 4px;
+	  color: #1f1d1a;
+	}
+
+	#hud-panel .formula {
+	  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	  font-size: 12px;
+	  color: #3f3b36;
+	  margin-bottom: 8px;
+	}
+
+	#hud-panel .legend-row {
+	  display: flex;
+	  align-items: center;
+	  gap: 8px;
+	  margin-top: 6px;
+	  font-size: 11px;
+	  color: #524d47;
+	}
+
+	.legend-bar {
+	  flex: 1;
+	  height: 8px;
+	  border-radius: 4px;
+	  background: linear-gradient(90deg, hsl(230, 85%, 48%), hsl(150, 85%, 45%), hsl(60, 90%, 50%), hsl(0, 85%, 48%));
+	}
+
+	#hud-panel .hint {
+	  margin-top: 8px;
+	  font-size: 11px;
+	  color: #6e685f;
+	}
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="labels-layer"></div>
+
+  <aside id="hud-panel">
+	<h1>理想気体 2D P-T グラフ</h1>
+	<div class="formula">PV = nRT &nbsp;(n = 10, R = 8.3144598, V = 1000 L = 1 m³)</div>
+	<div>
+	  <strong>X:</strong> 圧力 P (0–3000 hPa) &nbsp;/&nbsp;
+	  <strong>Y:</strong> 温度 T (0–600 K)
+	</div>
+	<div class="legend-row">
+	  <span>150K</span>
+	  <div class="legend-bar"></div>
+	  <span>600K</span>
+	</div>
+	<div class="hint">
+	  スクロール: ズーム / ドラッグ: パン移動（2D平面表示）
+	</div>
+  </aside>
+
+  <!-- ローカル配置の Three.js 本体および OrbitControls -->
+  <script src="three.min.js"></script>
+  <script src="OrbitControls.js"></script>
+
+  <script>
+	(function () {
+	  // ==========================================
+	  // 1. 物理定数・固定体積・グラフ範囲設定
+	  // ==========================================
+	  const N_MOLES = 10;
+	  const R_GAS = 8.3144598;
+	  const V_FIXED = 1000; // 1 m^3 = 1000 L 固定
+
+	  const P_MIN = 0, P_MAX = 3000; // X軸: 圧力 (hPa)
+	  const T_MIN = 0, T_MAX = 600;	 // Y軸: 温度 (K)
+
+	  // 表示スケール（横長に見やすい比率）
+	  const SCALE_X = 36; // P = 3000 -> x = 36
+	  const SCALE_Y = 22; // T = 600  -> y = 22
+
+	  function pToX(p) {
+		return (p / P_MAX) * SCALE_X;
+	  }
+
+	  function tToY(t) {
+		return (t / T_MAX) * SCALE_Y;
+	  }
+
+	  // V = 1000 L 固定での圧力計算: P = (n * R * T) / V
+	  function calcPressureAtFixedVolume(tKelvin) {
+		return (N_MOLES * R_GAS * tKelvin) / V_FIXED;
+	  }
+
+	  // ==========================================
+	  // 2. シーン・2D正投影カメラ・レンダラー初期化
+	  // ==========================================
+	  const container = document.getElementById("canvas-container");
+	  const labelsLayer = document.getElementById("labels-layer");
+
+	  const scene = new THREE.Scene();
+	  scene.background = new THREE.Color(0xEBE7E1);
+
+	  const frustumHalfH = 16;
+	  const aspect = window.innerWidth / window.innerHeight;
+	  const camera = new THREE.OrthographicCamera(
+		-frustumHalfH * aspect,
+		frustumHalfH * aspect,
+		frustumHalfH,
+		-frustumHalfH,
+		0.1,
+		200
+	  );
+	  camera.position.set(SCALE_X * 0.45, SCALE_Y * 0.48, 30);
+	  camera.lookAt(SCALE_X * 0.45, SCALE_Y * 0.48, 0);
+
+	  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+	  renderer.setSize(window.innerWidth, window.innerHeight);
+	  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	  container.appendChild(renderer.domElement);
+
+	  // 2Dグラフ用に回転を無効化し、パンとズームのみ有効化
+	  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+	  controls.enableRotate = false;
+	  controls.enableDamping = true;
+	  controls.dampingFactor = 0.08;
+	  controls.target.set(SCALE_X * 0.45, SCALE_Y * 0.48, 0);
+	  controls.update();
+
+	  // ==========================================
+	  // 3. 背景グリッドと 2D 座標軸（X: 赤, Y: 緑）
+	  // ==========================================
+	  const gridLines = [];
+
+	  // 縦グリッド線（圧力 500 ～ 3000 hPa）
+	  for (let p = 500; p <= P_MAX; p += 500) {
+		const x = pToX(p);
+		gridLines.push(new THREE.Vector3(x, 0, -0.05), new THREE.Vector3(x, SCALE_Y, -0.05));
+	  }
+
+	  // 横グリッド線（温度 100 ～ 600 K）
+	  for (let t = 100; t <= T_MAX; t += 100) {
+		const y = tToY(t);
+		gridLines.push(new THREE.Vector3(0, y, -0.05), new THREE.Vector3(SCALE_X, y, -0.05));
+	  }
+
+	  const gridGeometry = new THREE.BufferGeometry().setFromPoints(gridLines);
+	  const gridMaterial = new THREE.LineBasicMaterial({
+		color: 0xc8c2b8,
+		transparent: true,
+		opacity: 0.75
+	  });
+	  scene.add(new THREE.LineSegments(gridGeometry, gridMaterial));
+
+	  // グラフ外枠（上辺・右辺）
+	  const borderPoints = [
+		new THREE.Vector3(0, SCALE_Y, 0), new THREE.Vector3(SCALE_X, SCALE_Y, 0),
+		new THREE.Vector3(SCALE_X, SCALE_Y, 0), new THREE.Vector3(SCALE_X, 0, 0)
+	  ];
+	  const borderGeometry = new THREE.BufferGeometry().setFromPoints(borderPoints);
+	  const borderMaterial = new THREE.LineBasicMaterial({
+		color: 0x9c9489,
+		transparent: true,
+		opacity: 0.6
+	  });
+	  scene.add(new THREE.LineSegments(borderGeometry, borderMaterial));
+
+	  // X軸（赤）と Y軸（緑）
+	  function createAxisLine(start, end, colorHex) {
+		const geom = new THREE.BufferGeometry().setFromPoints([start, end]);
+		const mat = new THREE.LineBasicMaterial({ color: colorHex });
+		return new THREE.Line(geom, mat);
+	  }
+
+	  scene.add(createAxisLine(new THREE.Vector3(0, 0, 0.02), new THREE.Vector3(SCALE_X, 0, 0.02), 0xdc2626)); // X: 赤
+	  scene.add(createAxisLine(new THREE.Vector3(0, 0, 0.02), new THREE.Vector3(0, SCALE_Y, 0.02), 0x16a34a)); // Y: 緑
+
+	  // ==========================================
+	  // 4. 等温線（T = 150K ～ 600K, 25K 刻み）の描画
+	  // ==========================================
+	  const tStart = 150;
+	  const tEnd = 600;
+	  const tStep = 25;
+
+	  for (let t = tStart; t <= tEnd + 1e-9; t += tStep) {
+		const ratio = (t - tStart) / (tEnd - tStart);
+		const hue = ((1.0 - ratio) * 230) / 360;
+		const color = new THREE.Color().setHSL(hue, 0.85, 0.46);
+
+		const yVal = tToY(t);
+		const pAtFixedV = calcPressureAtFixedVolume(t);
+		const clampedP = Math.min(Math.max(pAtFixedV, P_MIN), P_MAX);
+		const xVal = pToX(clampedP);
+
+		// 細かなステップでサンプリングし、滑らかな線分を構成
+		const segments = 60;
+		const positions = [];
+		for (let i = 0; i <= segments; i++) {
+		  const frac = i / segments;
+		  positions.push(xVal * frac, yVal, 0.05);
+		}
+
+		const lineGeom = new THREE.BufferGeometry();
+		lineGeom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+		const lineMat = new THREE.LineBasicMaterial({ color: color });
+		scene.add(new THREE.Line(lineGeom, lineMat));
+
+		// 固定体積 (V = 1000 L) における状態点マーカー
+		const markerGeom = new THREE.CircleGeometry(0.22, 16);
+		const markerMat = new THREE.MeshBasicMaterial({ color: color });
+		const marker = new THREE.Mesh(markerGeom, markerMat);
+		marker.position.set(xVal, yVal, 0.08);
+		scene.add(marker);
+	  }
+
+	  // ==========================================
+	  // 5. 軸名と目盛り（2D HTML DOM ラベル）
+	  // ==========================================
+	  const projectedLabels = [];
+
+	  function registerLabel(textOrHtml, worldPos, className, isHtml = false) {
+		const el = document.createElement("div");
+		el.className = `label-2d ${className}`;
+		if (isHtml) {
+		  el.innerHTML = textOrHtml;
+		} else {
+		  el.textContent = textOrHtml;
+		}
+		labelsLayer.appendChild(el);
+		projectedLabels.push({ element: el, worldPos: worldPos.clone() });
+		return el;
+	  }
+
+	  // 軸名
+	  registerLabel("Pressure P (hPa)", new THREE.Vector3(SCALE_X + 2.8, 0, 0), "axis-title axis-x");
+	  registerLabel("Temperature T (K)", new THREE.Vector3(0, SCALE_Y + 1.5, 0), "axis-title axis-y");
+
+	  // 目盛り線と数値
+	  const tickMarks = [];
+
+	  // 圧力軸 (X): 500 ～ 3000 (500hPa刻み)
+	  for (let p = 500; p <= 3000; p += 500) {
+		const x = pToX(p);
+		tickMarks.push(new THREE.Vector3(x, 0, 0.02), new THREE.Vector3(x, -0.45, 0.02));
+		registerLabel(String(p), new THREE.Vector3(x, -1.15, 0), "tick-label");
+	  }
+
+	  // 温度軸 (Y): 100 ～ 600 (100K刻み)
+	  for (let t = 100; t <= 600; t += 100) {
+		const y = tToY(t);
+		tickMarks.push(new THREE.Vector3(0, y, 0.02), new THREE.Vector3(-0.45, y, 0.02));
+		registerLabel(String(t), new THREE.Vector3(-1.55, y, 0), "tick-label");
+	  }
+
+	  const tickGeometry = new THREE.BufferGeometry().setFromPoints(tickMarks);
+	  const tickMaterial = new THREE.LineBasicMaterial({ color: 0x57524b });
+	  scene.add(new THREE.LineSegments(tickGeometry, tickMaterial));
+
+	  // ==========================================
+	  // 6. 7つの観測都市の 2D プロット
+	  // ==========================================
+	  const cities = [
+		{ name: "McKinley",	   p: 430.0,  tempC: -50.7, color: 0x0284c7 },
+		{ name: "Sendai",	   p: 1008.2, tempC: 28.0,	color: 0x16a34a },
+		{ name: "Mexico City", p: 780.0,  tempC: 27.0,	color: 0xd97706 },
+		{ name: "La Paz",	   p: 650.0,  tempC: 15.0,	color: 0x7c3aed },
+		{ name: "Yakutsk",	   p: 1020.0, tempC: -40.0, color: 0x2563eb },
+		{ name: "Cairo",	   p: 1010.0, tempC: 38.0,	color: 0xdc2626 },
+		{ name: "Dead Sea",	   p: 1060.0, tempC: 25.0,	color: 0xdb2777 }
+	  ];
+
+	  const cityDotGeom = new THREE.CircleGeometry(0.36, 24);
+
+	  cities.forEach((city) => {
+		const tKelvin = city.tempC + 273.15;
+		const x = pToX(city.p);
+		const y = tToY(tKelvin);
+
+		const dotMat = new THREE.MeshBasicMaterial({ color: city.color });
+		const dotMesh = new THREE.Mesh(cityDotGeom, dotMat);
+		dotMesh.position.set(x, y, 0.15);
+		scene.add(dotMesh);
+
+		const htmlContent = `${city.name}<span class="city-meta">(${city.p} hPa, ${tKelvin.toFixed(1)} K)</span>`;
+		registerLabel(htmlContent, new THREE.Vector3(x, y + 0.45, 0), "city-label", true);
+	  });
+
+	  // ==========================================
+	  // 7. スクリーン座標投影と視界外非表示制御
+	  // ==========================================
+	  const tempVec = new THREE.Vector3();
+
+	  function updateProjectedLabels() {
+		const width = window.innerWidth;
+		const height = window.innerHeight;
+		const halfW = width * 0.5;
+		const halfH = height * 0.5;
+
+		for (let i = 0; i < projectedLabels.length; i++) {
+		  const item = projectedLabels[i];
+		  const el = item.element;
+
+		  tempVec.copy(item.worldPos).project(camera);
+
+		  if (
+			tempVec.z < -1 ||
+			tempVec.z > 1 ||
+			tempVec.x < -1.08 ||
+			tempVec.x > 1.08 ||
+			tempVec.y < -1.08 ||
+			tempVec.y > 1.08
+		  ) {
+			el.style.display = "none";
+			continue;
+		  }
+
+		  const screenX = tempVec.x * halfW + halfW;
+		  const screenY = -tempVec.y * halfH + halfH;
+
+		  el.style.display = "block";
+		  el.style.left = `${screenX.toFixed(1)}px`;
+		  el.style.top = `${screenY.toFixed(1)}px`;
+		}
+	  }
+
+	  // ==========================================
+	  // 8. リサイズ対応と描画ループ
+	  // ==========================================
+	  window.addEventListener("resize", () => {
+		const width = window.innerWidth;
+		const height = window.innerHeight;
+		const currentAspect = width / height;
+
+		camera.left = -frustumHalfH * currentAspect;
+		camera.right = frustumHalfH * currentAspect;
+		camera.top = frustumHalfH;
+		camera.bottom = -frustumHalfH;
+		camera.updateProjectionMatrix();
+
+		renderer.setSize(width, height);
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	  });
+
+	  function animate() {
+		requestAnimationFrame(animate);
+		controls.update();
+		renderer.render(scene, camera);
+		updateProjectedLabels();
+	  }
+
+	  animate();
+	})();
+  </script>
+</body>
+</html>

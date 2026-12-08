@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>お薬キャビネット - 処方箋・内服記録</title>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+	<style>
+		:root {
+			--primary: #2563eb;
+			--primary-hover: #1d4ed8;
+			--bg-main: #f8fafc;
+			--bg-card: #ffffff;
+			--text-main: #1e293b;
+			--text-muted: #64748b;
+			--border: #e2e8f0;
+
+			/* 服用時期のカラー定義 */
+			--time-morning: #fef3c7;
+			--time-morning-text: #92400e;
+			--time-once: #dcfce7;
+			--time-once-text: #166534;
+			--time-noon: #e0f2fe;
+			--time-noon-text: #0369a1;
+			--time-evening: #ffedd5;
+			--time-evening-text: #c2410c;
+			--time-bedtime: #fae8ff;
+			--time-bedtime-text: #a21caf;
+			--time-asneeded: #f1f5f9;
+			--time-asneeded-text: #475569;
+		}
+
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body {
+			font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+			background-color: var(--bg-main);
+			color: var(--text-main);
+			line-height: 1.6;
+			padding: 20px;
+		}
+		.container { max-width: 1200px; margin: 0 auto; }
+		header { margin-bottom: 30px; text-align: center; color: var(--primary); }
+		
+		/* コントロールパネル */
+		.control-panel {
+			background-color: var(--bg-card);
+			padding: 24px;
+			border-radius: 16px;
+			box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+			margin-bottom: 30px;
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+		}
+		.search-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+		@media (max-width: 768px) { .search-row { grid-template-columns: 1fr; } }
+		
+		.form-group { display: flex; flex-direction: column; gap: 8px; }
+		.form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+		input[type="text"], select {
+			width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+			border-radius: 8px; font-size: 1rem; outline: none; transition: border-color 0.2s;
+		}
+		input[type="text"]:focus, select:focus { border-color: var(--primary); }
+
+		/* 服用時期フィルター */
+		.timing-row { display: flex; flex-direction: column; gap: 8px; }
+		.checkbox-container { display: flex; flex-wrap: wrap; gap: 10px; }
+		.checkbox-label {
+			display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+			background-color: #f1f5f9; border-radius: 20px; font-size: 0.9rem;
+			cursor: pointer; user-select: none; transition: all 0.2s;
+		}
+		.checkbox-label input { cursor: pointer; }
+		.checkbox-label:has(input:checked) { background-color: #dbeafe; color: var(--primary); font-weight: 600; }
+
+		/* カードグリッド */
+		.medicine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+		
+		/* カード単体（高さを500pxに固定） */
+		.card {
+			background-color: var(--bg-card); border-radius: 16px; border: 1px solid var(--border);
+			box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1); overflow: hidden; display: flex;
+			flex-direction: column; height: 500px; transition: transform 0.2s, box-shadow 0.2s;
+			cursor: pointer;
+		}
+		.card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+
+		/* 画像ギャラリー全体のベース枠（高さ180pxに固定） */
+		.card-image-gallery { 
+			display: flex; 
+			gap: 2px; 
+			background-color: #ffffff; /* 隙間の色を白に統一 */
+			height: 180px; 
+			width: 100%; 
+			flex-shrink: 0; 
+			overflow: hidden;
+		}
+
+		/* ★超重要：1枚・2枚・3枚どのレイアウト、どの位置（左・右）にあろうとも、
+		   最優先（!important）で画像を一切切り取らず、元の比率を保ったまま100%枠内に収める絶対ルール */
+		.card-image-gallery img { 
+			display: block !important;
+			width: 100% !important;
+			height: 100% !important;
+			object-fit: contain !important; /* 絶対に切り抜かず全体を枠内に縮尺 */
+			background-color: #ffffff !important; /* 余白は自動的に白になり馴染みます */
+			box-sizing: border-box;
+		}
+
+		/* 画像が1枚のとき */
+		.card-image-gallery.count-1 img {
+			width: 100% !important;
+			height: 100% !important;
+		}
+
+		/* 画像が2枚のとき */
+		.card-image-gallery.count-2 { display: flex !important; }
+		.card-image-gallery.count-2 img { width: 50% !important; height: 100% !important; }
+
+		/* 3枚のとき（ご希望いただいた左に大、右に2枚縦並びのモザイクレイアウト） */
+		.card-image-gallery.count-3 { 
+			display: grid !important;
+			grid-template-columns: 2fr 1fr !important; /* 左が大きく、右がその半分の幅 */
+			grid-template-rows: 1fr 1fr !important;	   /* 右側を縦に2マスに分割 */
+			height: 180px !important;
+		}
+		/* 3枚グリッド内であっても、上記の「contain !important」ルールがそのまま生きるため
+		   セルの枠からはみ出すことなく、きれいに最大サイズで縮尺されます */
+		.card-image-gallery.count-3 img:nth-child(1) { 
+			grid-row: span 2 !important; /* 1枚目の画像（メイン）を縦2マス分に広げる */
+		}
+		/* 画像がない場合のダミー表示（中央に大きく綺麗に配置） */
+		.no-image-placeholder { 
+			display: flex !important; 
+			align-items: center; 
+			justify-content: center; 
+			width: 100% !important; 
+			height: 100% !important; 
+			background-color: #f1f5f9; 
+			color: var(--text-muted); 
+			font-size: 0.9rem;
+			font-weight: 500;
+		}
+
+		/* カード中身 */
+		.card-content { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; overflow: hidden; }
+		.card-header-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
+		.card-dept { background-color: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+		.card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.card-hospital { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		
+		.card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+		.badge { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 12px; }
+		.badge-morning { background-color: var(--time-morning); color: var(--time-morning-text); }
+		.badge-once { background-color: var(--time-once); color: var(--time-once-text); }
+		.badge-noon { background-color: var(--time-noon); color: var(--time-noon-text); }
+		.badge-evening { background-color: var(--time-evening); color: var(--time-evening-text); }
+		.badge-bedtime { background-color: var(--time-bedtime); color: var(--time-bedtime-text); }
+		.badge-asneeded { background-color: var(--time-asneeded); color: var(--time-asneeded-text); }
+
+		/* テキストの制限（2行で省略） */
+		.card-details { font-size: 0.85rem; margin-bottom: 12px; flex-grow: 1; overflow: hidden; }
+		.detail-item { margin-bottom: 8px; }
+		.detail-item-wrap { white-space: pre-wrap;font-size: 0.75rem; }
+		.detail-label { font-weight: 600; color: var(--text-muted); font-size: 0.75rem; display: block; }
+		.detail-text {
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.bold {font-weight: bold; }
+		
+		.pdf-link {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.5rem;
+			width: 100%;
+			background-color: #ef4444;
+			color: white;
+			text-decoration: none;
+			padding: 0.6rem;
+			border-radius: 6px;
+			font-size: 0.9rem;
+			font-weight: bold;
+			transition: background-color 0.2s;
+		}
+
+		.pdf-link:hover {
+			background-color: #dc2626;
+		}
+		.no-results { grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--text-muted); display: none; }
+
+		/* -----------------------------------------
+		   モーダルウィンドウのスタイル
+		----------------------------------------- */
+		.modal-overlay {
+			position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+			background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+			display: flex; align-items: center; justify-content: center;
+			z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+		}
+		.modal-overlay.active { opacity: 1; pointer-events: auto; }
+		
+		.modal-container {
+			background-color: #fff; width: 90%; max-width: 640px; max-height: 85vh;
+			border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+			overflow-y: auto; position: relative; transform: translateY(20px); transition: transform 0.3s ease;
+		}
+		.modal-overlay.active .modal-container { transform: translateY(0); }
+
+		.modal-close-btn {
+			position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+			background-color: #f1f5f9; border: none; border-radius: 50%;
+			font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+			z-index: 10; color: var(--text-muted); transition: background-color 0.2s;
+		}
+		.modal-close-btn:hover { background-color: #e2e8f0; color: var(--text-main); }
+
+		.modal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; padding: 24px 24px 0 24px; }
+		.modal-gallery img { width: 100%; max-height: 240px; object-fit: contain; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); }
+		.modal-body { padding: 24px; }
+		.modal-body .card-title { white-space: normal; overflow: visible; font-size: 1.5rem; margin-bottom: 4px; }
+		.modal-body .card-hospital { white-space: normal; overflow: visible; font-size: 1rem; margin-bottom: 16px; }
+		.modal-body .detail-text { display: block; -webkit-line-clamp: unset; overflow: visible; font-size: 0.95rem; white-space: pre-wrap; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+		.modal-body .detail-item { margin-bottom: 16px; }
+	</style>
+</head>
+<body>
+
+<div class="container">
+	<header>
+		<h1>💊 お薬キャビネット</h1>
+	</header>
+
+	<!-- 検索・フィルターパネル -->
+	<div class="control-panel">
+		<div class="search-row">
+			<div class="form-group">
+				<label for="search-input">キーワード検索</label>
+				<input type="text" id="search-input" placeholder="お薬名、病院名、症状など...">
+			</div>
+			<div class="form-group">
+				<label for="dept-select">診療科</label>
+				<select id="dept-select">
+					<option value="">すべて表示</option>
+					<option value="内科">内科</option>
+					<option value="外科">外科</option>
+					<option value="歯科">歯科</option>
+					<option value="皮膚科">皮膚科</option>
+					<option value="耳鼻咽喉科">耳鼻咽喉科</option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label for="sort-select">処方日の並び替え</label>
+				<select id="sort-select">
+					<option value="desc">新しい順 (降順)</option>
+					<option value="asc">古い順 (昇順)</option>
+				</select>
+			</div>
+		</div>
+		<div class="timing-row">
+			<label class="form-group"><span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">服用時期（絞り込み）</span></label>
+			<div class="checkbox-container">
+				<label class="checkbox-label"><input type="checkbox" value="朝"> 朝</label>
+				<label class="checkbox-label"><input type="checkbox" value="一日一回"> 一日一回</label>
+				<label class="checkbox-label"><input type="checkbox" value="昼"> 昼</label>
+				<label class="checkbox-label"><input type="checkbox" value="夕"> 夕</label>
+				<label class="checkbox-label"><input type="checkbox" value="就寝前"> 就寝前</label>
+				<label class="checkbox-label"><input type="checkbox" value="頓服"> 頓服</label>
+			</div>
+		</div>
+	</div>
+
+	<!-- お薬カードリスト領域 -->
+	<div class="medicine-grid" id="medicine-grid">
+
+		<!-- サンプルカード1：画像3枚・朝夕 -->
+		<div class="card" data-date="2026-03-15" data-dept="内科" data-timing="朝,夕">
+			<div class="card-image-gallery">
+				<img src="images/sample1_1.jpg" alt="薬袋" onerror="this.style.display='none'; checkEmptyGallery(this);">
+				<img src="images/sample1_2.jpg" alt="錠剤表" onerror="this.style.display='none'; checkEmptyGallery(this);">
+				<img src="images/sample1_3.jpg" alt="錠剤裏" onerror="this.style.display='none'; checkEmptyGallery(this);">
+			</div>
+			<div class="card-content">
+				<div class="card-header-meta">
+					<span class="card-date">2026/03/15</span>
+					<span class="card-dept">内科</span>
+				</div>
+				<div class="card-title">ロキソニン錠 60mg</div>
+				<div class="card-hospital">みらい健康クリニック</div>
+				<div class="card-badges">
+					<span class="badge badge-morning">朝</span>
+					<span class="badge badge-evening">夕</span>
+				</div>
+				<div class="card-details">
+					<div class="detail-item"><span class="detail-label">症状・目的</span><p class="detail-text">喉の猛烈な痛み、および38.5度以上の急な発熱症状を一時的に和らげるために処方。炎症を根本から抑える目的を兼ねる。</p></div>
+					<div class="detail-item"><span class="detail-label">メモ</span><p class="detail-text">空腹時を避けて必ず食後に多めの水（コップ1杯強）で飲むこと。胃が荒れやすい体質のため、痛みが引いている場合は無理に連続服用せず様子を見る。また、他の解熱鎮痛剤との併用は絶対に避けること。</p></div>
+				</div>
+				<a href="#" target="_blank" class="pdf-link"><i class="fa-regular fa-file-pdf"></i> 処方箋PDFを見る</a>
+			</div>
+		</div>
+
+		<!-- サンプルカード2：画像2枚・一日一回 -->
+		<div class="card" data-date="2026-03-25" data-dept="内科" data-timing="一日一回">
+			<div class="card-image-gallery">
+				<img src="images/sample2_1.jpg" alt="薬箱" onerror="this.style.display='none'; checkEmptyGallery(this);">
+				<img src="images/sample2_2.jpg" alt="シート" onerror="this.style.display='none'; checkEmptyGallery(this);">
+			</div>
+			<div class="card-content">
+				<div class="card-header-meta">
+					<span class="card-date">2026/03/25</span>
+					<span class="card-dept">内科</span>
+				</div>
+				<div class="card-title">アムロジピン錠 5mg</div>
+				<div class="card-hospital">みらい健康クリニック</div>
+				<div class="card-badges">
+					<span class="badge badge-once">一日一回</span>
+				</div>
+				<div class="card-details">
+					<div class="detail-item"><span class="detail-label">症状・目的</span><p class="detail-text">高血圧症の改善。血管を拡げて血圧を安定的に下げるための常用薬。</p></div>
+					<div class="detail-item"><span class="detail-label">メモ</span><p class="detail-text">毎日決まった時間（朝食後など）に飲み忘れなく服用すること。グレープフルーツジュースと一緒に服用すると薬の作用が強まりすぎる恐れがあるため、飲食制限に気をつける。</p></div>
+				</div>
+				<a href="#" target="_blank" class="pdf-link"><i class="fa-regular fa-file-pdf"></i> 処方箋PDFを見る</a>
+			</div>
+		</div>
+
+		<!-- サンプルカード3：画像なし・頓服 -->
+		<div class="card" data-date="2026-02-10" data-dept="歯科" data-timing="頓服">
+			<div class="card-image-gallery">
+				<div class="no-image-placeholder">画像なし</div>
+			</div>
+			<div class="card-content">
+				<div class="card-header-meta">
+					<span class="card-date">2026/02/10</span>
+					<span class="card-dept">歯科</span>
+				</div>
+				<div class="card-title">ボルタレン錠 25mg</div>
+				<div class="card-hospital">ひまわり歯科医院</div>
+				<div class="card-badges">
+					<span class="badge badge-asneeded">頓服</span>
+				</div>
+				<div class="card-details">
+					<div class="detail-item"><span class="detail-label">症状・目的</span><p class="detail-text">親知らずの抜ッシュ手術を行ったあ後の、ズキズキとした激しい周囲の痛みを一時的に麻痺させ、緩和させるため。</p></div>
+					<div class="detail-item"><span class="detail-label">メモ</span><p class="detail-text">本当に痛みが我慢できない強い時のみ頓服として1回1錠を服用。次に再度服用したい場合は、最低でも6時間以上の間隔をしっかりとあけるルールを厳守する。</p></div>
+				</div>
+				<a href="#" target="_blank" class="pdf-link"><i class="fa-regular fa-file-pdf"></i> 処方箋PDFを見る</a>
+			</div>
+		</div>
+
+		<div class="no-results" id="no-results">条件に一致するお薬が見つかりません。</div>
+	</div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+	<div class="modal-container">
+		<button class="modal-close-btn" id="modal-close-btn">&times;</button>
+		<div class="modal-gallery" id="modal-gallery"></div>
+		<div class="modal-body" id="modal-body"></div>
+	</div>
+</div>
+
+<script>
+	// 画像エラー時に自動でプレースホルダーに切り替える関数
+	function checkEmptyGallery(imgElement) {
+		const gallery = imgElement.parentElement;
+		const totalImages = gallery.querySelectorAll('img').length;
+		const hiddenImages = gallery.querySelectorAll('img[style*="display: none"]').length;
+		if (totalImages === hiddenImages && !gallery.querySelector('.no-image-placeholder')) {
+			gallery.innerHTML = '<div class="no-image-placeholder">画像なし</div>';
+		}
+	}
+
+	// 検索・フィルタリング・ソートの統合ロジック
+	const searchInput = document.getElementById('search-input');
+	const deptSelect = document.getElementById('dept-select');
+	const sortSelect = document.getElementById('sort-select');
+	const timingCheckboxes = document.querySelectorAll('.checkbox-container input[type="checkbox"]');
+	const medicineGrid = document.getElementById('medicine-grid');
+	const noResults = document.getElementById('no-results');
+
+	function filterAndSort() {
+		const searchText = searchInput.value.toLowerCase();
+		const selectedDept = deptSelect.value;
+		const selectedTimings = Array.from(timingCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+		const cards = Array.from(medicineGrid.getElementsByClassName('card'));
+		let visibleCount = 0;
+
+		cards.forEach(card => {
+			const cardDept = card.getAttribute('data-dept');
+			const cardTimings = (card.getAttribute('data-timing') || '').split(',');
+			const cardText = card.textContent.toLowerCase();
+
+			const matchesSearch = cardText.includes(searchText);
+			const matchesDept = selectedDept === "" || cardDept === selectedDept;
+			const matchesTiming = selectedTimings.length === 0 || selectedTimings.some(t => cardTimings.includes(t));
+
+			if (matchesSearch && matchesDept && matchesTiming) {
+				card.style.display = 'flex';
+				visibleCount++;
+			} else {
+				card.style.display = 'none';
+			}
+		});
+
+		// 処方日の並び替え処理
+		const isDesc = sortSelect.value === 'desc';
+		cards.sort((a, b) => {
+			const dateA = new Date(a.getAttribute('data-date'));
+			const dateB = new Date(b.getAttribute('data-date'));
+			return isDesc ? dateB - dateA : dateA - dateB;
+		});
+
+		// DOMの再配置
+		cards.forEach(card => { if(card !== noResults) medicineGrid.appendChild(card); });
+		noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+		medicineGrid.appendChild(noResults);
+	}
+
+	// 各種イベントリスナー登録
+	searchInput.addEventListener('input', filterAndSort);
+	deptSelect.addEventListener('change', filterAndSort);
+	sortSelect.addEventListener('change', filterAndSort);
+	timingCheckboxes.forEach(cb => cb.addEventListener('change', filterAndSort));
+
+	// -----------------------------------------
+	// モーダル表示ロジック
+	// -----------------------------------------
+	const modalOverlay = document.getElementById('modal-overlay');
+	const modalCloseBtn = document.getElementById('modal-close-btn');
+	const modalGallery = document.getElementById('modal-gallery');
+	const modalBody = document.getElementById('modal-body');
+
+	medicineGrid.addEventListener('click', function(e) {
+		if (e.target.closest('.pdf-link')) return;
+
+		const card = e.target.closest('.card');
+		if (!card) return;
+
+		modalGallery.innerHTML = '';
+		modalBody.innerHTML = '';
+
+		const originalImages = card.querySelectorAll('.card-image-gallery img');
+		let hasVisibleImage = false;
+		
+		if (originalImages.length > 0) {
+			originalImages.forEach(img => {
+				if (img.style.display !== 'none') {
+					const clonedImg = img.cloneNode(true);
+					modalGallery.appendChild(clonedImg);
+					hasVisibleImage = true;
+				}
+			});
+		}
+		
+		if (!hasVisibleImage) {
+			modalGallery.innerHTML = '<div class="no-image-placeholder" style="height:100px; border-radius:8px; width:100%;">画像なし</div>';
+		}
+
+		const cardContent = card.querySelector('.card-content').cloneNode(true);
+		const pdfBtn = cardContent.querySelector('.pdf-link');
+		if (pdfBtn) pdfBtn.remove();
+
+		modalBody.appendChild(cardContent);
+		modalOverlay.classList.add('active');
+	});
+
+	modalCloseBtn.addEventListener('click', () => modalOverlay.classList.remove('active'));
+	modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('active'); });
+
+
+	window.addEventListener('DOMContentLoaded', () => {
+		const galleries = document.querySelectorAll('.card-image-gallery');
+		galleries.forEach(gallery => {
+			const images = Array.from(gallery.querySelectorAll('img')).filter(img => img.style.display !== 'none');
+			const count = images.length;
+			
+			// ご指摘通り、CSSの命名に合わせ「count-X」を正確に付与します
+			if (count === 1) {
+				gallery.classList.add('count-1');
+			} else if (count === 2) {
+				gallery.classList.add('count-2');
+			} else if (count === 3) {
+				gallery.classList.add('count-3');
+			}
+		});
+		
+		if (typeof filterAndSort === 'function') {
+			filterAndSort();
+		}
+	});
+</script>
+</body>
+</html>

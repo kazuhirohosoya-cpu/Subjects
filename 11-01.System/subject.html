@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<title>System</title>
+	<link rel="icon" href="favicon.png" type="image/png">
+	<style>
+		:root {
+			--theme-1-color: #207955;			/*古代-青*/
+			--theme-2-color: #DF828A;			/*紅梅色*/
+			--theme-3-color: #563C70;			/*花紫*/
+			--theme-4-color: #AAB300;			/*若草色*/
+			--theme-5-color: #29603A;			/*緑*/
+			--theme-6-color: #00519A;			/*瑠璃色*/
+			--theme-7-color: #EDAE00;			/*鬱金色*/
+			--theme-8-color: #534636;			/*涅色*/
+			--theme-9-color: #9E2236;			/*茜色*/
+			--theme-10-color: #CF4078;			/*躑躅色*/
+			--theme-11-color: #00533E;			/*萌葱色*/
+			--theme-12-color: #DCC820;			/*菜の花色*/
+		}
+		body {
+			background-image: url('background.png');
+			background-repeat: repeat;
+			background-size: 10% auto;
+			margin: 0;
+			padding: 20px;
+			font-family: sans-serif;
+			color: #000;
+		}
+		.content {
+			margin: 0 auto;
+			padding: 20px 0;
+			border-radius: 4px;
+		}
+		.content-title {
+			font-weight: bold;
+			letter-spacing: 0.2em;
+		}
+		.c1 .content-title {color: var(--theme-1-color);}
+		.c2 .content-title {color: var(--theme-2-color);}
+		.c3 .content-title {color: var(--theme-3-color);}
+		.c4 .content-title {color: var(--theme-4-color);}
+		.c5 .content-title {color: var(--theme-5-color);}
+		.c6 .content-title {color: var(--theme-6-color);}
+		.c7 .content-title {color: var(--theme-7-color);}
+		.c8 .content-title {color: var(--theme-8-color);}
+		.c9 .content-title {color: var(--theme-9-color);}
+		.c10 .content-title {color: var(--theme-10-color);}
+		.c11 .content-title {color: var(--theme-11-color);}
+		.c12 .content-title {color: var(--theme-12-color);}
+		.section-header {
+			color: #fff;
+			padding: 5px 10px;
+			font-weight: bold;
+			margin-top: 20px;
+			margin-bottom: 10px;
+		}
+		.c1 .section-header {background-color: var(--theme-1-color);}
+		.c2 .section-header {background-color: var(--theme-2-color);}
+		.c3 .section-header {background-color: var(--theme-3-color);}
+		.c4 .section-header {background-color: var(--theme-4-color);}
+		.c5 .section-header {background-color: var(--theme-5-color);}
+		.c6 .section-header {background-color: var(--theme-6-color);}
+		.c7 .section-header {background-color: var(--theme-7-color);}
+		.c8 .section-header {background-color: var(--theme-8-color);}
+		.c9 .section-header {background-color: var(--theme-9-color);}
+		.c10 .section-header {background-color: var(--theme-10-color);}
+		.c11 .section-header {background-color: var(--theme-11-color);}
+		.c12 .section-header {background-color: var(--theme-12-color);}
+		ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			margin-left: 26px;
+		}
+		li {
+			margin-bottom: 8px;
+		}
+		a {
+			text-decoration: none;
+			color: #0000ee;
+			display: flex;
+			align-items: center;
+		}
+		a:visited {
+			color: #551a8b;
+		}
+		a:hover {
+			text-decoration: underline;
+		}
+		/* アイコンのスタイル */
+		.favicon {
+			width: 24px;
+			height: 24px;
+			margin-right: 10px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="content c1">
+		<span class="content-title">XML</span>
+		<div class="section-header">XML</div>
+		<ul>
+			<li><a href="http://ja.wikipedia.org/wiki/Extensible_Markup_Language#XML.E3.81.AE.E5.BF.9C.E7.94.A8" target="_blank"><img src="" class="favicon" alt="">応用</a></li>
+			<li><a href="http://www015.upp.so-net.ne.jp/StudyingXML/xml/index.html" target="_blank"><img src="http://www015.upp.so-net.ne.jp/StudyingXML/xml/graphics/linkbanner.gif" class="favicon" alt="">Studying XML for beginners</a></li>
+			<li><a href="http://www6.airnet.ne.jp/manyo/xml/" target="_blank"><img src="http://www6.airnet.ne.jp/manyo/xml/image/taketi-1.gif" class="favicon" alt="">たのしいXML</a></li>
+			<li><a href="http://homepage1.nifty.com/kodayan/xml/" target="_blank"><img src="" class="favicon" alt="">XMLで遊ぼう</a></li>
+			<li><a href="http://www.atmarkit.co.jp/fxml/tecs/index/tech01.html" target="_blank"><img src="http://www.atmarkit.co.jp/favicon.ico" class="favicon" alt="">＠IT XMLテクニック集</a></li>
+			<li><a href="http://www.atmarkit.co.jp/fxml/indexes/index_col.html" target="_blank"><img src="http://www.atmarkit.co.jp/favicon.ico" class="favicon" alt="">＠IT：XMLカレッジ－総合</a></li>
+		</ul>
+		<div class="section-header">XML.Schema</div>
+		<ul>
+			<li><a href="http://www.techscore.com/tech/XML/XML_Schema/index.html" target="_blank"><img src="http://www.techscore.com/favicon.ico" class="favicon" alt="">Schema</a></li>
+			<li><a href="http://msdn.microsoft.com/ja-jp/library/ms256131%28v=VS.80%29.aspx" target="_blank"><img src="http://msdn.microsoft.com/favicon.ico" class="favicon" alt="">データ型リファレンス</a></li>
+			<li><a href="http://www.atmarkit.co.jp/fxml/tecs/022dom/22.html" target="_blank"><img src="http://www.atmarkit.co.jp/favicon.ico" class="favicon" alt="">XML SchemaでXML文書の妥当性を検証する</a></li>
+		</ul>
+		<div class="section-header">XML.XPath</div>
+		<ul>
+			<li><a href="http://msdn.microsoft.com/en-us/library/ms753820%28v=vs.85%29.aspx" target="_blank"><img src="" class="favicon" alt="">XPath Tutorial Application</a></li>
+		</ul>
+		<div class="section-header">XML.SVG</div>
+		<ul>
+			<li><a href="http://www.w3.org/Graphics/SVG/" target="_blank"><img src="http://www.w3.org/2008/site/images/favicon.ico" class="favicon" alt="">W3C SVG Working Group</a></li>
+			<li><a href="http://www.hcn.zaq.ne.jp/___/SVG11-2nd/" target="_blank"><img src="http://www.w3.org/favicon.ico" class="favicon" alt="">SVG 1.1 仕様 （第２版） 日本語訳</a></li>
+			<li><a href="https://developer.mozilla.org/ja/docs/Web/SVG" target="_blank"><img src="https://developer.cdn.mozilla.net/media/redesign/img/favicon32.png" class="favicon" alt="">MDN</a></li>
+			<li><a href="https://developer.mozilla.org/ja/docs/Web/SVG/Tutorial" target="_blank"><img src="https://developer.cdn.mozilla.net/media/redesign/img/favicon32.png" class="favicon" alt="">チュートリアル - SVG | MDN</a></li>
+			<li><a href="http://d.hatena.ne.jp/rikuo/20131028" target="_blank"><img src="http://d.hatena.ne.jp/images/diary/rikuo/favicon.ico" class="favicon" alt="">そもそもSVGってなに？</a></li>
+			<li><a href="http://ja.wikipedia.org/wiki/Scalable_Vector_Graphics" target="_blank"><img src="http://ja.wikipedia.org/favicon.ico" class="favicon" alt="">SVG (Scalable Vector Graphics)</a></li>
+			<li><a href="http://gihyo.jp/dev/feature/01/svg/0001" target="_blank"><img src="http://image.gihyo.co.jp/assets/images/ICON/2010/653_svg.png" class="favicon" alt="">スタートアップ SVG</a></li>
+			<li><a href="http://tutorial.jp/graph/svg/svgman.pdf" target="_blank"><img src="http://nrb-www.mlit.go.jp/kokjo/inspect/landclassification/land/land_history/images/filelist_pdf.gif" class="favicon" alt="">SVG実習マニュアル (pdf)</a></li>
+			<li><a href="http://www.hilano.org/hilano-lab/svg/00svg-all.pdf" target="_blank"><img src="http://nrb-www.mlit.go.jp/kokjo/inspect/landclassification/land/land_history/images/filelist_pdf.gif" class="favicon" alt="">SVGではじめる Web Graphics 2013年度版 (pdf)</a></li>
+			<li><a href="http://www.atmarkit.co.jp/ait/articles/1206/01/news143.html" target="_blank"><img src="http://www.atmarkit.co.jp/favicon.ico" class="favicon" alt="">10分でわかるSVG 基礎編</a></li>
+			<li><a href="http://dotinstall.com/lessons/basic_svg" target="_blank"><img src="http://dotinstall.com/favicon.ico" class="favicon" alt="">SVG入門 (全14回)</a></li>
+			<li><a href="http://www.h2.dion.ne.jp/~defghi/svgMemo/svgMemo.htm" target="_blank"><img src="http://www.h2.dion.ne.jp/~defghi/svgMemo/favicon.png" class="favicon" alt="">svg要素の基本的な使い方まとめ</a></li>
+			<li><a href="http://ie.microsoft.com/testdrive/graphics/svggradientbackgroundmaker/" target="_blank"><img src="http://ie.microsoft.com/testdrive/Includes/Image/FavIcon.ico" class="favicon" alt="">SVG Gradient Background Maker</a></li>
+			<li><a href="http://svg-edit.googlecode.com/svn-history/r1771/trunk/editor/svg-editor.html" target="_blank"><img src="http://svg-edit.googlecode.com/svn-history/r1771/trunk/editor/images/logo.png" class="favicon" alt="">SVG-edit</a></li>
+		</ul>
+		<div class="section-header">XML.MathML</div>
+		<ul>
+			<li><a href="http://www.w3.org/Math/" target="_blank"><img src="http://www.w3.org/2008/site/images/favicon.ico" class="favicon" alt="">W3C Math Home</a></li>
+			<li><a href="http://washitake.com/MathML/ver2/" target="_blank"><img src="http://washitake.com/favicon.ico" class="favicon" alt="">MathML 2.0 日本語版</a></li>
+			<li><a href="http://www.w3.org/TR/2003/NOTE-mathml-units-20031110/" target="_blank"><img src="http://www.w3.org/favicon.ico" class="favicon" alt="">Units in MathML</a></li>
+			<li><a href="http://www3.fctv.ne.jp/~takamu/mathml-units-ja.htm" target="_blank"><img src="" class="favicon" alt="">Units in MathML 日本語版</a></li>
+			<li><a href="http://szksrv.isc.chubu.ac.jp/mathml_index.html" target="_blank"><img src="http://szksrv.isc.chubu.ac.jp/favicon.ico" class="favicon" alt="">MathMLサンプル文章集</a></li>
+			<li><a href="http://www3.fctv.ne.jp/~takamu/mathml/manual/index.htm" target="_blank"><img src="" class="favicon" alt="">MathMLマニュアル</a></li>
+		</ul>
+		<div class="section-header">XML.DocBook</div>
+		<ul>
+			<li><a href="http://hichon.cocolog-nifty.com/blog/2011/08/docbook-40d2.html" target="_blank"><img src="" class="favicon" alt="">DocBook入門</a></li>
+			<li><a href="http://www.kobu.com/docbook/" target="_blank"><img src="" class="favicon" alt="">横浜工文社</a></li>
+			<li><a href="http://www.ii-okinawa.ne.jp/~hrk/docbook/tutorial/doc.html" target="_blank"><img src="" class="favicon" alt="">DocBookを使ってみる</a></li>
+			<li><a href="http://www.ii-okinawa.ne.jp/~hrk/docbook/template/doc.html#N1003F" target="_blank"><img src="" class="favicon" alt="">Docbookサンプル</a></li>
+			<li><a href="http://sakito.jp/moin/moin.cgi/DocBook" target="_blank"><img src="http://sakito.jp/favicon.ico" class="favicon" alt="">DocBook - 紹介マニアMoinMoin</a></li>
+			<li><a href="http://www.ibm.com/developerworks/jp/linux/library/l-docbk/" target="_blank"><img src="http://www.ibm.com/favicon.ico" class="favicon" alt="">DocBookの概要</a></li>
+			<li><a href="https://www.ibm.com/developerworks/jp/xml/tutorials/x-epubtut/" target="_blank"><img src="http://www.ibm.com/favicon.ico" class="favicon" alt="">EPUB で電子書籍を作成する</a></li>
+			<li><a href="http://archive.linux.or.jp/JF/JFdocs/LDP-Author-Guide/usingdocbooktags.html" target="_blank"><img src="http://archive.linux.or.jp/favicon.ico" class="favicon" alt="">DocBook タグの使い方</a></li>
+			<li><a href="http://archive.linux.or.jp/JF/JFdocs/LDP-Author-Guide/tips.html" target="_blank"><img src="http://archive.linux.or.jp/favicon.ico" class="favicon" alt="">DocBook のテクニックとコツ</a></li>
+			<li><a href="http://yoshihiro.toda.name/docbook/docs/howto/" target="_blank"><img src="http://docbook.org/favicon.ico" class="favicon" alt="">DocBook V5.0 (日本語)</a></li>
+			<li><a href="http://www.xmlmind.com/xmleditor/download.shtml" target="_blank"><img src="http://www.xmlmind.com/favicon.ico" class="favicon" alt="">XXE</a></li>
+		</ul>
+		<div class="section-header">XML.RDF</div>
+		<ul>
+			<li><a href="http://www.w3.org/RDF/" target="_blank"><img src="http://www.w3.org/2008/site/images/favicon.ico" class="favicon" alt="">Semantic Web Standards</a></li>
+		</ul>
+		<div class="section-header">XML.RSS 1.0</div>
+		<ul>
+			<li><a href="http://www.futomi.com/lecture/japanese/rss10.html" target="_blank"><img src="" class="favicon" alt="">Specification 日本語訳</a></li>
+			<li><a href="http://www.kanzaki.com/docs/sw/rss.html" target="_blank"><img src="http://www.kanzaki.com/favicon.ico" class="favicon" alt="">RSSサイト情報の要約と公開</a></li>
+		</ul>
+		<div class="section-header">XML.RSS 2.0</div>
+		<ul>
+			<li><a href="http://www.rssboard.org/rss-specification" target="_blank"><img src="http://www.rssboard.org/favicon.ico" class="favicon" alt="">Specification</a></li>
+			<li><a href="http://www.futomi.com/lecture/japanese/rss20.html" target="_blank"><img src="" class="favicon" alt="">Specification 日本語訳</a></li>
+			<li><a href="http://sasuke.main.jp/rss20.html" target="_blank"><img src="" class="favicon" alt="">フォーマット/記載方法</a></li>
+			<li><a href="http://hail2u.net/documents/rss20notes.html" target="_blank"><img src="http://hail2u.net/favicon.ico" class="favicon" alt="">RSS 2.0 Notes</a></li>
+		</ul>
+		<div class="section-header">XML.Atom</div>
+		<ul>
+			<li><a href="http://www.futomi.com/lecture/japanese/rfc4287.html" target="_blank"><img src="" class="favicon" alt="">Specification 日本語訳</a></li>
+		</ul>
+		<div class="section-header">XML.OFX</div>
+		<ul>
+			<li><a href="http://www.ofx.net/" target="_blank"><img src="" class="favicon" alt="">OFX: Home Page</a></li>
+			<li><a href="http://www.beatrek.com/home/ofxproxy.htm" target="_blank"><img src="http://www.beatrek.com/favicon.ico" class="favicon" alt="">Beatrek OFX Proxy</a></li>
+		</ul>
+		<div class="section-header">XML.Xalan (software)</div>
+		<ul>
+			<li><a href="http://msugai.fc2web.com/java/XML/Xalan.html" target="_blank"><img src="" class="favicon" alt="">Xalan-Java</a></li>
+			<li><a href="http://www6.airnet.ne.jp/manyo/xml/xslt/step27.html" target="_blank"><img src="" class="favicon" alt="">xalanを使ってみよう</a></li>
+			<li><a href="http://www6.airnet.ne.jp/manyo/xml/xslt/step26.html" target="_blank"><img src="" class="favicon" alt="">xalanのインストール</a></li>
+		</ul>
+	</div>
+	<div class="content c2">
+		<span class="content-title">NetWork</span>
+		<div class="section-header">Tool</div>
+		<ul>
+			<li><a href="http://www.ccna-navi.com/archives/315" target="_blank"><img src="" class="favicon" alt="">iperfの使い方</a></li>
+		</ul>
+	</div>
+	<div class="content c3">
+		<span class="content-title">Google App Engine</span>
+		<div class="section-header">Python</div>
+		<ul>
+			<li><a href="http://gihyo.jp/dev/serial/01/gae/0001" target="_blank"><img src="http://gihyo.jp/favicon.ico" class="favicon" alt="">一番かんたんなGoogle App Engineの使い方</a></li>
+		</ul>
+		<div class="section-header">Datastore</div>
+		<ul>
+			<li><a href="http://symfoware.blog68.fc2.com/blog-entry-257.html" target="_blank"><img src="http://symfoware.blog68.fc2.com/favicon.ico" class="favicon" alt="">Google App Engine PythonのDatastore APIを使用する</a></li>
+			<li><a href="http://libro.tuyano.com/index3?id=110&page=3" target="_blank"><img src="http://libro.tuyano.com/favicon.ico" class="favicon" alt="">データストアによるデータベースの利用(3/6):Python</a></li>
+			<li><a href="http://b.hatena.ne.jp/bucci-r/bigtable/" target="_blank"><img src="http://b.hatena.ne.jp/favicon.ico" class="favicon" alt="">bigtableに関するbucci-rのはてなブックマーク</a></li>
+		</ul>
+		<div class="section-header">Python</div>
+		<ul>
+			<li><a href="http://php6.jp/python/gae/" target="_blank"><img src="http://php6.jp/favicon.ico" class="favicon" alt="">GAE « python練習帳</a></li>
+		</ul>
+	</div>
+	<div class="content c4">
+		<span class="content-title">その他</span>
+		<div class="section-header">記事</div>
+		<ul>
+			<li><a href="http://blog.btrax.com/jp/2014/06/30/startup-languages/" target="_blank"><img src="http://blog.btrax.com/favicon.ico" class="favicon" alt="">シリコンバレーのスタートアップはどんなプログラム言語を使っているのか?</a></li>
+			<li><a href="http://www.tiobe.com/index.php/content/paperinfo/tpci/index.html" target="_blank"><img src="http://www.tiobe.com/content/company/images/favicon.png" class="favicon" alt="">TIOBE Software: Tiobe Index</a></li>
+			<li><a href="http://scrmble.jp/243/" target="_blank"><img src="http://scrmble.jp/favicon.ico" class="favicon" alt="">超有名なWebサービスで使用されているプログラミング言語まとめ</a></li>
+		</ul>
+	</div>
+	<div class="content c5">
+		<span class="content-title">Python</span>
+		<div class="section-header">NumPy</div>
+		<ul>
+			<li><a href="https://docs.scipy.org/doc/numpy-dev/user/quickstart.html" target="_blank"><img src="http://www.numpy.org/_static/favicon.ico" class="favicon" alt="">Quickstart tutorial</a></li>
+			<li><a href="http://docs.scipy.org/doc/" target="_blank"><img src="http://www.numpy.org/_static/favicon.ico" class="favicon" alt="">Numpy and Scipy Documentation</a></li>
+			<li><a href="https://hydrocul.github.io/wiki/numpy/" target="_blank"><img src="" class="favicon" alt="">NumPy / pandas | hydroculのメモ</a></li>
+		</ul>
+	</div>
+	<div class="content c6">
+		<span class="content-title">JavaScript</span>
+		<div class="section-header">JavaScript</div>
+		<ul>
+			<li><a href="http://javascriptist.net/docs/js_ref_ext.html" target="_blank"><img src="http://javascriptist.net/favicon.ico" class="favicon" alt="">JavaScriptist</a></li>
+			<li><a href="http://krook.org/jsdom/" target="_blank"><img src="http://krook.org/favicon.ico" class="favicon" alt="">JavaScript DOM</a></li>
+			<li><a href="http://help.dottoro.com/ljudbhkn.php" target="_blank"><img src="http://help.dottoro.com/favicon.ico" class="favicon" alt="">Dottoro Web Reference</a></li>
+			<li><a href="http://www.openspc2.org/JavaScript/index.html" target="_blank"><img src="http://www.openspc2.org/favicon.ico" class="favicon" alt="">JavaScript リファレンス</a></li>
+			<li><a href="http://www.quirksmode.org/compatibility.html" target="_blank"><img src="http://www.quirksmode.org/favicon.ico" class="favicon" alt="">QuirksMode</a></li>
+			<li><a href="http://memopad.bitter.jp/w3c/jsref/dom_obj_all.html" target="_blank"><img src="http://memopad.bitter.jp/images/00-favicon.ico" class="favicon" alt="">JavaScript チュートリアル</a></li>
+			<li><a href="http://www.openspc2.org/JavaScript/Ajax/jQuery_study/ver1.2.6/index.html" target="_blank"><img src="http://www.openspc2.org/favicon.ico" class="favicon" alt="">jQuery入門 (ver 1.2.6)</a></li>
+			<li><a href="http://yoppa.org/taumedia10/2065.html" target="_blank"><img src="http://yoppa.org/favicon.ico" class="favicon" alt="">HTML 5 canvas要素 + Javascriptで作る、動的コンテンツ</a></li>
+		</ul>
+		<div class="section-header">framework</div>
+		<ul>
+			<li><a href="http://prototypejs.org/" target="_blank"><img src="http://prototypejs.org/favicon.ico" class="favicon" alt="">Prototype</a></li>
+			<li><a href="http://www.cross-browser.com/toys/" target="_blank"><img src="http://www.cross-browser.com/favicon.ico" class="favicon" alt="">X Demos and Applications</a></li>
+			<li><a href="http://www.tettori.net/" target="_blank"><img src="http://www.tettori.net/favicon.ico" class="favicon" alt="">Tettori</a></li>
+		</ul>
+		<div class="section-header">JavaScript.記事</div>
+		<ul>
+			<li><a href="http://www2u.biglobe.ne.jp/~oz-07ams/2002/ecma262r3/index.html" target="_blank"><img src="http://www2u.biglobe.ne.jp/favicon.ico" class="favicon" alt="">Under Translation of ECMA-262 3rd Edition(日本語訳)</a></li>
+			<li><a href="http://builder.japan.zdnet.com/script/sp_javascript-kickstart-2007/20373861/" target="_blank"><img src="http://builder.japan.zdnet.com/favicon.ico" class="favicon" alt="">JavaScriptのイロハ</a></li>
+			<li><a href="http://books.google.co.jp/books?id=J4zKSPa_focC&amp;printsec=frontcover&amp;hl=ja#v=onepage&amp;q&amp;f=false" target="_blank"><img src="http://bks8.books.google.co.jp/books?id=J4zKSPa_focC&amp;printsec=frontcover&amp;img=1&amp;zoom=5&amp;edge=curl&amp;imgtk=AFLRE713D_8dt1OhdSt5yuzWxMIEJm41UOmYv-g11n5LmtKD1c1xiLdphz-y6vNQNHUWV77I48jYLJ-NRFkOHIJvhseYh1Z3Ipm5cUa77zngV2vIvI5jgRYcyWcr_kn4k7eLjJg5-Ttl" class="favicon" alt="">JavaでつくるRoboCupサッカー選手プログラム</a></li>
+		</ul>
+		<div class="section-header">sample</div>
+		<ul>
+			<li><a href="http://saetl.net/javascriptsample.html" target="_blank"><img src="http://saetl.net/favicon.ico" class="favicon" alt="">JavaScriptサンプル集 - メニュー系 -</a></li>
+			<li><a href="http://www.hajimeteno.ne.jp/dhtml/" target="_blank"><img src="http://www.hajimeteno.ne.jp/favicon.ico" class="favicon" alt="">JavaScript サンプル</a></li>
+			<li><a href="http://kappa.boy.jp/work/samples/" target="_blank"><img src="http://kappa.boy.jp/favicon.ico" class="favicon" alt="">jQuery + JavaScript 実践リファレンス</a></li>
+			<li><a href="http://aoki2.si.gunma-u.ac.jp/JavaScript/" target="_blank"><img src="http://aoki2.si.gunma-u.ac.jp/favicon.ico" class="favicon" alt="">JavaScript による統計計算など</a></li>
+			<li><a href="http://www.chromeexperiments.com/detail/javascript-canvas-raytracer/" target="_blank"><img src="http://www.chromeexperiments.com/favicon.ico" class="favicon" alt="">Chrome Experiments</a></li>
+			<li><a href="http://codepen.io/slatiner/" target="_blank"><img src="http://codepen.io/favicon.ico" class="favicon" alt="">CodePen - Front End Developer Playground &amp; Code Editor in the Browser</a></li>
+			<li><a href="http://archiva.jp/web/javascript/once_only_2.html" target="_blank"><img src="http://archiva.jp/favicon.ico" class="favicon" alt="">二重送信防止スクリプト - Archiva</a></li>
+			<li><a href="http://archiva.jp/web/javascript/slide-menu.html" target="_blank"><img src="http://archiva.jp/favicon.ico" class="favicon" alt="">スライド・メニューを作る</a></li>
+		</ul>
+		<div class="section-header">Canvas</div>
+		<ul>
+			<li><a href="http://www.html5.jp/canvas/how.html" target="_blank"><img src="http://www.html5.jp/favicon.ico" class="favicon" alt="">Canvasの使い方</a></li>
+			<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations" target="_blank"><img src="https://developer.cdn.mozilla.net/media/img/favicon72.png" class="favicon" alt="">Basic animations - Web API Interfaces</a></li>
+			<li><a href="https://developer.mozilla.org/ja/docs/Web/HTML/Canvas/Drawing_DOM_objects_into_a_canvas" target="_blank"><img src="https://developer.cdn.mozilla.net/media/img/favicon72.png" class="favicon" alt="">DOM オブジェクトを Canvas に描画する</a></li>
+			<li><a href="http://www.htmq.com/canvas/" target="_blank"><img src="http://www.htmq.com/canvas/favicon.ico" class="favicon" alt="">Canvasリファレンス</a></li>
+			<li><a href="http://www.h2.dion.ne.jp/~defghi/canvasMemo/canvasMemo.htm" target="_blank"><img src="http://www.h2.dion.ne.jp/~defghi/svgMemo/favicon.png" class="favicon" alt="">canvas要素の基本的な使い方まとめ</a></li>
+			<li><a href="http://javascript-demo.e1blue.net/js/continuation/36" target="_blank"><img src="http://javascript-demo.e1blue.net/favicon.ico" class="favicon" alt="">canvasデモ | JavaScriptデモ</a></li>
+			<li><a href="http://jsdo.it/tag/canvas?search_order=favorite" target="_blank"><img src="http://jsdo.it/favicon.ico" class="favicon" alt="">canvas - jsdo.it - Share JavaScript, HTML5 and CSS</a></li>
+			<li><a href="http://spielzeugz.de/lab/" target="_blank"><img src="http://spielzeugz.de/favicon.png" class="favicon" alt="">spielzeugz.de/lab</a></li>
+			<li><a href="https://developer.mozilla.org/ja/demos/detail/fractal-trees" target="_blank"><img src="https://developer.cdn.mozilla.net/media/redesign/img/favicon32.png" class="favicon" alt="">Fractal trees MDN</a></li>
+			<li><a href="http://www.html5rocks.com/ja/tutorials/canvas/texteffects/" target="_blank"><img src="http://www.html5rocks.com/favicon.ico" class="favicon" alt="">canvas のタイポグラフィ効果 - HTML5 Rocks</a></li>
+			<li><a href="http://blog.htmlhifive.com/2014/08/14/enterprise-system-with-html5-canvas-chart-library/" target="_blank"><img src="http://s2.wp.com/i/favicon.ico" class="favicon" alt="">Web業務システムの定番。HTML5×Canvasを使ったグラフライブラリ | hifive開発者ブログ</a></li>
+			<li><a href="http://www.zebkit.com/" target="_blank"><img src="http://www.zebkit.com/favicon.ico" class="favicon" alt="">HTML5 Canvas Rich UI JavaScript Library</a></li>
+			<li><a href="http://www.oreilly.co.jp/pub/9784873115283/" target="_blank"><img src="http://www.oreilly.co.jp/favicon.ico" class="favicon" alt="">JavaScriptグラフィックス</a></li>
+			<li><a href="http://davidwalsh.name/canvas-demos" target="_blank"><img src="http://davidwalsh.name/favicon.png" class="favicon" alt="">9 Mind-Blowing Canvas Demos</a></li>
+			<li><a href="http://www.jquery4u.com/demos/" target="_blank"><img src="http://www.jquery4u.com/favicon.ico" class="favicon" alt="">jQuery Demos! A jQuery Demo Showcase | jQuery4u</a></li>
+			<li><a href="http://qiita.com/tejitak/items/de7fbed9bf22b9037526" target="_blank"><img src="http://qiita.com/favicon.ico" class="favicon" alt="">animation - 最近のJS&amp;CSSアニメーションライブラリまとめ</a></li>
+			<li><a href="http://qiita.com/seiya1121/items/2bc256c0d8f4c1bb1de4" target="_blank"><img src="http://qiita.com/favicon.ico" class="favicon" alt="">JavaScript - 【2014】海外で話題のjsライブラリ/フレームワークまとめ76選</a></li>
+			<li><a href="http://qiita.com/aya_eiya/items/a90b32036356e96b0f35" target="_blank"><img src="http://qiita.com/favicon.ico" class="favicon" alt="">JavaScript - ノンプログラマにCanvasを使ったアニメーションについて教えたった話</a></li>
+			<li><a href="http://qiita.com/kenjiSpecial@github/items/c12fc8965475137a9769" target="_blank"><img src="http://qiita.com/favicon.ico" class="favicon" alt="">JavaScript - AngularJSでCanvasアニメーションしてもあまり威力は発揮できなかった</a></li>
+		</ul>
+		<div class="section-header">Canvas Processing</div>
+		<ul>
+			<li><a href="http://www.openprocessing.org/user/13276" target="_blank"><img src="http://www.openprocessing.org/assets/images/favicon.ico" class="favicon" alt="">The Processing Portfolio of reona</a></li>
+			<li><a href="http://www.atsuhiro-me.net/processing/fingerleaves" target="_blank"><img src="http://www.atsuhiro-me.net/favicon.ico" class="favicon" alt="">木の葉がそよぐシミュレーション</a></li>
+			<li><a href="http://www.openprocessing.org/" target="_blank"><img src="http://www.openprocessing.org/assets/images/favicon.ico" class="favicon" alt="">OpenProcessing - Share your sketches!</a></li>
+		</ul>
+		<div class="section-header">地図</div>
+		<ul>
+			<li><a href="http://waigani.hatenablog.jp/entry/2014/04/19/005148" target="_blank"><img src="http://waigani.hatenablog.jp/favicon.ico" class="favicon" alt="">Mapboxを使ってみよう その1 - waigani's diary</a></li>
+			<li><a href="http://wired.jp/2013/05/19/a-cloudless-atlas/" target="_blank"><img src="http://wired.jp/favicon.ico" class="favicon" alt="">雲ひとつない、MapBoxが目指す世界一美しい地図の作り方</a></li>
+		</ul>
+	</div>
+	<div class="content c7">
+		<span class="content-title">CSS</span>
+		<div class="section-header">CSS</div>
+		<ul>
+			<li><a href="http://php.o0o0.jp/article/css-balloons" target="_blank"><img src="http://php.o0o0.jp/favicon.ico" class="favicon" alt="">CSS マウスオーバーで吹き出しを表示 | 私的雑録</a></li>
+			<li><a href="http://www.halawata.net/2011/10/css-float-display-box/" target="_blank"><img src="http://www.halawata.net/favicon.svg" class="favicon" alt="">CSSで要素を横並びにする方法まとめ</a></li>
+			<li><a href="http://taneppa.net/display-inline-block/" target="_blank"><img src="http://taneppa.net/wp-content/themes/taneppa/image/favicon.ico" class="favicon" alt="">CSSの displayをマスターしよう！ </a></li>
+			<li><a href="http://taneppa.net/float/" target="_blank"><img src="http://taneppa.net/wp-content/themes/taneppa/image/favicon.ico" class="favicon" alt="">CSSの【flort】についてちょっと本気出して説明してみた。</a></li>
+			<li><a href="http://dotinstall.com/lessons" target="_blank"><img src="http://dotinstall.com/favicon.ico" class="favicon" alt="">CSS入門 (全18回) </a></li>
+		</ul>
+		<div class="section-header">Filter</div>
+		<ul>
+			<li><a href="http://caniuse.com/#feat=css-filters" target="_blank"><img src="http://caniuse.com/favicon.ico" class="favicon" alt="">CSS Filter Effects</a></li>
+			<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/filter" target="_blank"><img src="https://developer.cdn.mozilla.net/media/redesign/img/favicon32.png" class="favicon" alt="">filter - CSS</a></li>
+			<li><a href="http://qiita.com/bluebird/items/a3f55206984fa8105e39" target="_blank"><img src="http://qiita.com/favicon.ico" class="favicon" alt="">CSSフィルタことはじめ</a></li>
+			<li><a href="http://hyper-text.org/archives/2013/09/css_filter_translucent_glass.shtml" target="_blank"><img src="http://hyper-text.org/static/img/favicon.ico" class="favicon" alt="">CSS filter プロパティで 「半透明ガラス」 効果を再現してみる</a></li>
+		</ul>
+		<div class="section-header">Shaders</div>
+		<ul>
+			<li><a href="http://webos-goodies.jp/archives/how_to_use_css_shaders.html" target="_blank"><img src="http://webos-goodies.jp/favicon.ico" class="favicon" alt="">WebGL のシェーダーでグリグリできる CSS Shaders の使い方</a></li>
+		</ul>
+	</div>
+	<div class="content c8">
+		<span class="content-title">VBScript</span>
+		<div class="section-header">VBScript</div>
+		<ul>
+			<li><a href="http://www.whitire.com/vbs/index.html" target="_blank"><img src="http://www.whitire.com/favicon.ico" class="favicon" alt="">VBScript Tips</a></li>
+			<li><a href="http://www.tsware.jp/tips/index.htm" target="_blank"><img src="http://www.tsware.jp/favicon.ico" class="favicon" alt="">T'sWare Access Tips</a></li>
+			<li><a href="http://www.happy2-island.com/vbs/cafe02/capter00201.shtml" target="_blank"><img src="http://www.happy2-island.com/favicon.ico" class="favicon" alt="">ACCESS/EXCEL/VBScript/VBAプログラミング講座＆Tips</a></li>
+			<li><a href="https://technet.microsoft.com/ja-jp/scriptcenter" target="_blank"><img src="https://i1.social.s-msft.com/Forums/GlobalResources/images/Technet/favicon.ico" class="favicon" alt="">Microsoft スクリプト センター</a></li>
+		</ul>
+	</div>
+	<div class="content c9">
+		<span class="content-title">autotools</span>
+		<div class="section-header">autotools</div>
+		<ul>
+			<li><a href="http://www.bookshelf.jp/texi/autoconf-ja/autoconf-ja.html" target="_blank"><img src="http://www.bookshelf.jp/favicon.ico" class="favicon" alt="">Autoconf</a></li>
+			<li><a href="http://www.bookshelf.jp/texi/automake-ja/automake-ja_28.html" target="_blank"><img src="http://www.bookshelf.jp/favicon.ico" class="favicon" alt="">マクロと変数の索引 </a></li>
+			<li><a href="http://www.geocities.jp/fut_nis/" target="_blank"><img src="http://www.geocities.jp/favicon.ico" class="favicon" alt="">GNU Toolの日本語訳 (HTML/Texinfo形式)</a></li>
+			<li><a href="http://www.jaist.ac.jp/~kiyoshiy/memo/autoconf.html" target="_blank"><img src="http://www.jaist.ac.jp/~kiyoshiy/favicon.ico" class="favicon" alt="">即席GNU (autoconf &amp; automake)</a></li>
+			<li><a href="http://www.02.246.ne.jp/~torutk/cxx/automake/automake.html" target="_blank"><img src="http://www.02.246.ne.jp/favicon.ico" class="favicon" alt="">Automakeでmakeする</a></li>
+		</ul>
+	</div>
+	<div class="content c10">
+		<span class="content-title">web素材</span>
+		<div class="section-header">web素材</div>
+		<ul>
+			<li><a href="http://www.iconarchive.com/" target="_blank"><img src="http://www.iconarchive.com/favicon.ico" class="favicon" alt="">Icon Archive</a></li>
+			<li><a href="http://japanese-pattern.info/" target="_blank"><img src="http://japanese-pattern.info/favicon.ico" class="favicon" alt="">和柄画像素材 wargo pattern</a></li>
+			<li><a href="http://albireo-haru.sakura.ne.jp/material-japanese-pattern.html" target="_blank"><img src="http://albireo-haru.sakura.ne.jp/favicon.ico" class="favicon" alt="">mp.和風パターン</a></li>
+			<li><a href="http://www.ikiya.jp/crest/download.html" target="_blank"><img src="http://www.ikiya.jp/favicon.ico" class="favicon" alt="">粋屋 日本の伝統文様と伝統色</a></li>
+			<li><a href="http://sore.hontonano.jp/index.php" target="_blank"><img src="http://sore.hontonano.jp/templates/ja_purity_ii/favicon.ico" class="favicon" alt="">DotsDomino</a></li>
+			<li><a href="https://www.iconfinder.com/" target="_blank"><img src="https://www.iconfinder.com/favicon.ico" class="favicon" alt="">Iconfinder</a></li>
+			<li><a href="http://pictogram2.com/" target="_blank"><img src="http://pictogram2.com/favicon.ico" class="favicon" alt="">human pictogram 2.0</a></li>
+			<li><a href="http://www.flopdesign.com/download/index.html" target="_blank"><img src="http://www.flopdesign.com/templates/smartboot/ico/favicon.ico" class="favicon" alt="">シルエット素材 グラフィック素材 写真素材集</a></li>
+			<li><a href="http://kage-design.com/wp/" target="_blank"><img src="http://kage-design.com/favicon.ico" class="favicon" alt="">影絵素材 シルエットデザイン</a></li>
+			<li><a href="http://www.ascii-art.de/ascii/index1.shtml" target="_blank"><img src="http://www.ascii-art.de/favicon.ico" class="favicon" alt="">ASCII ART</a></li>
+		</ul>
+		<div class="section-header">コレクション</div>
+		<ul>
+			<li><a href="http://www.h3.dion.ne.jp/~sakatsu/sekki24_topic.htm" target="_blank"><img src="http://www.h3.dion.ne.jp/favicon.ico" class="favicon" alt="">二十四節気の略算式</a></li>
+			<li><a href="http://www.newscotland1398.net/equinox/vern1788.html" target="_blank"><img src="http://www.newscotland1398.net/favicon.ico" class="favicon" alt="">春分点の時間(1788 - 2211)</a></li>
+		</ul>
+	</div>
+	<div class="content c11">
+		<span class="content-title">windows関連</span>
+		<div class="section-header">windows</div>
+		<ul>
+			<li><a href="http://www.speed-xp.com/windows-topics/31/run-commands.html" target="_blank"><img src="http://www.speed-xp.com/favicon.ico" class="favicon" alt="">ファイル名を指定して実行</a></li>
+			<li><a href="http://seesaawiki.jp/w/mide_home/d/%A1%D6%A5%D5%A5%A1%A5%A4%A5%EB%CC%BE%A4%F2%BB%D8%C4%EA%A4%B7%A4%C6%BC%C2%B9%D4%A1%D7%A4%CE%A5%B3%A5%DE%A5%F3%A5%C9%B0%EC%CD%F7%C9%BD" target="_blank"><img src="http://seesaawiki.jp/favicon.ico" class="favicon" alt="">ファイル名を指定して実行</a></li>
+			<li><a href="https://books.google.co.jp/books?id=-AL4IjRL3MAC&amp;printsec=frontcover&amp;hl=ja#v=onepage&amp;q&amp;f=false" target="_blank"><img src="https://books.google.co.jp/favicon.ico" class="favicon" alt="">Pocket詳解 Windowsコマンド辞典: Windows 8対応</a></li>
+		</ul>
+	</div>
+	<div class="content c12">
+		<span class="content-title">Mozilla関連</span>
+		<div class="section-header">Firefox</div>
+		<ul>
+			<li><a href="http://www.lifehacker.jp/2013/10/131015firefox_aboutconfig.html" target="_blank"><img src="http://www.lifehacker.jp/lifehacker_parts/img/common/shortcut_icon.png" class="favicon" alt="">魔法の呪文「about:config」を使った裏ワザ10選</a></li>
+		</ul>
+	</div>
+</body>
+
+</html>

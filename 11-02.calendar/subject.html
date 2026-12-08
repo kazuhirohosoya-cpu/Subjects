@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	
+	<title>System</title>
+
+	<link rel="SHORTCUT ICON" type="image/x-icon" href="favicon.png">
+	<link rel="stylesheet" type="text/css" href="../subject.css" media="screen,print" />
+	<script type="text/javascript" charset="utf-8" src="../JavaScript/httpRequest.js"></script>
+	<script type="text/javascript" charset="utf-8" src="../JavaScript/XlstHtmlclass.js"></script>
+	<script type="text/javascript" charset="utf-8" src="../JavaScript/XlstHtmlproc.js"></script>
+
+	<script type="text/javascript">
+		window.addEventListener('load', function() {
+			(function (resorce) {
+				for(let ii=0;ii<resorce.length;ii++) {
+					var	xsltpp = new XlstHtml.proc(resorce[ii].xml, resorce[ii].xsl);
+					xsltpp.done(function() {
+						this.disp(document.getElementById(resorce[ii].id));
+					}.bind(xsltpp));
+				}
+			}(	[{xml:"subject.xml", xsl:"subject.xsl", id:"print_subject"}]
+			));
+		});
+	</script>
+
+</head>
+
+<style type="text/css">
+/***********************************************
+html {
+	background-image: url('background.jpg');
+	background-position:center top;
+	background-attachment: fixed;	//fixed	scroll
+	background-repeat:repeat;
+	background-size:contain;		//auto	cover	contain
+}
+***********************************************/
+body {
+	background-image:url('background.png');
+	background-repeat: repeat;
+}
+</style>
+
+<body>
+	<br/>
+	<div id="print_subject"></div>
+</body>
+</html>
