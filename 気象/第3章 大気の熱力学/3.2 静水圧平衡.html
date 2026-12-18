@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>3.2 静水圧平衡 — 学習ノート</title>
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: [['$', '$'], ['\\(', '\\)']],
+				displayMath: [['$$', '$$'], ['\\[', '\\]']]
+			}
+		};
+	</script>
+	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+	<style>
+		:root {
+			--primary: #1e40af;
+			--primary-light: #eff6ff;
+			--accent: #0f766e;
+			--accent-light: #f0fdfa;
+			--bg: #f8fafc;
+			--card-bg: #ffffff;
+			--text: #1e293b;
+			--muted: #64748b;
+			--border: #e2e8f0;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans JP", sans-serif;
+			line-height: 1.75;
+			color: var(--text);
+			background-color: var(--bg);
+			margin: 0;
+			padding: 24px 16px;
+		}
+
+		.container {
+			max-width: 880px;
+			margin: 0 auto;
+		}
+
+		header {
+			background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+			color: #fff;
+			padding: 28px 32px;
+			border-radius: 12px;
+			margin-bottom: 24px;
+			box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+		}
+
+		header .chapter {
+			font-size: 0.9rem;
+			opacity: 0.9;
+			letter-spacing: 0.05em;
+		}
+
+		header h1 {
+			margin: 6px 0 10px;
+			font-size: 1.8rem;
+		}
+
+		header p {
+			margin: 0;
+			font-size: 0.98rem;
+			opacity: 0.95;
+		}
+
+		section {
+			background: var(--card-bg);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 24px 28px;
+			margin-bottom: 24px;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+		}
+
+		h2 {
+			margin-top: 0;
+			font-size: 1.35rem;
+			color: var(--primary);
+			border-left: 5px solid var(--primary);
+			padding-left: 12px;
+		}
+
+		h3 {
+			font-size: 1.1rem;
+			color: var(--accent);
+			margin-top: 22px;
+			margin-bottom: 8px;
+		}
+
+		.formula-box {
+			background: var(--primary-light);
+			border: 1px solid #bfdbfe;
+			border-radius: 8px;
+			padding: 12px 20px;
+			margin: 14px 0;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.formula-main {
+			flex: 1;
+			text-align: center;
+			font-size: 1.12rem;
+			color: #0f172a;
+			overflow-x: auto;
+		}
+
+		.formula-id {
+			font-size: 0.88rem;
+			color: var(--primary);
+			font-weight: bold;
+			white-space: nowrap;
+		}
+
+		.problem-box {
+			background: var(--accent-light);
+			border-left: 4px solid var(--accent);
+			border-radius: 0 8px 8px 0;
+			padding: 16px 20px;
+			margin: 14px 0;
+		}
+
+		.problem-title {
+			font-weight: bold;
+			color: var(--accent);
+			margin-bottom: 6px;
+		}
+
+		.problem-box p {
+			margin: 6px 0;
+		}
+
+		.problem-box p:last-child {
+			margin-bottom: 0;
+		}
+
+		.figure-wrap {
+			text-align: center;
+			margin: 18px 0;
+		}
+
+		.figure-caption {
+			font-size: 0.88rem;
+			color: var(--muted);
+			margin-top: 6px;
+		}
+
+		.table-wrapper {
+			max-width: 660px;
+			margin: 16px auto 8px;
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+			overflow: hidden;
+			box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+		}
+
+		.table-scroll {
+			max-height: 440px;
+			overflow-y: auto;
+		}
+
+		table {
+			width: 100%;
+			table-layout: fixed;
+			border-collapse: collapse;
+			font-variant-numeric: tabular-nums;
+		}
+
+		th {
+			background-color: #f1f5f9;
+			color: #1e293b;
+			font-size: 0.78rem;
+			font-weight: 700;
+			line-height: 1.35;
+			padding: 9px 6px;
+			border-bottom: 2px solid #cbd5e1;
+			border-right: 1px solid #e2e8f0;
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			text-align: center;
+			word-break: keep-all;
+		}
+
+		th:last-child,
+		td:last-child {
+			border-right: none;
+		}
+
+		th .unit {
+			display: block;
+			font-weight: 500;
+			font-size: 0.72rem;
+			color: #475569;
+			margin-top: 2px;
+		}
+
+		td {
+			font-size: 0.88rem;
+			padding: 6px 14px;
+			border-bottom: 1px solid #e2e8f0;
+			border-right: 1px solid #f1f5f9;
+			text-align: right;
+			color: #334155;
+		}
+
+		tr:nth-child(even) td {
+			background-color: #f8fafc;
+		}
+
+		tr:hover td {
+			background-color: #eff6ff;
+		}
+
+		.note {
+			max-width: 660px;
+			margin: 8px auto 0;
+			font-size: 0.84rem;
+			color: var(--muted);
+		}
+
+		ul {
+			padding-left: 20px;
+		}
+
+		li {
+			margin-bottom: 6px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<header>
+			<div class="chapter">第3章 大気の熱力学</div>
+			<h1>3.2 静水圧平衡</h1>
+			<p>高度とともに気圧・密度・温度がどのように変化するかを定量的にとらえる基礎理論</p>
+		</header>
+
+		<section>
+			<h2>1. 静水圧平衡の考え方</h2>
+			<p>
+				大気は地球の重力によって引きつけられているため、地表に近いほど圧縮されて<strong>密度</strong>も<strong>気圧</strong>も大きくなります。
+				大規模な大気運動では、下向きの<strong>重力</strong>と鉛直方向の<strong>圧力傾度力</strong>がつり合っていると考えられ、この状態を<strong>静水圧平衡</strong>（hydrostatic equilibrium）といいます。
+			</p>
+
+			<div class="figure-wrap">
+				<svg width="360" height="250" viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img"
+					aria-label="鉛直方向の力のつり合い模式図">
+					<line x1="60" y1="65" x2="260" y2="65" stroke="#94a3b8" stroke-dasharray="4,4" />
+					<line x1="60" y1="165" x2="260" y2="165" stroke="#94a3b8" stroke-dasharray="4,4" />
+
+					<rect x="110" y="65" width="90" height="100" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+					<text x="155" y="112" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="bold">密度 ρ</text>
+					<text x="155" y="130" text-anchor="middle" font-size="12" fill="#1e3a8a">容積 1 m² × Δz</text>
+
+					<text x="268" y="69" font-size="12" fill="#334155">z + Δz</text>
+					<text x="268" y="169" font-size="12" fill="#334155">z</text>
+					<line x1="252" y1="65" x2="252" y2="165" stroke="#475569" stroke-width="1.5" />
+					<text x="225" y="119" font-size="12" fill="#475569">Δz</text>
+
+					<line x1="155" y1="20" x2="155" y2="62" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowRed)" />
+					<text x="165" y="36" font-size="12" fill="#dc2626">上から押す力: p + Δp</text>
+
+					<line x1="155" y1="220" x2="155" y2="168" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+					<text x="165" y="205" font-size="12" fill="#059669">下から押す力: p（Δp &lt; 0）</text>
+
+					<line x1="78" y1="90" x2="78" y2="140" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrowPurple)" />
+					<text x="16" y="119" font-size="12" fill="#7c3aed">重力 gρΔz</text>
+
+					<defs>
+						<marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6"
+							orient="auto-start-reverse">
+							<path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+						</marker>
+						<marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6"
+							orient="auto-start-reverse">
+							<path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+						</marker>
+						<marker id="arrowPurple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6"
+							orient="auto-start-reverse">
+							<path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+						</marker>
+					</defs>
+				</svg>
+				<div class="figure-caption">図1：単位底面積（$1\ \mathrm{m^2}$）・厚さ $\Delta z$ の気柱における鉛直方向の力のつり合い</div>
+			</div>
+
+			<ul>
+				<li>高さ $z$ から $z + \Delta z$ までの気柱（容積 $1\ \mathrm{m^2} \times \Delta z$、密度 $\rho$）の質量は $\rho\Delta z$、下向きの重力は $g\rho\Delta z$ です。</li>
+				<li>高度が上がると気圧は下がるため、圧力差 $\Delta p$ は負の値（$\Delta p &lt; 0$）をとります。</li>
+				<li>特に断らない限り、重力加速度は一定値 $g = 9.81\ \mathrm{m\,s^{-2}}$ を用います。</li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>2. 静水圧平衡の式と積分形</h2>
+
+			<div class="formula-box">
+				<div class="formula-main">$$\Delta p = -g\rho\Delta z$$</div>
+				<div class="formula-id">式 (3.12)</div>
+			</div>
+			<p>「ある高度における気圧は、それより上にある大気の重さに等しい」ことを表す基本式です。</p>
+
+			<div class="formula-box">
+				<div class="formula-main">$$\frac{\Delta p}{\Delta z} = -\frac{pg}{R_d T}$$</div>
+				<div class="formula-id">式 (3.13)</div>
+			</div>
+			<p>式 (3.12) の $\rho$ に乾燥空気の状態方程式（$p = \rho R_d T$）を代入して得られます。</p>
+
+			<div class="formula-box">
+				<div class="formula-main">$$\frac{dp}{p} = -\frac{g\,dz}{R_d T}$$</div>
+				<div class="formula-id">式 (3.14)</div>
+			</div>
+
+			<h3>温度が高さに比例して減少する場合（$T = T_0 - \Gamma z$）</h3>
+			<p>
+				高さ $0$ と $z_1$ における気圧をそれぞれ $p_0, p_1$ として積分すると次のようになります。
+			</p>
+
+			<div class="formula-box">
+				<div class="formula-main">$$\ln\frac{p_1}{p_0} = -\frac{g}{R_d}\int_0^{z_1}\frac{dz}{T}$$</div>
+				<div class="formula-id">式 (3.15)</div>
+			</div>
+
+			<p>
+				気温減率 $\Gamma$（例：$\Gamma = 0.65\ \mathrm{K\,(100\,m)^{-1}}$、$T_0 = 291.4\ \mathrm{K}$）を用いて温度分布を $T_0 - \Gamma z$ とおくと、積分は次の形になります。
+			</p>
+
+			<div class="formula-box">
+				<div class="formula-main">$$\ln\frac{p_1}{p_0} = -\frac{g}{R_d}\int_0^{z_1}\frac{dz}{T_0 - \Gamma z} = \frac{g}{R_d\Gamma}\ln\frac{T_0 - \Gamma z_1}{T_0}$$</div>
+				<div class="formula-id">式 (3.16)</div>
+			</div>
+
+			<div class="formula-box">
+				<div class="formula-main">$$p_1 = p_0\left(\frac{T_0 - \Gamma z_1}{T_0}\right)^{\frac{g}{R_d\Gamma}}$$</div>
+				<div class="formula-id">式 (3.17)</div>
+			</div>
+		</section>
+
+		<section>
+			<h2>3. 高度差と海面補正</h2>
+			<p>
+				空気の密度が大きいほど、同じ気圧差を生む高度差は小さくなります。また、地上天気図では高地の測候所の気圧をそのまま描くと等高線のような線になってしまうため、海面上の値に引き直す<strong>海面補正</strong>を行います。
+			</p>
+
+			<div class="figure-wrap">
+				<svg width="420" height="190" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" role="img"
+					aria-label="高度と等圧面の関係模式図">
+					<line x1="70" y1="25" x2="70" y2="155" stroke="#334155" stroke-width="2" />
+					<line x1="65" y1="45" x2="75" y2="45" stroke="#334155" stroke-width="1.5" />
+					<text x="58" y="49" text-anchor="end" font-size="12" fill="#334155">1.0 km</text>
+
+					<line x1="65" y1="100" x2="75" y2="100" stroke="#334155" stroke-width="1.5" />
+					<text x="58" y="104" text-anchor="end" font-size="12" fill="#334155">0.5 km</text>
+
+					<line x1="70" y1="155" x2="395" y2="155" stroke="#0284c7" stroke-width="2.5" />
+					<text x="58" y="159" text-anchor="end" font-size="12" fill="#0284c7" font-weight="bold">海面 (0)</text>
+
+					<line x1="90" y1="55" x2="380" y2="55" stroke="#6366f1" stroke-dasharray="5,3" stroke-width="1.8" />
+					<text x="300" y="49" font-size="12" fill="#4338ca">900 hPa 等圧面</text>
+
+					<line x1="90" y1="105" x2="380" y2="105" stroke="#0d9488" stroke-dasharray="5,3" stroke-width="1.8" />
+					<text x="300" y="99" font-size="12" fill="#0f766e">950 hPa 等圧面</text>
+
+					<text x="300" y="145" font-size="12" fill="#0369a1">1,000 hPa 付近</text>
+
+					<rect x="155" y="97" width="14" height="14" fill="#f59e0b" stroke="#b45309" />
+					<text x="162" y="88" text-anchor="middle" font-size="11" fill="#b45309">高地測候所</text>
+					<path d="M 162 114 L 162 150" stroke="#dc2626" stroke-width="2" stroke-dasharray="2,2" />
+					<text x="170" y="135" font-size="11" fill="#dc2626">海面補正</text>
+				</svg>
+				<div class="figure-caption">図2：高度による気圧低下と海面補正のイメージ</div>
+			</div>
+
+			<div class="problem-box">
+				<div class="problem-title">【問題3.3】50 hPa 変化する高度差（地表 1,000 hPa 基準）</div>
+				<p>
+					$50\ \mathrm{hPa} = 5{,}000\ \mathrm{Pa}$ より $5{,}000 = 9.81 \times \rho \times \Delta z$ を解くと：<br>
+					・<strong>密度 $1.1\ \mathrm{kg\,m^{-3}}$</strong> のとき：$\Delta z \approx \mathbf{463\ \mathrm{m}}$<br>
+					・<strong>密度 $1.3\ \mathrm{kg\,m^{-3}}$</strong> のとき：$\Delta z \approx \mathbf{392\ \mathrm{m}}$
+				</p>
+			</div>
+
+			<div class="problem-box">
+				<div class="problem-title">【問題3.4】海抜 500 m（940 hPa, 15℃）の海面補正</div>
+				<p>
+					$100\ \mathrm{m}$ あたり $0.65^\circ\mathrm{C}$ 減少すると仮定すると、海面気温は $18.25^\circ\mathrm{C}$、$0\sim 500\ \mathrm{m}$ の平均気温は $16.6^\circ\mathrm{C}$。
+					式 (3.13) から気圧差は約 $\mathbf{55.43\ \mathrm{hPa}}$ となり、海面気圧は約 $\mathbf{995.4\ \mathrm{hPa}}$（層分割で精度を上げると $\mathbf{996.7\ \mathrm{hPa}}$、式 (3.17) の厳密解では $\mathbf{996.2\ \mathrm{hPa}}$）と求められます。
+				</p>
+			</div>
+		</section>
+
+		<section>
+			<h2>4. 国際標準大気（ICAO）とジオポテンシャル高度</h2>
+			<p>
+				航空機の高度計（気圧高度計）の基準などに使うため、標準的な温度の高度分布を定めたものが<strong>国際標準大気</strong>です。
+				高度 $z$ の位置エネルギー（ジオポテンシャル）$\int_0^z g\,dz$ を標準重力加速度（$9.80665\ \mathrm{m\,s^{-2}}$）で割った量を<strong>ジオポテンシャル高度</strong>と呼びます。
+			</p>
+
+			<div class="table-wrapper">
+				<div class="table-scroll">
+					<table>
+						<colgroup>
+							<col style="width: 19%;">
+							<col style="width: 17%;">
+							<col style="width: 21%;">
+							<col style="width: 21%;">
+							<col style="width: 22%;">
+						</colgroup>
+						<thead>
+							<tr>
+								<th>ジオポテンシャル<br>高度<span class="unit">(km)</span></th>
+								<th>気温<span class="unit">(°C)</span></th>
+								<th>気圧<span class="unit">(hPa)</span></th>
+								<th>密度<span class="unit">(kg m⁻³)</span></th>
+								<th>重力の加速度<span class="unit">(m s⁻²)</span></th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><td>0</td><td>15.00</td><td>1013.25</td><td>1.2250</td><td>9.8066</td></tr>
+							<tr><td>0.5</td><td>11.75</td><td>954.61</td><td>1.1673</td><td>9.8051</td></tr>
+							<tr><td>1.0</td><td>8.50</td><td>898.75</td><td>1.1116</td><td>9.8036</td></tr>
+							<tr><td>1.5</td><td>5.25</td><td>845.56</td><td>1.0581</td><td>9.8020</td></tr>
+							<tr><td>2.0</td><td>2.00</td><td>794.95</td><td>1.0065</td><td>9.8005</td></tr>
+							<tr><td>3</td><td>−4.5</td><td>701.09</td><td>0.9091</td><td>9.7974</td></tr>
+							<tr><td>4</td><td>−11.0</td><td>616.40</td><td>0.8191</td><td>9.7943</td></tr>
+							<tr><td>5</td><td>−17.5</td><td>540.20</td><td>0.7361</td><td>9.7912</td></tr>
+							<tr><td>6</td><td>−24.0</td><td>471.81</td><td>0.6597</td><td>9.7881</td></tr>
+							<tr><td>7</td><td>−30.5</td><td>410.61</td><td>0.5895</td><td>9.7851</td></tr>
+							<tr><td>8</td><td>−37.0</td><td>356.00</td><td>0.5252</td><td>9.7820</td></tr>
+							<tr><td>9</td><td>−43.5</td><td>307.42</td><td>0.4664</td><td>9.7789</td></tr>
+							<tr><td>10</td><td>−50.0</td><td>264.36</td><td>0.4127</td><td>9.7758</td></tr>
+							<tr><td>11</td><td>−56.5</td><td>226.32</td><td>0.3639</td><td>9.7727</td></tr>
+							<tr><td>12</td><td>−56.5</td><td>193.30</td><td>0.3108</td><td>9.7697</td></tr>
+							<tr><td>13</td><td>−56.5</td><td>165.10</td><td>0.2655</td><td>9.7666</td></tr>
+							<tr><td>14</td><td>−56.5</td><td>141.02</td><td>0.2268</td><td>9.7635</td></tr>
+							<tr><td>15</td><td>−56.5</td><td>120.45</td><td>0.1937</td><td>9.7604</td></tr>
+							<tr><td>16</td><td>−56.5</td><td>102.87</td><td>0.1655</td><td>9.7573</td></tr>
+							<tr><td>17</td><td>−56.5</td><td>87.87</td><td>0.1413</td><td>9.7543</td></tr>
+							<tr><td>18</td><td>−56.5</td><td>75.05</td><td>0.1207</td><td>9.7512</td></tr>
+							<tr><td>19</td><td>−56.5</td><td>74.10</td><td>0.1031</td><td>9.7481</td></tr>
+							<tr><td>20</td><td>−56.5</td><td>54.75</td><td>0.0880</td><td>9.7450</td></tr>
+							<tr><td>21</td><td>−55.5</td><td>46.78</td><td>0.0749</td><td>9.7420</td></tr>
+							<tr><td>22</td><td>−54.5</td><td>40.00</td><td>0.0637</td><td>9.7387</td></tr>
+							<tr><td>23</td><td>−53.5</td><td>34.22</td><td>0.0543</td><td>9.7358</td></tr>
+							<tr><td>24</td><td>−52.5</td><td>29.30</td><td>0.0463</td><td>9.7327</td></tr>
+							<tr><td>25</td><td>−51.5</td><td>25.11</td><td>0.0395</td><td>9.7297</td></tr>
+							<tr><td>26</td><td>−50.5</td><td>21.53</td><td>0.0337</td><td>9.7266</td></tr>
+							<tr><td>27</td><td>−49.5</td><td>18.47</td><td>0.0288</td><td>9.7235</td></tr>
+							<tr><td>28</td><td>−48.5</td><td>15.86</td><td>0.0246</td><td>9.7204</td></tr>
+							<tr><td>29</td><td>−47.5</td><td>13.63</td><td>0.0210</td><td>9.7174</td></tr>
+							<tr><td>30</td><td>−46.5</td><td>11.72</td><td>0.0180</td><td>9.7143</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<p class="note">※ 表3.1（国際標準大気・国際民間航空機関）の値を整理したものです（19 km の気圧欄は提示資料の記載どおり 74.10 hPa としています）。</p>
+		</section>
+	</div>
+</body>
+
+</html>

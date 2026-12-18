@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>3.1 理想気体の状態方程式 — 学習ノート</title>
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: [['$', '$'], ['\\(', '\\)']],
+				displayMath: [['$$', '$$'], ['\\[', '\\]']]
+			}
+		};
+	</script>
+	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+	<style>
+		:root {
+			--primary: #1e40af;
+			--primary-light: #eff6ff;
+			--accent: #0f766e;
+			--accent-light: #f0fdfa;
+			--bg: #f8fafc;
+			--card-bg: #ffffff;
+			--text: #1e293b;
+			--muted: #64748b;
+			--border: #e2e8f0;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans JP", sans-serif;
+			line-height: 1.75;
+			color: var(--text);
+			background-color: var(--bg);
+			margin: 0;
+			padding: 24px 16px;
+		}
+
+		.container {
+			max-width: 880px;
+			margin: 0 auto;
+		}
+
+		header {
+			background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+			color: #fff;
+			padding: 28px 32px;
+			border-radius: 12px;
+			margin-bottom: 24px;
+			box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+		}
+
+		header .chapter {
+			font-size: 0.9rem;
+			opacity: 0.9;
+			letter-spacing: 0.05em;
+		}
+
+		header h1 {
+			margin: 6px 0 10px;
+			font-size: 1.8rem;
+		}
+
+		header p {
+			margin: 0;
+			font-size: 0.98rem;
+			opacity: 0.95;
+		}
+
+		section {
+			background: var(--card-bg);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 24px 28px;
+			margin-bottom: 24px;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+		}
+
+		h2 {
+			margin-top: 0;
+			font-size: 1.35rem;
+			color: var(--primary);
+			border-left: 5px solid var(--primary);
+			padding-left: 12px;
+		}
+
+		h3 {
+			font-size: 1.1rem;
+			color: var(--accent);
+			margin-top: 22px;
+			margin-bottom: 8px;
+		}
+
+		.formula-box {
+			background: var(--primary-light);
+			border: 1px solid #bfdbfe;
+			border-radius: 8px;
+			padding: 12px 20px;
+			margin: 14px 0;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.formula-main {
+			flex: 1;
+			text-align: center;
+			font-size: 1.12rem;
+			color: #0f172a;
+			overflow-x: auto;
+		}
+
+		.formula-id {
+			font-size: 0.88rem;
+			color: var(--primary);
+			font-weight: bold;
+			white-space: nowrap;
+		}
+
+		.problem-box {
+			background: var(--accent-light);
+			border-left: 4px solid var(--accent);
+			border-radius: 0 8px 8px 0;
+			padding: 16px 20px;
+			margin: 14px 0;
+		}
+
+		.problem-title {
+			font-weight: bold;
+			color: var(--accent);
+			margin-bottom: 6px;
+		}
+
+		.problem-box p {
+			margin: 6px 0;
+		}
+
+		.problem-box p:last-child {
+			margin-bottom: 0;
+		}
+
+		ul {
+			padding-left: 20px;
+		}
+
+		li {
+			margin-bottom: 6px;
+		}
+
+		.footnotes {
+			margin-top: 16px;
+			padding-top: 14px;
+			border-top: 1px solid var(--border);
+			font-size: 0.86rem;
+			color: var(--muted);
+		}
+
+		.footnotes p {
+			margin: 4px 0;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<header>
+			<div class="chapter">第3章 大気の熱力学</div>
+			<h1>3.1 理想気体の状態方程式</h1>
+			<p>気体の圧力・温度・密度（比容）を結びつける状態方程式と混合気体・乾燥空気の性質</p>
+		</header>
+
+		<section>
+			<h2>1. 理想気体の状態方程式と基本法則</h2>
+			<p>
+				気体の圧力・温度・密度（または比容）は互いに独立ではなく、<strong>状態方程式（equation of state）</strong>によって結ばれています。
+				容積 $V$、質量 $m$、圧力 $p$、温度 $T$ の気体について、広い実験条件のもとで次の関係が成り立ちます。
+			</p>
+
+			<div class="formula-box">
+				<div class="formula-main">$$pV = mRT$$</div>
+				<div class="formula-id">式 (3.1)</div>
+			</div>
+
+			<ul>
+				<li>$R$：気体定数（gas constant）— 気体の種類に固有の定数</li>
+				<li>密度 $\rho = m / V$ を用いると：
+					$$p = R\rho T$$
+					（式 3.2）
+				</li>
+				<li>比容 $\alpha = 1/\rho$ を用いると：
+					$$p\alpha = RT$$
+					（式 3.3）
+				</li>
+			</ul>
+
+			<h3>特別な変化（ボイルの法則・シャルルの法則）</h3>
+			<ul>
+				<li><strong>ボイルの法則（Boyle's law）</strong>：温度 $T$ 一定の等温変化では、気体の容積は圧力に反比例します。</li>
+				<li><strong>シャルルの法則（Charles' law）</strong>：圧力 $p$ 一定の等圧変化では容積は温度に比例し、容積 $V$ 一定の定積変化では圧力は温度に比例します。</li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>2. キロモル・アボガドロの定数・一般気体定数</h2>
+			<p>
+				物質量を表す単位として<strong>キロモル（kilomole, kmol）</strong>を導入します。
+				分子量 $M$ の気体が $m\ \mathrm{kg}$ あるときのキロモル数 $n$ は次式で表されます。
+			</p>
+
+			<div class="formula-box">
+				<div class="formula-main">$$n = \frac{m}{M}\text{（キロモル）}$$</div>
+				<div class="formula-id">式 (3.4)</div>
+			</div>
+
+			<p>
+				分子量 $M_1, M_2$ の2つの気体で同じ1キロモルの質量を $m_1, m_2$ とすると、
+				$\dfrac{m_1}{M_1} = \dfrac{m_2}{M_2}$ となり、同じキロモル中には同じ個数の分子が含まれます。
+			</p>
+
+			<ul>
+				<li><strong>アボガドロの定数（Avogadro's number）</strong>：1キロモルに含まれる分子数で、$N_A = 6.022 \times 10^{26}$ です。</li>
+				<li><strong>アボガドロの法則（Avogadro's hypothesis より発展）</strong>：同じ圧力・同じ温度のもとでは、同じ分子数の気体は同じ容積を占めます。</li>
+				<li><strong>一般気体定数 $R^*$</strong>：1キロモルの気体では $pV/T$ は気体の種類によらず一定値 $R^*$ となります。</li>
+			</ul>
+
+			<div class="formula-box">
+				<div class="formula-main">$$\frac{pV}{T} = mR = MR = R^*$$</div>
+				<div class="formula-id">式 (3.5)</div>
+			</div>
+
+			<div class="formula-box">
+				<div class="formula-main">$$MR = R^*$$</div>
+				<div class="formula-id">式 (3.6)</div>
+			</div>
+
+			<p>
+				$T = 273.15\ \mathrm{K}$、$p = 1\ \text{気圧} = 1013.25\ \mathrm{hPa}$ のとき、1キロモルの気体の容積は $V = 22.415\ \mathrm{l}$（リットル）と実測されるため、式 (3.5) より次が得られます。
+				$$R^* = 8.3143 \times 10^3\ \mathrm{J\,K^{-1}\,kmol^{-1}}$$
+			</p>
+		</section>
+
+		<section>
+			<h2>3. 混合気体と乾燥空気の状態方程式</h2>
+			<p>
+				混合気体を構成する $i$ 番目の成分気体が、混合気体と同じ温度・同じ容積を占めるときの圧力を<strong>分圧</strong> $p_i$ とします。
+			</p>
+
+			<ul>
+				<li><strong>ドルトンの法則（Dalton's law）</strong>：混合気体の圧力 $p$ は各成分気体の分圧の和に等しい。
+					$$p = \sum_i p_i$$
+					（式 3.7）
+				</li>
+				<li>各成分気体の分子量を $M_i$、質量を $m_i$ とすると $p_i V = m_i T \dfrac{R^*}{M_i}$ より：
+					$$p = \frac{TR^*}{V}\sum_i \frac{m_i}{M_i}$$
+					（式 3.8）
+				</li>
+				<li>混合気体の比容 $\alpha = V / \sum_i m_i$ を用いて、<strong>平均分子量 $\overline{M}$</strong> と <strong>混合気体の気体定数 $\overline{R}$</strong> を次のように定義します。
+					$$\overline{M} = \sum_i m_i \Big/ \sum_i \frac{m_i}{M_i}, \qquad \overline{R} = \frac{R^*}{\overline{M}}$$
+					（式 3.9）
+				</li>
+				<li>混合気体の状態方程式：
+					$$p\alpha = \overline{R}T$$
+					（式 3.10）
+				</li>
+			</ul>
+
+			<h3>乾燥空気の平均分子量と気体定数</h3>
+			<p>
+				乾燥空気の平均分子量 $M_d$ は約 $28.96$ であり、$1\ \mathrm{kg}$ の乾燥空気に対する気体定数 $R_d$ は次式となります。
+			</p>
+
+			<div class="formula-box">
+				<div class="formula-main">$$R_d = \frac{R^*}{M_d} = 287\ \mathrm{J\,K^{-1}\,kg^{-1}} = 287\ \mathrm{m^2\,s^{-2}\,K^{-1}}$$</div>
+				<div class="formula-id">式 (3.11)</div>
+			</div>
+		</section>
+
+		<section>
+			<h2>4. 例題・問題</h2>
+
+			<div class="problem-box">
+				<div class="problem-title">【問題3.1】金星大気の平均分子量と気体定数</div>
+				<p>
+					金星の大気では容積比で $\mathrm{CO_2}$ が $95\%$、$\mathrm{N_2}$ が $5\%$ を占めているとして、金星大気の平均分子量および $1\ \mathrm{kg}$ の金星大気の気体定数を求めよ。ただし $\mathrm{C, O, N}$ の原子量はそれぞれ $12, 16, 14$ とする。
+				</p>
+				<p><strong>（答）</strong> 平均分子量 $= 43.2$、気体定数 $= 192.5\ \mathrm{J\,K^{-1}\,kg^{-1}}$。</p>
+			</div>
+
+			<div class="problem-box">
+				<div class="problem-title">【問題3.2】高度 $5\ \mathrm{km}$ における気球の容積</div>
+				<p>
+					容積 $0.01\ \mathrm{m^3}$ まで耐えられる気球に質量 $0.01\ \mathrm{kg}$ の乾燥空気をつめて、高度 $5\ \mathrm{km}$ で放球したら気球は破裂するか。この高度の気圧は $540\ \mathrm{hPa}$、気温は $-17^\circ\mathrm{C}$ とする。
+				</p>
+				<p>
+					<strong>（答）</strong> 物理量の単位を正しくそろえることが重要である。$540\ \mathrm{hPa} = 540 \times 10^2\ \mathrm{Pa}$、$-17^\circ\mathrm{C} = 256\ \mathrm{K}$ である。式 (3.1) より高度 $5\ \mathrm{km}$ における気球の容積 $V$ は
+					$$V = \frac{m R_d T}{p} = \frac{0.01 \times 287 \times 256}{5.4 \times 10^4} = 0.0136\ (\mathrm{m^3})$$
+					したがって気球は破裂する。
+				</p>
+			</div>
+
+			<div class="footnotes">
+				<p>† Sir Robert Boyle（1627–91）：近代化学の父といわれる物理学者・化学者で、1662年にボイルの法則を発見。</p>
+				<p>† Jacques A. C. Charles（1746–1823）：フランスの物理・化学者かつ発明家。</p>
+				<p>†† Amedeo Avogadro（1776–1856）：はじめ法律家だったが26歳で科学に転向し、1811年にアボガドロの仮説を発表。</p>
+			</div>
+		</section>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コラム一覧</title>
+  <style>
+    :root {
+      --sumi: #25262b;
+      --indigo: #23395b;
+      --indigo-light: #49698a;
+      --vermilion: #bc4b50;
+      --paper: #f7f3e8;
+      --line: rgba(35, 57, 91, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--sumi);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse at 50% 100%, transparent 13px, rgba(35,57,91,.10) 14px, rgba(35,57,91,.10) 15px, transparent 16px),
+        radial-gradient(ellipse at 50% 100%, transparent 13px, rgba(35,57,91,.08) 14px, rgba(35,57,91,.08) 15px, transparent 16px);
+      background-position: 0 0, 20px 12px;
+      background-size: 40px 20px, 40px 20px;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+    }
+
+    main {
+      width: min(920px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 74px 0 90px;
+    }
+
+    .heading {
+      position: relative;
+      margin-bottom: 38px;
+      padding: 34px 22px 30px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(30deg, transparent 48%, rgba(35,57,91,.07) 49%, rgba(35,57,91,.07) 51%, transparent 52%) 0 0 / 24px 24px,
+        linear-gradient(150deg, transparent 48%, rgba(35,57,91,.07) 49%, rgba(35,57,91,.07) 51%, transparent 52%) 0 0 / 24px 24px,
+        rgba(247,243,232,.94);
+      text-align: center;
+    }
+
+    .heading::before,
+    .heading::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      width: 72px;
+      height: 72px;
+      border: 1px solid rgba(188,75,80,.35);
+      transform: rotate(45deg);
+    }
+
+    .heading::before { left: -48px; }
+    .heading::after { right: -48px; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--vermilion);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.32em;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--indigo);
+      font-size: clamp(34px, 6vw, 52px);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-indent: 0.16em;
+    }
+
+    .collection {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .collection a {
+      position: relative;
+      display: grid;
+      grid-template-columns: 76px 1fr 32px;
+      align-items: center;
+      min-height: 118px;
+      padding: 24px 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255,253,247,.88);
+      color: var(--sumi);
+      text-decoration: none;
+      box-shadow: 5px 5px 0 rgba(35,57,91,.08);
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .collection .item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 76px 1fr 90px;
+      align-items: center;
+      min-height: 118px;
+      padding: 24px 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255,253,247,.88);
+      box-shadow: 5px 5px 0 rgba(35,57,91,.08);
+    }
+
+    .collection a::after {
+      content: "";
+      position: absolute;
+      right: 86px;
+      bottom: -55px;
+      width: 110px;
+      height: 110px;
+      border: 1px solid rgba(188,75,80,.13);
+      transform: rotate(45deg);
+    }
+
+    .collection a:hover,
+    .collection a:focus-visible {
+      transform: translate(-3px, -3px);
+      background: #fffdf7;
+      box-shadow: 8px 8px 0 rgba(35,57,91,.13);
+      outline: 2px solid var(--vermilion);
+      outline-offset: 3px;
+    }
+
+    .number {
+      color: var(--vermilion);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .title {
+      position: relative;
+      z-index: 1;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.65;
+      letter-spacing: 0.04em;
+    }
+
+    .arrow {
+      color: var(--indigo);
+      font-family: "Yu Gothic", sans-serif;
+      font-size: 21px;
+      text-align: right;
+    }
+
+    .format-links {
+      display: flex;
+      position: relative;
+      z-index: 2;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .format-links a {
+      display: inline-block;
+      min-height: auto;
+      padding: 5px 10px;
+      border: 1px solid var(--indigo-light);
+      border-radius: 2px;
+      background: #fffdf7;
+      color: var(--indigo);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12px;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .format-links a:hover,
+    .format-links a:focus-visible {
+      background: var(--indigo);
+      color: #fff;
+      box-shadow: none;
+      outline: none;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        width: min(100% - 28px, 920px);
+        padding: 46px 0 64px;
+      }
+
+      .heading { margin-bottom: 26px; }
+      .collection a {
+        grid-template-columns: 60px 1fr 24px;
+        min-height: 108px;
+        padding: 18px 16px;
+      }
+      .collection .item {
+        grid-template-columns: 60px 1fr 70px;
+        min-height: 108px;
+        padding: 18px 16px;
+      }
+      .title { font-size: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .collection a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <p class="eyebrow">ESSAY COLLECTION</p>
+      <h1>コラム一覧</h1>
+    </header>
+
+    <ul class="collection">
+      <li>
+        <div class="item">
+          <span class="number">第一号</span>
+          <span class="title">経済安全保障・情報セキュリティ資料</span>
+          <span class="format-links">
+            <a href="[経済安全保障・情報セキュリティ資料]なぜ国の重要システムから中国製機器が排除されるのか%EF%BC%9F.html">HTML</a>
+            <a href="[経済安全保障・情報セキュリティ資料]なぜ国の重要システムから中国製機器が排除されるのか%EF%BC%9F.pdf">PDF</a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
