@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オーソライズド・ジェネリック（AG）とは</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.75;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 0;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      padding: 44px 20px 54px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.8rem; margin: 0 0 10px; }
+    .hero p { font-size: 0.98rem; opacity: 0.92; max-width: 660px; margin: 0 auto; }
+    .wrap { max-width: 860px; margin: -28px auto 48px; padding: 0 20px; }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px 34px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .lead { font-size: 1.06rem; margin: 0 0 18px; }
+    .hl { background: linear-gradient(transparent 60%, #ccfbf1 60%); font-weight: bold; }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .toc a {
+      text-decoration: none;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      font-size: 0.88rem;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .sec-num { display: block; font-size: 0.8rem; font-weight: bold; color: #0f766e; margin-bottom: 4px; }
+    h2 { font-size: 1.35rem; margin: 0 0 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .box-green { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 20px; }
+    .num-circle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; background: #0f766e; color: #fff;
+      font-weight: bold; font-size: 0.88rem; border-radius: 50%; margin-bottom: 8px;
+    }
+    .box-green h3 { font-size: 1.05rem; margin: 0 0 6px; color: #0f766e; }
+    .box-green p, .box-amber p { margin: 0; font-size: 0.94rem; color: #475569; }
+    .sub-text { color: #475569; margin: 0 0 16px; }
+    .tbl-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid #e2e8f0; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    th.rh { background: #f8fafc; width: 22%; }
+    th.ca { background: #0f766e; color: #fff; width: 39%; }
+    th.cn { background: #64748b; color: #fff; width: 39%; }
+    td.bg-ag { background: #f4fbfa; }
+    .pill { display: inline-block; font-size: 0.8rem; font-weight: bold; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .p-same { background: #ccfbf1; color: #115e59; }
+    .p-diff { background: #e2e8f0; color: #334155; }
+    .note { font-size: 0.88rem; color: #475569; margin: 12px 0 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .box-amber { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 20px; }
+    .box-amber h3 { font-size: 1.05rem; margin: 0 0 8px; color: #b45309; display: flex; align-items: center; gap: 8px; }
+    .tag-warn { background: #d97706; color: #fff; font-size: 0.78rem; padding: 2px 8px; border-radius: 4px; flex-shrink: 0; }
+    .steps { list-style: none; padding: 0; margin: 0; }
+    .steps li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e8f0; }
+    .steps li:first-child { padding-top: 0; }
+    .steps li:last-child { border-bottom: none; padding-bottom: 0; }
+    .tag-step { flex-shrink: 0; background: #0f766e; color: #fff; font-size: 0.8rem; font-weight: bold; padding: 4px 10px; border-radius: 6px; height: fit-content; margin-top: 2px; }
+    .steps strong { display: block; font-size: 1.04rem; margin-bottom: 4px; }
+    .steps p { margin: 0; font-size: 0.94rem; color: #475569; }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.4rem; }
+      .card { padding: 22px 18px; }
+      .steps li { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="hero-tag">お薬の選び方ガイド</span>
+    <h1>オーソライズド・ジェネリック（AG）とは</h1>
+    <p>先発医薬品と「原薬・添加物・製法」が全く同じジェネリック医薬品の特徴と選び方</p>
+  </header>
+  <main class="wrap">
+    <section class="card">
+      <p class="lead">
+        オーソライズド・ジェネリック（AG）は、先発医薬品メーカーから許諾（Authorize）を受け、<strong>原薬・添加物・製法が先発品と全く同じ</strong>で作られるジェネリック医薬品です。<br>
+        最大の特徴は、<span class="hl">「先発品と中身が同じ」という高い信頼性と安心感</span>でありながら、価格は一般的なジェネリック医薬品と同様に安価である点です。
+      </p>
+      <nav class="toc">
+        <a href="#s1">1. 主な特徴とメリット</a>
+        <a href="#s2">2. 一般的なジェネリックとの比較</a>
+        <a href="#s3">3. ノンAGのリスク・注意点</a>
+        <a href="#s4">4. 切り替え時の相談ポイント</a>
+      </nav>
+    </section>
+
+    <section id="s1" class="card">
+      <span class="sec-num">POINT 01</span>
+      <h2>主な特徴とメリット</h2>
+      <div class="grid-3">
+        <div class="box-green">
+          <span class="num-circle">1</span>
+          <h3>高品質・同一性</h3>
+          <p>原薬や添加物だけでなく製造工場まで先発品と同じであるため、効能や安全性において高い信頼性があります。</p>
+        </div>
+        <div class="box-green">
+          <span class="num-circle">2</span>
+          <h3>切り替え時の安心感</h3>
+          <p>有効成分や製法が同一のため、先発品から切り替えても効果や副作用に違いがほとんどありません。</p>
+        </div>
+        <div class="box-green">
+          <span class="num-circle">3</span>
+          <h3>飲み間違いを防ぐ使いやすさ</h3>
+          <p>錠剤の色・形やPTPシート（薬の包装）のデザインが先発品を踏襲していることが多く、同じ感覚で服用できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s2" class="card">
+      <span class="sec-num">POINT 02</span>
+      <h2>一般的なジェネリック医薬品との比較</h2>
+      <p class="sub-text">AG以外のものは、一般的に<strong>「通常のジェネリック医薬品（通常ジェネリック）」</strong>や<strong>「ノンAG」</strong>などと呼ばれます。先発品との違いを比べると、以下のような特徴があります。</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="rh">比較項目</th>
+              <th class="ca">オーソライズド・ジェネリック（AG）</th>
+              <th class="cn">一般的なジェネリック（ノンAG）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="rh">有効成分（原薬）</th>
+              <td class="bg-ag"><span class="pill p-same">先発品と同じ</span><br>先発メーカーの許諾を得て同じものを使用</td>
+              <td><span class="pill p-same">先発品と同じ</span><br>有効成分の種類や量は同じ（原薬メーカーが異なる場合あり）</td>
+            </tr>
+            <tr>
+              <th class="rh">添加物・製法</th>
+              <td class="bg-ag"><span class="pill p-same">先発品と同じ</span><br>製造工場まで同じ場合が多い</td>
+              <td><span class="pill p-diff">異なる場合がある</span><br>後発メーカー独自の製法や添加物を使用</td>
+            </tr>
+            <tr>
+              <th class="rh">色・形・飲みやすさ</th>
+              <td class="bg-ag"><span class="pill p-same">先発品とほぼ同じ</span><br>デザインや包装も踏襲していることが多い</td>
+              <td><span class="pill p-diff">独自の工夫あり</span><br>錠剤を小さくする、苦味を抑えるなどの改良が加えられることも</td>
+            </tr>
+            <tr>
+              <th class="rh">価格（薬価）</th>
+              <td class="bg-ag"><span class="pill p-same">安価</span><br>一般的なジェネリックと同等の価格</td>
+              <td><span class="pill p-same">安価</span><br>先発品より大幅に安い価格設定</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">※オーソライズド・ジェネリックはすべての薬に存在するわけではなく、先発メーカーが許諾を出した一部の医薬品に限られます。</p>
+    </section>
+
+    <section id="s3" class="card">
+      <span class="sec-num">POINT 03</span>
+      <h2>ノンAG（一般的なジェネリック）のリスク・注意点</h2>
+      <p class="sub-text">ノンAGは国の厳格な基準をクリアして承認されていますが、添加物や製法が先発品と異なることなどにより、以下のようなリスクや注意点が生じることがあります。</p>
+      <div class="grid-2">
+        <div class="box-amber">
+          <h3><span class="tag-warn">注意 1</span>添加物の違いによる体質への影響</h3>
+          <p>錠剤を固める成分やコーティング剤などの添加物が異なるため、ごくまれに発疹・かゆみ・胃腸の不調など、体質に合わない反応が出ることがあります。</p>
+        </div>
+        <div class="box-amber">
+          <h3><span class="tag-warn">注意 2</span>効き目や副作用の体感のわずかな差</h3>
+          <p>体内で薬が溶け出すスピード（溶出性）や血中濃度の推移にわずかな違いが生じることで、効き目の変化や、ふらつき・眠気などの副作用を感じやすくなる場合があります。</p>
+        </div>
+        <div class="box-amber">
+          <h3><span class="tag-warn">注意 3</span>見た目や味の変化による飲み間違い</h3>
+          <p>錠剤の色・形・大きさや包装が変わることで、飲みづらさを感じたり、複数の薬を服用している場合に飲み間違いが起きたりするリスクがあります。</p>
+        </div>
+        <div class="box-amber">
+          <h3><span class="tag-warn">注意 4</span>供給不安定（品薄・出荷調整）のリスク</h3>
+          <p>メーカーごとの製造状況により出荷調整や品薄が発生することがあり、薬局で毎回同じメーカーの薬を継続して受け取りづらくなるケースがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s4" class="card">
+      <span class="sec-num">POINT 04</span>
+      <h2>薬を切り替える際の相談ポイント</h2>
+      <ul class="steps">
+        <li>
+          <span class="tag-step">ポイント 1</span>
+          <div>
+            <strong>自己判断で服用を中止しない</strong>
+            <p>体調に違和感や副作用が出た場合でも、自己判断で急に飲むのをやめると病状が悪化する恐れがあります。まずは処方を受けた医師や薬剤師に相談してください。</p>
+          </div>
+        </li>
+        <li>
+          <span class="tag-step">ポイント 2</span>
+          <div>
+            <strong>合わなかったメーカー名を伝える</strong>
+            <p>過去に体に合わなかった薬がある場合は、「〇〇製薬のジェネリックで△△という症状が出た」と具体的に伝えることで、同じ添加物・製法の薬を避けることができます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="tag-step">ポイント 3</span>
+          <div>
+            <strong>AGまたは先発品の希望を相談する</strong>
+            <p>ノンAGで違和感が出た経験がある場合は、診察時や薬局の窓口で「オーソライズド・ジェネリック（AG）があれば希望したい」と伝えるとスムーズです（※薬局に在庫がない場合でも取り寄せ可能なケースが一般的です）。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
