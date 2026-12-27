@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>銀行アプリ不正操作による預金被害のまとめと対策</title>
+  <style>
+    /* 画面表示用スタイル */
+    body {
+      font-family: "Meiryo", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.65;
+      color: #222;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    .page-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 40px 50px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      box-sizing: border-box;
+    }
+
+    /* タイトル・ヘッダー */
+    header {
+      border-bottom: 3px solid #1a4f8b;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 20px;
+      color: #1a4f8b;
+      margin: 0 0 6px 0;
+      line-height: 1.4;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #666;
+      margin: 0;
+    }
+
+    /* 見出し */
+    h2 {
+      font-size: 16px;
+      color: #1a4f8b;
+      background-color: #eef4fa;
+      border-left: 5px solid #1a4f8b;
+      padding: 6px 12px;
+      margin: 26px 0 12px 0;
+      page-break-after: avoid;
+    }
+
+    /* 要点ボックス */
+    .summary-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      page-break-inside: avoid;
+    }
+    .summary-title {
+      font-weight: bold;
+      color: #1a4f8b;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* リスト・テキスト */
+    p {
+      margin: 0 0 10px 0;
+      font-size: 13.5px;
+    }
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+      font-size: 13.5px;
+    }
+    li {
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+    }
+    li strong {
+      color: #111;
+    }
+
+    /* 注意書き・緊急連絡ボックス */
+    .note {
+      font-size: 12px;
+      color: #555;
+      margin-top: 6px;
+    }
+    .alert-box {
+      background-color: #fff5f5;
+      border: 1px solid #feb2b2;
+      border-left: 5px solid #c53030;
+      padding: 12px 16px;
+      margin-top: 20px;
+      font-size: 13px;
+      page-break-inside: avoid;
+    }
+    .alert-title {
+      font-weight: bold;
+      color: #c53030;
+      margin-bottom: 4px;
+    }
+
+    /* PDF印刷用設定（A4サイズ最適化） */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 15mm 15mm 15mm;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+        margin: 0;
+      }
+      .page-container {
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+        box-shadow: none;
+      }
+      h2 {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .summary-box, .alert-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+    <header>
+      <h1>銀行アプリ不正操作による預金被害のまとめと対策</h1>
+      <p class="subtitle">関連報道および全国銀行協会（全銀協）の指針に基づく整理（2026年12月時点）</p>
+    </header>
+
+    <div class="summary-box">
+      <div class="summary-title">【結論・要点】</div>
+      <p style="margin-bottom: 0;">
+        銀行アプリの不正操作による預金被害は、<strong>利用者に過失がなければ原則全額補償</strong>される。ただし、<strong>OSの未更新やワンタイムパスワードの未導入</strong>などセキュリティ対策を怠っていた場合、過失とみなされ<strong>補償が減額・対象外となるリスク</strong>がある。
+      </p>
+    </div>
+
+    <h2>1. 全銀協の補償指針と減額リスク</h2>
+    <ul>
+      <li>
+        <strong>全銀協の補償方針：</strong>
+        全国銀行協会（全銀協）はインターネットバンキング等の不正払戻しについて、利用者に過失がない場合は原則として被害額を全額補償する指針を示している（最終的な補償可否や金額は各銀行が個別判断）。
+      </li>
+      <li>
+        <strong>補償が減額される可能性があるケース：</strong>
+        以下のような対策を怠っていた場合、利用者の過失として補償が減額されるおそれがある。
+        <ul style="margin-top: 4px; margin-bottom: 0;">
+          <li>一定時間ごとに変わる「ワンタイムパスワード」などの多要素認証の未導入</li>
+          <li>スマートフォンやパソコンのOSを最新版に更新していないこと</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>2. 報告されている被害事案の手口と共通点</h2>
+    <p>主に兵庫県などの三井住友銀行の口座利用者から、1人あたり数百万円規模の被害が複数報告されている。</p>
+    <ul>
+      <li>
+        <strong>不審な更新メッセージと画面ブラックアウト：</strong>
+        夜間に銀行アプリを開いた際に出た「更新しますか？」の表示で「はい」を押したところ画面が真っ黒になり操作不能に。約15分後から4回に分けて見知らぬ企業2社へ送金された（兵庫県在住・40代会社員の事例）。
+      </li>
+      <li>
+        <strong>限度額の引き上げと定期預金の解約：</strong>
+        不正出金対策で1日の振込限度額を低く設定していたにもかかわらず、勝手に上限の999万円へ引き上げられ、定期預金まで解約・出金された（顔認証設定も突破）。
+      </li>
+      <li>
+        <strong>勝手なカードローン借入による送金：</strong>
+        普通預金から299万円が送金されたほか、カードローンで約280万円の借金を勝手に組まれ、全額が見知らぬ個人口座へ送金された（兵庫県三木市・30代男性の事例）。
+      </li>
+      <li>
+        <strong>古いOS（iOS 16）の共通点と感染経路：</strong>
+        被害端末には2022年配信の古い「iOS 16」搭載のiPhoneが多く含まれていた。SNSや動画サイトの広告クリック、偽アプリ誘導などにより不正プログラムに感染し、遠隔操作されたとみられる。
+      </li>
+    </ul>
+    <p class="note">※この事態を受け、三井住友銀行は2026年12月23日から「iOS 18」未満の古いOSでの銀行アプリ利用を順次停止する措置を発表している。</p>
+
+    <h2>3. 被害にあわないための個人の対応策</h2>
+    <ol>
+      <li>
+        <strong>スマホのOSとアプリを常に最新版にする：</strong>
+        古いOSの脆弱性を突かれるケースが目立つため、OSは常に最新バージョンへ更新する。機種が古く最新OSにできない場合は、買い替えやPCブラウザ利用への切り替えを検討する。
+      </li>
+      <li>
+        <strong>不審な更新案内やURL・広告を操作しない：</strong>
+        アプリ起動時などに突然出る「更新」ポップアップや、メール・SMS・SNS広告内のURLは安易にタップしない。アプリの更新は必ず公式ストア（App Store / Google Play）から直接行う。
+      </li>
+      <li>
+        <strong>不審なアプリのインストールや権限許可を避ける：</strong>
+        提供元不明のアプリを入れない。導入時に「画面の共有」や「アクセシビリティ（ユーザー補助）」など不要な権限を求められても許可しない。
+      </li>
+      <li>
+        <strong>銀行推奨の認証機能（ワンタイムパスワード等）を導入する：</strong>
+        生体認証、ワンタイムパスワード、パスキーなどの多要素認証を必ず有効化する（未導入は補償減額の要因となる）。
+      </li>
+      <li>
+        <strong>口座明細・限度額・借入枠を定期的に確認する：</strong>
+        少なくとも月1回は取引履歴を確認する。普通預金の残高だけでなく「振込限度額が変更されていないか」「カードローンの借入残高が増えていないか」もチェックする。
+      </li>
+    </ol>
+
+    <div class="alert-box">
+      <div class="alert-title">【異変に気づいた場合の緊急対応】</div>
+      「突然アプリにログインできなくなった」「見覚えのない出金や設定変更がある」といった場合は、<strong>そのスマートフォンで銀行アプリを操作せず、別の電話などから直ちに取引銀行の不正出金専用窓口へ連絡</strong>すること。
+    </div>
+  </div>
+
+</body>
+</html>

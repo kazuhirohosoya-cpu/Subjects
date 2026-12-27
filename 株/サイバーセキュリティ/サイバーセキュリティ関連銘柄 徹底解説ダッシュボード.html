@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サイバーセキュリティ関連銘柄 徹底解説</title>
+<style>
+  :root {
+    --bg: #060b19; --card: #0f172a; --cyan: #00f0ff; --gold: #fbbf24;
+    --red: #f43f5e; --green: #10b981; --text: #f8fafc; --muted: #94a3b8;
+    --line: rgba(148,163,184,0.2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Meiryo", sans-serif; line-height: 1.6; padding: 2rem 1rem 4rem; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f172a, #1e1b4b); border: 1px solid var(--cyan); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+  .badge { display: inline-block; background: rgba(0,240,255,0.15); color: var(--cyan); border: 1px solid var(--cyan); padding: 0.2rem 0.8rem; border-radius: 99px; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.8rem; }
+  h1 { font-size: 1.55rem; margin-bottom: 1rem; color: #fff; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .btn { padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+  .btn-yt { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid var(--red); }
+  .btn-gov { background: rgba(0,240,255,0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+  h2 { font-size: 1.35rem; margin: 2.5rem 0 1rem; padding-left: 0.8rem; border-left: 4px solid var(--cyan); }
+  h2 span { color: var(--gold); font-size: 0.9rem; font-weight: normal; margin-left: 0.5rem; }
+  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
+  .g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+  .num { display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; background: var(--cyan); color: #000; font-weight: bold; border-radius: 50%; margin-bottom: 0.5rem; }
+  .flow { background: rgba(251,191,36,0.1); border: 1px solid var(--gold); border-radius: 12px; padding: 1.25rem; text-align: center; margin-bottom: 1rem; }
+  .flow strong { display: block; font-size: 1.3rem; color: var(--gold); margin: 0.3rem 0; }
+  .policy { background: var(--card); border: 1px solid #38bdf8; border-radius: 12px; padding: 1.25rem; }
+  .policy h3 { color: #38bdf8; margin-bottom: 0.5rem; font-size: 1.05rem; }
+  .policy ul { margin-left: 1.2rem; margin-bottom: 0.8rem; }
+  .target-box { background: rgba(56,189,248,0.1); padding: 0.7rem; border-radius: 8px; font-size: 0.9rem; }
+  .bldg { display: flex; flex-direction: column; gap: 0.7rem; max-width: 800px; margin: 0 auto; }
+  .fl { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-radius: 10px; border: 1px solid var(--line); background: rgba(244,63,94,0.08); }
+  .fl2 { background: linear-gradient(90deg, rgba(251,191,36,0.2), rgba(0,240,255,0.15)); border: 2px solid var(--gold); transform: scale(1.02); }
+  .fl-tag { font-weight: bold; font-size: 1.1rem; }
+  .fl2 .fl-tag { color: var(--gold); }
+  .tag-red { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid var(--red); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: bold; }
+  .tag-gold { background: var(--gold); color: #000; padding: 0.2rem 0.7rem; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
+  .grp { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 6px; font-weight: bold; margin: 1.8rem 0 0.8rem; }
+  .grp-g { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid var(--green); }
+  .grp-r { background: rgba(244,63,94,0.15); color: #fda4af; border: 1px solid var(--red); }
+  .grp-c { background: rgba(0,240,255,0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+  .st-head { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; margin-bottom: 0.8rem; }
+  .st-name { font-size: 1.2rem; font-weight: bold; }
+  .st-code { font-family: monospace; background: rgba(255,255,255,0.1); padding: 0.1rem 0.5rem; border-radius: 4px; color: var(--cyan); }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.7rem 0; }
+  .kpi { background: rgba(255,255,255,0.03); padding: 0.45rem 0.6rem; border-radius: 6px; border-left: 2px solid var(--cyan); }
+  .kpi small { display: block; font-size: 0.72rem; color: var(--muted); }
+  .kpi b { font-size: 0.92rem; }
+  .kpi span { display: block; font-size: 0.72rem; color: #34d399; }
+  .kpi span.neg { color: #fda4af; }
+  .warn { background: rgba(244,63,94,0.15); border-left: 3px solid var(--red); padding: 0.5rem 0.7rem; border-radius: 4px; font-size: 0.85rem; margin: 0.6rem 0; }
+  .trig { margin-top: 0.8rem; background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.4); border-radius: 8px; padding: 0.6rem 0.8rem; }
+  .trig small { display: block; color: var(--gold); font-weight: bold; font-size: 0.75rem; }
+  .trig b { font-size: 0.92rem; color: #fff; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; margin-top: 0.8rem; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+  th { background: rgba(0,240,255,0.12); color: var(--cyan); }
+  .footer-box { margin-top: 2.5rem; background: linear-gradient(135deg, #1e1b4b, #0f172a); border: 2px solid var(--gold); border-radius: 16px; padding: 1.8rem; }
+  .footer-box h2 { border: none; padding: 0; margin: 0 0 1rem; text-align: center; color: var(--gold); }
+  .sum-item { background: rgba(255,255,255,0.06); padding: 0.8rem 1rem; border-radius: 8px; font-weight: bold; border-left: 4px solid var(--cyan); margin-bottom: 0.6rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">【資産4000万円サラリーマンの資産形成】</div>
+    <h1>【まだ間に合う!?】AI半導体の次に来る銘柄候補！？今、世界中の政府とプロの投資家が密かに大量購入している『サイバーセキュリティ銘柄』を徹底解説します。</h1>
+    <div class="links">
+      <a class="btn btn-yt" href="https://www.youtube.com/watch?v=2K7zWRiwiZI" target="_blank">▶ YouTube動画を見る</a>
+      <a class="btn btn-gov" href="https://www.cyber.go.jp/pdf/press/siryou_20260930.pdf" target="_blank">📄 内閣官房 国家サイバー統括室 資料（PDF）</a>
+    </div>
+  </header>
+
+  <h2>1. 決算を見比べて見つかった「4つの違い」</h2>
+  <div class="g4">
+    <div class="card"><div class="num">1</div><h3>セキュリティで食べているか</h3><p>売上の大半がセキュリティ事業なら、業界の追い風が業績に直結する。</p></div>
+    <div class="card"><div class="num">2</div><h3>毎年お金が入り続ける商売か</h3><p>事件時だけの単発ではなく、ARR（年間経常収益）が積み上がるストック型か。</p></div>
+    <div class="card"><div class="num">3</div><h3>業績予想を上方修正しているか</h3><p>単なる期待ではなく、会社自身が数字で上方修正を出しているか。</p></div>
+    <div class="card"><div class="num">4</div><h3>値段を上げられる立場か</h3><p>クラウド等のコスト増を価格転嫁でき、高い営業利益率を保てるか。</p></div>
+  </div>
+
+  <h2>2. ニュースの裏で動いているお金と「国策」</h2>
+  <div class="flow">
+    <div>情報漏洩ニュースの裏側を追う視点</div>
+    <strong>「いくら」 → 「誰の財布から」 → 「どこへ」</strong>
+    <div>お金の流れを追うことで、4つの条件に合う会社の居場所が見える</div>
+  </div>
+  <div class="policy">
+    <h3>🏛️ 内閣官房 国家サイバー統括室「サイバー対処能力強化法等の施行について」</h3>
+    <ul>
+      <li><strong>本年10/1以降：</strong>①基幹インフラ事業者等への国独自情報の積極提供（官民連携の強化）</li>
+      <li>②攻撃サーバー等へのアクセス・無害化措置により、国民生活・経済の基盤を守る</li>
+    </ul>
+    <div class="target-box">
+      <strong>【守る対象（例）】基幹インフラ（15分野※1、258事業者）</strong><br>
+      <small>※1 電力・水道・通信・金融・航空等の他、ガス、石油、鉄道、貨物自動車運送、外航海運、港湾運送、放送、郵便、クレジットカード（既存機器の届け出期限は2027年3月）</small>
+    </div>
+  </div>
+
+  <h2>3. 業界「3階建てのビル」構造<span>私たちが買えるのは2階だけ</span></h2>
+  <div class="bldg">
+    <div class="fl"><div class="fl-tag">3階：見張る</div><div>24時間監視・運用（<strong>ラック</strong>をKDDIが会社ごと買収）</div><div class="tag-red">もう買われたあと</div></div>
+    <div class="fl fl2"><div class="fl-tag">★ 2階：入れる</div><div><strong>守るソフト・機械（道具）を作る会社</strong>（日本の5社＋アメリカの3社）</div><div class="tag-gold">個人投資家が選べる</div></div>
+    <div class="fl"><div class="fl-tag">1階：調べる</div><div>脆弱性診断等（<strong>グローバルセキュリティエキスパート</strong>をアクセンチュアが買収）</div><div class="tag-red">会社ごと買われている最中</div></div>
+  </div>
+
+  <h2>4. 注目すべき2階の「日米8社」とそれぞれのきっかけ</h2>
+
+  <div class="grp grp-g">📈 年初から大きく上がっている日本の3社</div>
+  <div class="g3">
+    <div class="card">
+      <div class="st-head"><span class="st-name">HENNGE</span><span class="st-code">4475</span></div>
+      <p>2026年9月期通期決算 HENNGE One KPI：</p>
+      <div class="kpis">
+        <div class="kpi"><small>契約企業数</small><b>4,058社</b><span>+631社</span></div>
+        <div class="kpi"><small>契約ユーザ数</small><b>326.9万人</b><span>+46.9万人</span></div>
+        <div class="kpi"><small>ARR</small><b>130.5億円</b><span>+19.1億円</span></div>
+        <div class="kpi"><small>ARPU</small><b>3,992円</b><span>+15円</span></div>
+        <div class="kpi"><small>平均ユーザ数</small><b>806人</b><span class="neg">▲11人</span></div>
+        <div class="kpi"><small>月次解約率</small><b>0.24%</b><span>0.09pts改善</span></div>
+      </div>
+      <div class="trig"><small>株価が動く「きっかけ」</small><b>伸びるペース（ARR成長率の回復）</b></div>
+    </div>
+
+    <div class="card">
+      <div class="st-head"><span class="st-name">CAULIS（カウリス）</span><span class="st-code">153A</span></div>
+      <p>2026年12月期 Q3 Fraud Alert KPI（25/12→26/09）：</p>
+      <div class="kpis">
+        <div class="kpi"><small>MRR</small><b>133.1百万円</b><span>+11.0%</span></div>
+        <div class="kpi"><small>契約社数</small><b>45社</b><span class="neg">▲3社（48→45）</span></div>
+        <div class="kpi"><small>ARPU</small><b>2.9百万円</b><span>+18.4%</span></div>
+        <div class="kpi"><small>契約残高*1</small><b>800百万円</b><span>+36.8%</span></div>
+      </div>
+      <p><small>*1 全契約集計。解約7社中5社は小規模付随サービス終了で影響限定的。既存クロスセル堅調。</small></p>
+      <div class="trig"><small>株価が動く「きっかけ」</small><b>契約している会社の数の再拡大</b></div>
+    </div>
+
+    <div class="card">
+      <div class="st-head"><span class="st-name">AMIYA（網屋）</span><span class="st-code">4258</span></div>
+      <p>ログ管理ソフト等で企業内の防犯カメラ役。2026年10月に営業利益予想を2割以上上方修正。</p>
+      <p><small>※増収分の約半分は買収企業の合算、残り半分が既存事業の伸び。</small></p>
+      <div class="trig"><small>株価が動く「きっかけ」</small><b>もともとの商売の伸びの継続</b></div>
+    </div>
+  </div>
+
+  <div class="grp grp-r">⏳ 年初よりまだ安い、出遅れている日本の2社（見直し待ち）</div>
+  <div class="g2">
+    <div class="card">
+      <div class="st-head"><span class="st-name">DigitalArts（デジタルアーツ）</span><span class="st-code">2326</span></div>
+      <p>Web・メールフィルタリング国内首位。営業利益率40%超の高い収益力。</p>
+      <div class="warn"><strong>⚠️ 2026年10月21日 不正アクセスを公表</strong><br>守る会社が、自分で破られた。顧客離れが起きないかが焦点。</div>
+      <div class="trig"><small>株価が動く「きっかけ」</small><b>不正アクセスの続報（被害拡大・顧客離れなしの確認）</b></div>
+    </div>
+
+    <div class="card">
+      <div class="st-head"><span class="st-name">FFRIセキュリティ</span><span class="st-code">3692</span></div>
+      <p>純国産技術で内閣官房・防衛省など国家安全保障案件のど真ん中。</p>
+      <div class="warn"><strong>⚠️ 営業利益率の一時低下</strong><br>国の研究開発案件（利益を上乗せしない契約）が増えたため利益率が低下。</div>
+      <div class="trig"><small>株価が動く「きっかけ」</small><b>営業利益率が戻ってくるか</b></div>
+    </div>
+  </div>
+
+  <div class="grp grp-c">🇺🇸 日本より先に動いたアメリカの本命3社<span>日本で使われる製品の多くは海外製</span></div>
+  <p style="margin-bottom: 1rem; color: var(--muted);">💡 アメリカの3社は「物差しの2つ目（利益率）」で分かれる：<strong>①売上は大きく伸びるが利益はまだ薄い会社</strong>（CRWD・PANW） ／ <strong>②伸びはそこそこだが利益率が高い会社</strong>（FTNT）</p>
+  <div class="g3">
+    <div class="card">
+      <div class="st-head"><span class="st-name">FORTINET</span><span class="st-code">FTNT</span></div>
+      <p>ネットワークの出入口に置く「守りの機械」世界最大手。頭脳にあたる半導体を自社で設計し高利益率。</p>
+      <div class="trig"><small>株価が動く「きっかけ」</small><b>サービスの売上の伸びが戻ってくるか</b></div>
+    </div>
+
+    <div class="card">
+      <div class="st-head"><span class="st-name">CROWDSTRIKE</span><span class="st-code">CRWD</span></div>
+      <p>パソコン1台1台に入れる見張りのソフト。</p>
+      <div class="warn"><strong>⚠️ 2024年7月19日 大規模障害</strong><br>世界中のWindowsパソコンが停止。「守るためのソフトがお客さんの仕事を止めた」がARR成長は維持。</div>
+      <div class="trig"><small>株価が動く「きっかけ」</small><b>本業の黒字が見えてくるか（決算：2026年12月初旬）</b></div>
+    </div>
+
+    <div class="card">
+      <div class="st-head"><span class="st-name">paloalto NETWORKS</span><span class="st-code">PANW</span></div>
+      <p>守りの道具をまとめて1社で売る「セキュリティの総合デパート」。売上規模トップ。</p>
+      <div class="trig"><small>株価が動く「きっかけ」</small><b>買った会社が利益に変わるか（利益の伸び）</b></div>
+    </div>
+  </div>
+
+  <h2>5. 全8社の「きっかけ」早見表<span>「何が出たら動くのか」を知ったうえで待つ</span></h2>
+  <table>
+    <thead><tr><th>区分</th><th>企業名（コード）</th><th>株価が動く「きっかけ」</th></tr></thead>
+    <tbody>
+      <tr><td>🇯🇵 日本・先行</td><td><strong>HENNGE</strong> (4475)</td><td>伸びるペース</td></tr>
+      <tr><td>🇯🇵 日本・先行</td><td><strong>カウリス</strong> (153A)</td><td>契約している会社の数</td></tr>
+      <tr><td>🇯🇵 日本・先行</td><td><strong>網屋</strong> (4258)</td><td>もともとの商売の伸び</td></tr>
+      <tr><td>🇯🇵 日本・出遅れ</td><td><strong>デジタルアーツ</strong> (2326)</td><td>不正アクセスの続報</td></tr>
+      <tr><td>🇯🇵 日本・出遅れ</td><td><strong>FFRI</strong> (3692)</td><td>営業利益率</td></tr>
+      <tr><td>🇺🇸 米国・高利益</td><td><strong>フォーティネット</strong> (FTNT)</td><td>サービスの売上</td></tr>
+      <tr><td>🇺🇸 米国・高成長</td><td><strong>クラウドストライク</strong> (CRWD)</td><td>本業の黒字</td></tr>
+      <tr><td>🇺🇸 米国・高成長</td><td><strong>パロアルト</strong> (PANW)</td><td>利益の伸び</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. 確かめる場所は「3か月ごとの決算」</h2>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--cyan); margin-bottom:0.6rem;">📊 決算で見る3つの数字</h3>
+      <ul style="margin-left:1.2rem;">
+        <li><strong>① 解約率が上がっていないか</strong></li>
+        <li><strong>② 営業利益率が保たれているか</strong></li>
+        <li><strong>③ 上方修正を続けているか</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold); margin-bottom:0.6rem;">📅 見る日も、もう決まっている</h3>
+      <p>・いちばん近いのは<strong>クラウドストライクの決算</strong></p>
+      <p>・日本は<strong>2027年3月の締め切りのあとの決算</strong></p>
+    </div>
+  </div>
+
+  <div class="footer-box">
+    <h2>⏱️ 今日の話を1分でまとめます</h2>
+    <div class="sum-item">1. このお金は、会社と国が出すと決めているお金</div>
+    <div class="sum-item">2. 選べるのは2階　物差しはARR・解約率・営業利益率</div>
+    <div class="sum-item">3. 8社それぞれにきっかけ　確かめる場所は決算説明資料</div>
+  </div>
+</div>
+</body>
+</html>

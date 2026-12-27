@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ティアフォー（593A）日本順位シミュレーター</title>
+<style>
+  body { font-family: "Meiryo", sans-serif; margin: 16px; background: #f8fafc; color: #1e293b; }
+  .card { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  h2 { margin: 0 0 12px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; background: #f1f5f9; padding: 10px; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px; border-radius: 6px; text-align: center; }
+  .lbl { font-size: 11px; color: #475569; }
+  .val { font-size: 17px; font-weight: bold; color: #1d4ed8; margin-top: 2px; }
+  input[type="range"] { width: 270px; cursor: pointer; }
+  input[type="text"] { width: 110px; padding: 4px 8px; font-size: 15px; font-weight: bold; text-align: right; border: 1px solid #cbd5e1; border-radius: 4px; }
+  button { padding: 5px 10px; font-size: 12px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  button.sub { background: #64748b; }
+  canvas { border: 1px solid #e2e8f0; border-radius: 6px; width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>ティアフォー（593A）株価変動 × 日本国内順位（上限1位まで表示）</h2>
+  <div class="row">
+    <label>株価: <input type="range" id="sl" min="0" max="7000" step="1" value="1211"></label>
+    <input type="text" id="in" value="1,711"> 円
+    <button onclick="setP(1711)">現在値</button>
+    <button class="sub" id="scBtn" onclick="toggleLog()">対数表示中（切替）</button>
+    <button class="sub" onclick="setP(3790)">高値(3,790円)</button>
+    <button class="sub" onclick="setP(15740)">100位(1.57万)</button>
+    <button class="sub" onclick="setP(157420)">10位(15.7万)</button>
+    <button class="sub" onclick="setP(813334)">1位トヨタ超(81.3万)</button>
+  </div>
+  <div class="grid">
+    <div class="box"><div class="lbl">想定株価（倍率）</div><div class="val" id="dP">-</div></div>
+    <div class="box"><div class="lbl">想定時価総額</div><div class="val" id="dM">-</div></div>
+    <div class="box"><div class="lbl">日本順位（3,654社）</div><div class="val" id="dR">-</div></div>
+    <div class="box"><div class="lbl">1位（51.67兆円）との差</div><div class="val" id="dD">-</div></div>
+  </div>
+  <canvas id="cv" width="860" height="420"></canvas>
+</div>
+<script>
+const SHARES = 63524088, BASE = 1711, TOP1 = 516662.55;
+let isLog = true, curP = BASE;
+const pts = [
+  [500,1680],[855.5,1251],[1197.7,1065],[1539.9,932],[1711,891],[2053.2,793],
+  [2566.5,701],[3422,582],[3790,542],[4300,300],[7870,200],[15740,100],
+  [31480,50],[62970,30],[157420,10],[393550,5],[567940,2],[813334,1],[850000,1]
+];
+function sliderToPrice(v) {
+  if (v <= 3500) return 500 + v;
+  return Math.round(4000 * Math.pow(850000 / 4000, (v - 3500) / 3500));
+}
+function priceToSlider(p) {
+  if (p <= 500) return 0;
+  if (p <= 4000) return Math.round(p - 500);
+  if (p >= 850000) return 7000;
+  return Math.round(3500 + 3500 * (Math.log(p / 4000) / Math.log(850000 / 4000)));
+}
+function getRank(p) {
+  if (p >= 813334) return 1;
+  if (p <= pts[0][0]) return Math.min(3654, Math.max(1, Math.round(pts[0][1] + (pts[1][1]-pts[0][1])/(pts[1][0]-pts[0][0])*(p-pts[0][0]))));
+  for (let i = 0; i < pts.length - 1; i++) {
+    if (p >= pts[i][0] && p <= pts[i+1][0]) {
+      return Math.max(1, Math.round(pts[i][1] + ((p-pts[i][0])/(pts[i+1][0]-pts[i][0]))*(pts[i+1][1]-pts[i][1])));
+    }
+  }
+  return 1;
+}
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const pad = { t: 30, r: 40, b: 45, l: 75 }, W = cv.width - 115, H = cv.height - 75;
+const xPos = p => {
+  const c = Math.min(850000, Math.max(500, p));
+  return pad.l + (isLog ? (Math.log10(c)-Math.log10(500))/(Math.log10(850000)-Math.log10(500)) : (c-500)/849500) * W;
+};
+const yPos = r => {
+  const c = Math.min(1700, Math.max(1, r));
+  return pad.t + (isLog ? Math.log10(c)/Math.log10(1700) : (c-1)/1699) * H;
+};
+function draw(p, r) {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.font = '11px Meiryo';
+  (isLog ? [1,2,5,10,30,100,300,891,1500] : [1,300,600,891,1200,1600]).forEach(v => {
+    const y = yPos(v);
+    ctx.strokeStyle = v === 1 ? '#f59e0b' : '#e2e8f0';
+    ctx.lineWidth = v === 1 ? 2 : 1;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + W, y); ctx.stroke();
+    ctx.fillStyle = v === 1 ? '#d97706' : '#475569';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(v === 1 ? '1位(上限)' : v.toLocaleString() + '位', pad.l - 8, y);
+  });
+  (isLog ? [500,1711,4000,15000,50000,150000,400000,813334] : [500,200000,400000,600000,813334]).forEach(v => {
+    const x = xPos(v);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + H); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(v >= 10000 ? (v/10000).toFixed(1)+'万' : v.toLocaleString()+'円', x, pad.t + H + 8);
+  });
+  ctx.beginPath(); ctx.moveTo(xPos(pts[0][0]), pad.t + H);
+  pts.forEach(pt => ctx.lineTo(xPos(pt[0]), yPos(pt[1])));
+  ctx.lineTo(xPos(pts[pts.length-1][0]), pad.t + H); ctx.closePath();
+  ctx.fillStyle = 'rgba(59,130,246,0.12)'; ctx.fill();
+  ctx.beginPath();
+  pts.forEach((pt, i) => i ? ctx.lineTo(xPos(pt[0]), yPos(pt[1])) : ctx.moveTo(xPos(pt[0]), yPos(pt[1])));
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.5; ctx.stroke();
+  const cx = xPos(p), cy = yPos(r);
+  ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = '#ef4444';
+  ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + H); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad.l, cy); ctx.lineTo(pad.l + W, cy); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI*2); ctx.fillStyle = '#ef4444'; ctx.fill();
+  const txt = p.toLocaleString() + '円 → ' + r.toLocaleString() + '位';
+  ctx.font = 'bold 12px Meiryo';
+  const tw = ctx.measureText(txt).width + 12;
+  let bx = cx + 10, by = cy - 26;
+  if (bx + tw > pad.l + W) bx = cx - tw - 10;
+  if (by < pad.t) by = cy + 10;
+  ctx.fillStyle = '#ef4444'; ctx.fillRect(bx, by, tw, 20);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, bx + tw/2, by + 10);
+}
+function upd(p) {
+  curP = p;
+  const m = (p * SHARES) / 1e8, r = getRank(p), df = (TOP1 - m) / 10000;
+  document.getElementById('dP').textContent = p.toLocaleString() + '円 (' + (p/BASE).toFixed(1) + '倍)';
+  document.getElementById('dM').textContent = m >= 10000 ? (m/10000).toFixed(2) + ' 兆円' : m.toLocaleString(undefined, {minimumFractionDigits:1, maximumFractionDigits:1}) + ' 億円';
+  document.getElementById('dR').textContent = r.toLocaleString() + ' 位';
+  document.getElementById('dD').textContent = df > 0 ? 'あと ' + df.toFixed(2) + ' 兆円' : '1位達成';
+  draw(p, r);
+}
+const sl = document.getElementById('sl'), inp = document.getElementById('in');
+function setP(v) { sl.value = priceToSlider(v); inp.value = v.toLocaleString(); upd(v); }
+function toggleLog() {
+  isLog = !isLog;
+  document.getElementById('scBtn').textContent = isLog ? '対数表示中（切替）' : '通常表示中（切替）';
+  upd(curP);
+}
+sl.oninput = e => { const p = sliderToPrice(Number(e.target.value)); inp.value = p.toLocaleString(); upd(p); };
+inp.oninput = e => {
+  const raw = e.target.value.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).replace(/[^0-9]/g, '');
+  const v = Number(raw) || 0;
+  inp.value = raw ? v.toLocaleString() : '';
+  sl.value = priceToSlider(v);
+  upd(v);
+};
+upd(BASE);
+</script>
+</body>
+</html>

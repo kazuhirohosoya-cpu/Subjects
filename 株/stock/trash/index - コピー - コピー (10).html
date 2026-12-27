@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Selection | 和モダン</title>
+    <style>
+        body { 
+            margin: 0;
+            padding: 80px 20px;
+            font-family: "Yu Mincho", "游明朝", "Hiragino Mincho ProN", "YuMincho", "MS PMincho", serif;
+            background-color: #fcfaf5; /* 和紙のような温かみのある色 */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header { margin-bottom: 60px; text-align: center; }
+        h1 { 
+            font-size: 1.5rem; 
+            font-weight: 400; 
+            letter-spacing: 0.3em; 
+            margin: 0; 
+            color: #2c2c2c;
+            border-bottom: 2px solid #b8a68b; /* 伝統的な色味 */
+            padding-bottom: 10px;
+        }
+
+        .section { width: 100%; max-width: 600px; margin-bottom: 60px; }
+        .section-title { 
+            font-size: 0.9rem; 
+            letter-spacing: 0.2em; 
+            color: #8b7355; 
+            margin-bottom: 20px;
+            border-left: 3px solid #b84a39; /* 控えめな朱色 */
+            padding-left: 15px;
+        }
+
+        ul { list-style: none; padding: 0; }
+        li { border-bottom: 1px dotted #ccc; }
+
+        a { 
+            display: flex; 
+            align-items: center; 
+            padding: 20px 0; 
+            text-decoration: none; 
+            color: #333;
+            transition: color 0.3s ease;
+        }
+        a:hover { color: #b84a39; }
+
+        img { width: 16px; height: 16px; margin-right: 20px; opacity: 0.6; }
+        .label { font-size: 1rem; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>銘柄一覧</h1>
+    </header>
+
+    <div class="section">
+        <div class="section-title">日本取引所グループ</div>
+        <ul>
+            <li><a href="https://www.jpx.co.jp/markets/statistics-equities/misc/01.html" target="_blank"><img src="https://www.jpx.co.jp/_assets/img/icon/favicon.ico" alt=""><span class="label">東証上場銘柄一覧</span></a></li>
+            <li><a href="https://www.jpx.co.jp/sicc/sectors/01.html" target="_blank"><img src="https://www.jpx.co.jp/_assets/img/icon/favicon.ico" alt=""><span class="label">関係資料等 | 業種関係</span></a></li>
+            <li><a href="https://www.jpx.co.jp/markets/statistics-equities/misc/08.html" target="_blank"><img src="https://www.jpx.co.jp/_assets/img/icon/favicon.ico" alt=""><span class="label">時価総額順位表</span></a></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-title">市場関連資料</div>
+        <ul>
+            <li><a href="data_j_東証上場銘柄一覧_202604.html" target="_blank"><img src="https://cdn-icons-png.flaticon.com/128/1048/1048953.png" alt=""><span class="label">開東証上場銘柄一覧_202604</span></a></li>
+            <li><a href="https://shikiho.toyokeizai.net/ranking/56" target="_blank"><img src="https://shikiho.toyokeizai.net/favicon.ico" alt=""><span class="label">[東証P・S]時価総額ランキング｜会社四季報オンライン</span></a></li>
+            <li><a href="nasdaq_screener_1779616967398 CSV Viewer.html" target="_blank"><img src="https://cdn-icons-png.flaticon.com/128/4248/4248443.png" alt=""><span class="label">nasdaq 1779616967398 CSV</span></a></li>
+            <li><a href="https://www.nasdaq.com/market-activity/stocks/screener" target="_blank"><img src="https://www.nasdaq.com/favicon.ico" alt=""><span class="label">Stock Screener | Nasdaq</span></a></li>
+            <li><a href="AIバブルの本質と「期待と現実のギャップ」.html" target="_blank"><img src="https://cdn-icons-png.flaticon.com/128/9470/9470650.png" alt=""><span class="label">AIバブルの本質と「期待と現実のギャップ」</span></a></li>
+            <li><a href="https://www.msn.com/ja-jp/money/markets" target="_blank"><img src="https://www.msn.com/favicon.ico" alt=""><span class="label">日経 225 - MSN マネー</span></a></li>
+            <li><a href="https://jp.investing.com/equities" target="_blank"><img src="https://i-invdn-com.investing.com/favicon.ico" alt=""><span class="label">株式相場と株価 - Investing.com 日本</span></a></li>
+            <li><a href="https://finance.yahoo.co.jp/" target="_blank"><img src="https://s.yimg.jp/c/logo/f/2.0/finance_def_f_2x.png" alt=""><span class="label">Yahoo!ファイナンス - 株価・最新ニュース</span></a></li>
+            <li><a href="https://www.buffett-code.com/" target="_blank"><img src="https://www.buffett-code.com/favicon.ico" alt=""><span class="label">バフェット・コード | 財務分析ツール</span></a></li>
+            <li><a href="https://sec.himawari-group.co.jp/report/weeklycalendar/" target="_blank"><img src="https://sec.himawari-group.co.jp/favicon.ico" alt=""><span class="label">経済指標 | ひまわり証券</span></a></li>
+        </ul>
+    </div>
+
+</body>
+</html>

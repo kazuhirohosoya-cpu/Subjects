@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<title>Nasdaq Screener Viewer (JP/EN + FX)</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+		body {
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			background: #f5f6fa;
+			margin: 0;
+			color: #222;
+		}
+		h1 {
+			font-size: 1.4rem;
+			margin-bottom: 12px;
+		}
+		.card {
+			background: #fff;
+			border-radius: 12px;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+			margin: 0 auto;
+		}
+		.toolbar {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			margin-bottom: 12px;
+			align-items: center;
+		}
+		input[type="file"], input[type="number"] {
+			padding: 6px;
+		}
+		.search {
+			padding: 6px 10px;
+			border: 1px solid #ccc;
+			border-radius: 8px;
+			min-width: 220px;
+		}
+		.lang-btn {
+			padding: 6px 12px;
+			border-radius: 8px;
+			border: 1px solid #bbb;
+			background: #fafafa;
+			cursor: pointer;
+		}
+		.table-wrap {
+			overflow-x: auto;
+			border: 1px solid #ddd;
+			border-radius: 8px;
+		}
+		table {
+			width: 100%;
+			table-layout: fixed;
+			border-collapse: collapse;
+			font-size: 0.82rem;
+		}
+		thead {
+			background: #f0f2f5;
+			position: sticky;
+			top: 0;
+		}
+		thead th {
+			background: #f0f2f5;
+		}
+		th, td {
+			padding: 8px 10px;
+			border-bottom: 1px solid #eee;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		/* 列幅最適化 */
+		th:nth-child(1), td:nth-child(1) { width: 90px; }    /* Symbol */
+		th:nth-child(2), td:nth-child(2) { width: 280px; }   /* Name */
+		th:nth-child(3), td:nth-child(3) { width: 130px; }   /* Last Sale */
+		th:nth-child(4), td:nth-child(4) { width: 100px; }   /* Net Change */
+		th:nth-child(5), td:nth-child(5) { width: 100px; }   /* % Change */
+		th:nth-child(6), td:nth-child(6) { width: 180px; }   /* Market Cap */
+		th:nth-child(7), td:nth-child(7) { width: 100px;text-align: center; }   /* Country */
+		th:nth-child(8), td:nth-child(8) { width: 70px;text-align: center; }   /* IPO Year */
+		th:nth-child(9), td:nth-child(9) { width: 120px; }   /* Volume */
+		th:nth-child(10), td:nth-child(10) { width: 150px; } /* Sector */
+		#th:nth-child(11), td:nth-child(11) { width: 350px; } /* Industry（日本語が長い） */
+		tbody tr:nth-child(even) {
+			background: #fafafa;
+		}
+		tbody tr {
+			transition: background 0.25s ease, transform 0.15s ease;
+		}
+		tbody tr:hover {
+			background: #eef4ff;
+			transform: translateX(3px);
+		}
+		.symbol {
+			font-weight: 600;
+			color: #1d4ed8;
+		}
+		.pos {
+			color: #16a34a;
+		}
+		.neg {
+			color: #dc2626;
+		}
+		.sortable {
+			cursor: pointer;
+		}
+		.sortable:hover {
+			background: #e8ebf0;
+		}
+		td.num {
+			text-align: right;
+			font-variant-numeric: tabular-nums;
+		}
+		td:nth-child(1), th:nth-child(1) {
+			position: sticky;
+			left: 0;
+			z-index: 20;
+			background: #fff;
+		}
+		th:nth-child(11), td:nth-child(11) {
+			white-space: normal;
+			line-height: 1.35;
+		}
+		.table-wrap {
+			border: 1px solid #ddd;
+			border-radius: 8px;
+			/* 横スクロールを廃止 */
+			overflow-x: hidden;
+		}
+		table {
+			width: 100%;
+			table-layout: fixed;
+			border-collapse: collapse;
+			font-size: 0.82rem;
+		}
+		th, td {
+			padding: 8px 10px;
+			border-bottom: 1px solid #eee;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		/* Industry 列だけ折り返し表示 */
+		th:nth-child(11), td:nth-child(11) {
+			white-space: normal !important;
+			overflow: visible;
+			text-overflow: clip;
+			line-height: 1.35;
+		}
+		/* 列幅最適化（Industry を広めに） */
+		th:nth-child(11), td:nth-child(11) {
+			width: 380px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="card">
+		<h1 id="title">Nasdaq スクリーナー CSV ビューア（11項目対応）</h1>
+		<div class="toolbar">
+			<input id="csvFile" type="file" accept=".csv">
+			<input id="searchBox" class="search" type="search" placeholder="全項目フィルタ（日本語/英語対応）">
+			<label>為替(円/ドル): <input id="fxRate" type="number" value="150" min="1" step="0.1"></label>
+			<button id="langBtn" class="lang-btn">日本語 / English</button>
+		</div>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr id="headerRow">
+						<th class="sortable">Symbol</th>
+						<th class="sortable">Name</th>
+						<th class="sortable">Last Sale</th>
+						<th class="sortable">Net Change</th>
+						<th class="sortable">% Change</th>
+						<th class="sortable">Market Cap</th>
+						<th class="sortable">Country</th>
+						<th class="sortable">IPO Year</th>
+						<th class="sortable">Volume</th>
+						<th class="sortable">Sector</th>
+						<th class="sortable">Industry</th>
+					</tr>
+				</thead>
+				<tbody id="tbody"></tbody>
+			</table>
+		</div>
+	</div>
+	<script>
+		const fileInput = document.getElementById("csvFile");
+		const searchBox = document.getElementById("searchBox");
+		const fxRateInput = document.getElementById("fxRate");
+		const tbody = document.getElementById("tbody");
+		const headerRow = document.getElementById("headerRow");
+		const langBtn = document.getElementById("langBtn");
+		const title = document.getElementById("title");
+		let originalRows = []; // 生のCSV行（配列）
+		let currentSort = {
+			index: null,
+			asc: true
+		};
+		let isJapanese = true;
+		/* 日本語辞書（必要に応じて拡張可能） */
+		const JP_COUNTRY = {
+			"United States": "アメリカ",
+			"Canada": "カナダ",
+			"China": "中国",
+			"Japan": "日本",
+			"United Kingdom": "イギリス",
+			"Germany": "ドイツ",
+			"France": "フランス",
+			"Switzerland": "スイス",
+			"Netherlands": "オランダ",
+			"Australia": "オーストラリア",
+			"Bermuda": "バミューダ諸島",
+			"Argentina": "アルゼンチン",
+			"Bahamas": "バハマ",
+			"Belgium": "ベルギー",
+			"Brazil": "ブラジル",
+			"British Virgin Islands": "イギリス領ヴァージン諸島",
+			"Cambodia": "カンボジア",
+			"Cayman Islands": "ケイマン諸島",
+			"Chile": "チリ",
+			"Colombia": "コロンビア",
+			"Costa Rica": "コスタリカ",
+			"Curacao": "キュラソー",
+			"Cyprus": "キプロス",
+			"Denmark": "デンマーク",
+			"Finland": "フィンランド",
+			"Gibraltar": "ジブラルタル",
+			"Greece": "ギリシャ",
+			"Guernsey": "ガーンジー",
+			"Hong Kong": "香港",
+			"India": "インド",
+			"Indonesia": "インドネシア",
+			"Ireland": "アイルランド",
+			"Isle of Man": "マン島",
+			"Israel": "イスラエル",
+			"Italy": "イタリア",
+			"Jersey": "ジャージー島",
+			"Jordan": "ヨルダン",
+			"Kazakhstan": "カザフスタン",
+			"Luxembourg": "ルクセンブルク",
+			"Macau": "マカオ",
+			"Malaysia": "マレーシア",
+			"Marshall Islands": "マーシャル諸島",
+			"Mexico": "メキシコ",
+			"Monaco": "モナコ",
+			"New Zealand": "ニュージーランド",
+			"Norway": "ノルウェー",
+			"Panama": "パナマ",
+			"Peru": "ペルー",
+			"Philippines": "フィリピン",
+			"Puerto Rico": "プエルトリコ",
+			"Singapore": "シンガポール",
+			"South Africa": "南アフリカ",
+			"South Korea": "韓国",
+			"Spain": "スペイン",
+			"Sweden": "スウェーデン",
+			"Taiwan": "台湾",
+			"Turkey": "トルコ",
+			"U.S. Virgin Islands": "アメリカ領ヴァージン諸島",
+			"United Arab Emirates": "アラブ首長国連邦",
+			"Uruguay": "ウルグアイ"
+		};
+		const JP_SECTOR = {
+			"Technology": "テクノロジー",
+			"Health Care": "ヘルスケア",
+			"Healthcare": "ヘルスケア",
+			"Financials": "金融",
+			"Financial": "金融",
+			"Consumer Discretionary": "一般消費財・サービス",
+			"Consumer Staples": "生活必需品",
+			"Energy": "エネルギー",
+			"Industrials": "資本財",
+			"Materials": "素材",
+			"Real Estate": "不動産",
+			"Utilities": "公益事業",
+			"Communication Services": "通信サービス",
+			"Basic Materials": "素材（ベーシックマテリアル）",
+			"Finance": "金融サービス",
+			"Miscellaneous": "その他",
+			"Telecommunications": "通信"
+		};
+		const JP_INDUSTRY = {
+			"Accident &Health Insurance": "傷害・医療保険",
+			"Advertising": "広告",
+			"Aerospace": "航空宇宙",
+			"Agricultural Chemicals": "農業用化学品",
+			"Air Freight/Delivery Services": "航空貨物・配送サービス",
+			"Aluminum": "アルミニウム",
+			"Apparel": "アパレル",
+			"Auto & Home Supply Stores": "自動車・ホーム用品店",
+			"Auto Manufacturing": "自動車製造",
+			"Auto Parts:O.E.M.": "自動車部品（OEM）",
+			"Automotive Aftermarket": "自動車アフターマーケット",
+			"Beverages (Production/Distribution)": "飲料（製造・流通）",
+			"Biotechnology: Biological Products (No Diagnostic Substances)": "バイオ：生物製品（診断薬除く）",
+			"Biotechnology: Commercial Physical & Biological Resarch": "バイオ：物理・生物研究",
+			"Biotechnology: Electromedical & Electrotherapeutic Apparatus": "バイオ：電気医療・電気治療装置",
+			"Biotechnology: In Vitro & In Vivo Diagnostic Substances": "バイオ：体外・体内診断薬",
+			"Biotechnology: Laboratory Analytical Instruments": "バイオ：分析機器",
+			"Biotechnology: Pharmaceutical Preparations": "バイオ：医薬品製剤",
+			"Blank Checks": "ブランクチェック企業",
+			"Books": "書籍",
+			"Broadcasting": "放送",
+			"Building Materials": "建材",
+			"Building operators": "建物運営",
+			"Building Products": "建築製品",
+			"Business Services": "ビジネスサービス",
+			"Cable & Other Pay Television Services": "ケーブル・有料テレビ",
+			"Catalog/Specialty Distribution": "カタログ・専門流通",
+			"Clothing/Shoe/Accessory Stores": "衣料・靴・アクセサリー店",
+			"Coal Mining": "石炭採掘",
+			"Commercial Banks": "商業銀行",
+			"Computer Communications Equipment": "通信機器",
+			"Computer Manufacturing": "コンピュータ製造",
+			"Computer peripheral equipment": "コンピュータ周辺機器",
+			"Computer Software: Prepackaged Software": "ソフトウェア：パッケージ",
+			"Computer Software: Programming Data Processing": "ソフトウェア：プログラミング・データ処理",
+			"Construction/Ag Equipment/Trucks": "建設・農業機械・トラック",
+			"Consumer Electronics/Appliances": "家電・電子機器",
+			"Consumer Electronics/Video Chains": "家電・映像チェーン",
+			"Consumer Specialties": "消費者向け専門品",
+			"Containers/Packaging": "容器・包装",
+			"Department/Specialty Retail Stores": "百貨店・専門店",
+			"Diversified Commercial Services": "多角化商業サービス",
+			"Diversified Electronic Products": "多角化電子製品",
+			"Diversified Financial Services": "多角化金融サービス",
+			"Durable Goods": "耐久消費財",
+			"EDP Services": "EDPサービス",
+			"Electric Utilities: Central": "電力会社（中央）",
+			"Electrical Products": "電気製品",
+			"Electronic Components": "電子部品",
+			"Electronics Distribution": "電子機器流通",
+			"Engineering & Construction": "エンジニアリング・建設",
+			"Environmental Services": "環境サービス",
+			"Farming/Seeds/Milling": "農業・種子・製粉",
+			"Finance Companies": "金融会社",
+			"Finance/Investors Services": "投資家向け金融サービス",
+			"Finance: Consumer Services": "金融：消費者サービス",
+			"Fluid Controls": "流体制御",
+			"Food Chains": "食品チェーン",
+			"Food Distributors": "食品流通",
+			"Forest Products": "森林製品",
+			"Garments and Clothing": "衣料品",
+			"General Bldg Contractors - Nonresidential Bldgs": "建設業（非住宅）",
+			"Home Furnishings": "家庭用品",
+			"Homebuilding": "住宅建設",
+			"Hospital/Nursing Management": "病院・介護運営",
+			"Hotels/Resorts": "ホテル・リゾート",
+			"Industrial Machinery/Components": "産業機械・部品",
+			"Industrial Specialties": "産業専門品",
+			"Integrated Freight & Logistics": "統合物流",
+			"Integrated oil Companies": "統合石油企業",
+			"Investment Bankers/Brokers/Service": "投資銀行・ブローカー",
+			"Investment Managers": "投資運用",
+			"Life Insurance": "生命保険",
+			"Major Banks": "大手銀行",
+			"Major Chemicals": "大手化学",
+			"Managed Health Care": "管理医療",
+			"Marine Transportation": "海運",
+			"Meat/Poultry/Fish": "食肉・家禽・魚介",
+			"Medical Electronics": "医療電子機器",
+			"Medical Specialities": "医療専門品",
+			"Medical/Dental Instruments": "医療・歯科器具",
+			"Medical/Nursing Services": "医療・介護サービス",
+			"Medicinal Chemicals and Botanical Products": "医薬化学・植物製品",
+			"Metal Fabrications": "金属加工",
+			"Metal Mining": "金属採掘",
+			"Military/Government/Technical": "軍事・政府・技術",
+			"Mining & Quarrying of Nonmetallic Minerals (No Fuels)": "非金属鉱物採掘（燃料除く）",
+			"Misc Corporate Leasing Services": "企業向けリース",
+			"Misc Health and Biotechnology Services": "医療・バイオサービス",
+			"Miscellaneous": "その他",
+			"Miscellaneous manufacturing industries": "その他製造業",
+			"Motor Vehicles": "自動車",
+			"Movies/Entertainment": "映画・エンタメ",
+			"Multi-Sector Companies": "多部門企業",
+			"Natural Gas Distribution": "天然ガス供給",
+			"Newspapers/Magazines": "新聞・雑誌",
+			"Office Equipment/Supplies/Services": "オフィス用品・サービス",
+			"Oil & Gas Production": "石油・ガス生産",
+			"Oil and Gas Field Machinery": "油田機械",
+			"Oil Refining/Marketing": "石油精製・販売",
+			"Oil/Gas Transmission": "石油・ガス輸送",
+			"Oilfield Services/Equipment": "油田サービス・装置",
+			"Ophthalmic Goods": "眼科用品",
+			"Ordnance And Accessories": "兵器・付属品",
+			"Other Consumer Services": "その他消費者サービス",
+			"Other Metals and Minerals": "その他金属・鉱物",
+			"Other Pharmaceuticals": "その他医薬品",
+			"Other Specialty Stores": "その他専門店",
+			"Other Transportation": "その他輸送",
+			"Package Goods/Cosmetics": "日用品・化粧品",
+			"Packaged Foods": "加工食品",
+			"Paints/Coatings": "塗料・コーティング",
+			"Paper": "紙製品",
+			"Pharmaceuticals and Biotechnology": "医薬品・バイオ",
+			"Plastic Products": "プラスチック製品",
+			"Pollution Control Equipment": "公害防止装置",
+			"Power Generation": "発電",
+			"Precious Metals": "貴金属",
+			"Precision Instruments": "精密機器",
+			"Professional and commerical equipment": "業務用機器",
+			"Professional Services": "専門サービス",
+			"Property-Casualty Insurers": "損害保険",
+			"Publishing": "出版",
+			"Radio And Television Broadcasting And Communications Equipment": "放送・通信機器",
+			"Railroads": "鉄道",
+			"Real Estate": "不動産",
+			"Real Estate Investment Trusts": "REIT（不動産投資信託）",
+			"Recreational Games/Products/Toys": "玩具・娯楽用品",
+			"Rental/Leasing Companies": "レンタル・リース",
+			"Restaurants": "レストラン",
+			"RETAIL: Building Materials": "小売：建材",
+			"Retail: Computer Software & Peripheral Equipment": "小売：ソフト・周辺機器",
+			"Retail-Auto Dealers and Gas Stations": "小売：自動車・ガソリン",
+			"Retail-Drug Stores and Proprietary Stores": "小売：ドラッグストア",
+			"Savings Institutions": "貯蓄機関",
+			"Services-Misc. Amusement & Recreation": "娯楽・レクリエーション",
+			"Shoe Manufacturing": "靴製造",
+			"Specialty Chemicals": "特殊化学品",
+			"Specialty Foods": "特殊食品",
+			"Specialty Insurers": "専門保険",
+			"Steel/Iron Ore": "鉄鋼・鉄鉱石",
+			"Telecommunications Equipment": "通信機器",
+			"Textiles": "繊維",
+			"Tobacco": "たばこ",
+			"Tools/Hardware": "工具・金物",
+			"Transportation Services": "輸送サービス",
+			"Trucking Freight/Courier Services": "トラック輸送・宅配",
+			"Trusts Except Educational Religious and Charitable": "一般信託",
+			"Water Sewer Pipeline Comm & Power Line Construction": "水道・配管・電力線工事",
+			"Water Supply": "水道供給",
+			/* fallback */
+			"Miscellaneous": "その他",
+			"Banks": "銀行",
+			"Semiconductors": "半導体",
+			"Wholesale Distributors": "卸売業者"
+		};
+		/* CSV パーサ */
+		function parseCSV(text) {
+			const rows = [];
+			let row = [];
+			let cur = "";
+			let inQuotes = false;
+			for (let i = 0; i < text.length; i++) {
+				const c = text[i];
+				if (c === '"') {
+					if (inQuotes && text[i + 1] === '"') {
+						cur += '"';
+						i++;
+					} else {
+						inQuotes = !inQuotes;
+					}
+				} else if (c === ',' && !inQuotes) {
+					row.push(cur);
+					cur = "";
+				} else if ((c === '\n' || c === '\r') && !inQuotes) {
+					if (cur !== "" || row.length > 0) {
+						row.push(cur);
+						rows.push(row);
+						row = [];
+						cur = "";
+					}
+				} else {
+					cur += c;
+				}
+			}
+			if (cur !== "" || row.length > 0) {
+				row.push(cur);
+				rows.push(row);
+			}
+			return rows;
+		}
+		/* Market Cap 円表記 */
+		function formatMarketCapJPY(v, fx) {
+			const num = parseFloat(v.replace(/[$,]/g, ""));
+			if (isNaN(num)) return v;
+			const yen = num * fx;
+			if (yen >= 1e12) return (yen / 1e12).toFixed(2) + "兆円";
+			if (yen >= 1e8) return (yen / 1e8).toFixed(2) + "億円";
+			return yen.toLocaleString() + "円";
+		}
+		/* Market Cap ドル表記（そのまま） */
+		function formatMarketCapUSD(v) {
+			return v;
+		}
+		fileInput.addEventListener("change", () => {
+			const file = fileInput.files[0];
+			if (!file) return;
+			const reader = new FileReader();
+			reader.onload = e => {
+				const rows = parseCSV(e.target.result);
+				renderTable(rows);
+			};
+			reader.readAsText(file);
+		});
+		searchBox.addEventListener("input", () => filterTable());
+		fxRateInput.addEventListener("input", () => fillBody(currentViewRows()));
+		/* ソート */
+		headerRow.querySelectorAll("th").forEach((th, index) => {
+			th.addEventListener("click", () => sortByColumn(index));
+		});
+
+		function sortByColumn(index) {
+			if (currentSort.index === index) {
+				currentSort.asc = !currentSort.asc;
+			} else {
+				currentSort.index = index;
+				currentSort.asc = true;
+			}
+			const rows = [...currentViewRows()];
+			rows.sort((a, b) => {
+				const va = a[index] ?? "";
+				const vb = b[index] ?? "";
+				const na = parseFloat(String(va).replace(/[$,%円,]/g, ""));
+				const nb = parseFloat(String(vb).replace(/[$,%円,]/g, ""));
+				let cmp;
+				if (!isNaN(na) && !isNaN(nb)) cmp = na - nb;
+				else cmp = String(va).localeCompare(String(vb));
+				return currentSort.asc ? cmp : -cmp;
+			});
+			fillBody(rows);
+		}
+		/* 生データを保持しつつ、ビュー用配列を生成 */
+		function renderTable(rows) {
+			const data = rows.slice(1);
+			originalRows = data.map(r => [
+				r[0] || "", // Symbol
+				r[1] || "", // Name
+				r[2] || "", // Last Sale
+				r[3] || "", // Net Change
+				r[4] || "", // % Change
+				r[5] || "", // Market Cap
+				r[6] || "", // Country
+				r[7] || "", // IPO Year
+				r[8] || "", // Volume
+				r[9] || "", // Sector
+				r[10] || "" // Industry
+			]);
+			currentSort = {
+				index: null,
+				asc: true
+			};
+			fillBody(currentViewRows());
+			///	document.querySelectorAll('#tbody tr').forEach(row => {
+			///	  const symbolCell = row.querySelector('.symbol');
+			///	  if (!symbolCell) return;
+			///
+			///	  const symbol = symbolCell.textContent.trim();
+			///	  const url = `https://www.msn.com/ja-jp/money/search?q=${encodeURIComponent(symbol)}`;
+			///
+			///	  symbolCell.innerHTML = `<a href="${url}" target="_blank" rel="noopener noreferrer">${symbol}</a>`;
+			///	});
+		}
+		/* 現在のモード（JP/EN）に応じた表示用配列を返す */
+		function currentViewRows() {
+			const fx = parseFloat(fxRateInput.value) || 150;
+			return originalRows.map(r => {
+				const out = [...r];
+				// Country / Sector / Industry 日本語化
+				if (isJapanese) {
+					out[6] = JP_COUNTRY[out[6]] || out[6];
+					out[9] = JP_SECTOR[out[9]] || out[9];
+					out[10] = JP_INDUSTRY[out[10]] || out[10];
+				}
+				// Last Sale / Market Cap は fillBody で変換するのでここでは生のまま
+				return out;
+			});
+		}
+		/* テーブル描画 */
+		function fillBody(rows) {
+			const fx = parseFloat(fxRateInput.value) || 150;
+			tbody.innerHTML = "";
+			rows.forEach(r => {
+				const tr = document.createElement("tr");
+				r.forEach((v, i) => {
+					const td = document.createElement("td");
+					// Symbol
+					if (i === 0) td.classList.add("symbol");
+					// 数値系列
+					if ([2, 3, 4, 5, 8].includes(i)) td.classList.add("num");
+					// Net Change / % Change 色付け
+					if (i === 3 || i === 4) {
+						const num = parseFloat(String(v).replace(/[$,%円,]/g, ""));
+						if (!isNaN(num)) td.classList.add(num >= 0 ? "pos" : "neg");
+					}
+					// Last Sale
+					if (i === 2) {
+						const num = parseFloat(String(v).replace(/[$,]/g, ""));
+						if (!isNaN(num) && isJapanese) {
+							td.textContent = Math.round(num * fx).toLocaleString() + "円";
+						} else {
+							td.textContent = v;
+						}
+					}
+					// Market Cap
+					else if (i === 5) {
+						td.textContent = isJapanese ? formatMarketCapJPY(v, fx) : formatMarketCapUSD(v);
+					}
+					// その他
+					else {
+						td.textContent = v;
+					}
+					tr.appendChild(td);
+				});
+				tbody.appendChild(tr);
+			});
+		}
+		/* フィルタ：Symbol / Name / Sector / Industry */
+		function filterTable() {
+			const q = searchBox.value.toLowerCase();
+			const base = currentViewRows(); // JP/EN 切替後の表示用データ
+			if (!q) {
+				fillBody(base);
+				return;
+			}
+			const filtered = base.filter(row => row.some(col => (col || "").toLowerCase().includes(q)));
+			fillBody(filtered);
+		}
+		/* 日本語 / 英語 切替 */
+		langBtn.addEventListener("click", () => {
+			isJapanese = !isJapanese;
+			const jp = ["シンボル", "社名", "株価", "前日比", "変動率", "時価総額", "国", "IPO年", "出来高", "セクター", "業種"];
+			const en = ["Symbol", "Name", "Last Sale", "Net Change", "% Change", "Market Cap", "Country", "IPO Year", "Volume", "Sector", "Industry"];
+			const labels = isJapanese ? jp : en;
+			headerRow.querySelectorAll("th").forEach((th, i) => {
+				th.textContent = labels[i];
+				th.classList.add("sortable");
+			});
+			title.textContent = isJapanese ? "Nasdaq スクリーナー CSV ビューア（11項目対応）" : "Nasdaq Screener CSV Viewer (11 Columns)";
+			searchBox.placeholder = isJapanese ? "Symbol / Name / Sector / Industry で検索" : "Search Symbol / Name / Sector / Industry";
+			fillBody(currentViewRows());
+		});
+	</script>
+</body>
+
+</html>

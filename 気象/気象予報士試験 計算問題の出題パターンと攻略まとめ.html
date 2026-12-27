@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気象予報士試験 計算問題の出題パターンと攻略まとめ</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin: 20px 0 10px 0;
+    }
+
+    ul {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .formula {
+      display: inline-block;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .point-box {
+      background-color: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 16px;
+    }
+
+    .point-box strong {
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>気象予報士試験 計算問題の出題パターンと攻略</h1>
+      <p>学科試験（一般知識）で出題される代表的な計算問題と、関数電卓なしで解くための実践テクニック</p>
+    </header>
+
+    <!-- セクション1：海面更正 -->
+    <section class="card">
+      <h2>1. 海面更正（海面補正）の計算問題 <span class="badge">出題あり</span></h2>
+      <p>実務の厳密な測高公式は関数電卓なしでは解けないため、試験では<strong>近似式や静水圧平衡の式</strong>を使ったシンプルな計算問題として出題されます。</p>
+
+      <h3>よく出題される3つのパターン</h3>
+      <ul>
+        <li>
+          <strong>近似式を用いた海面気圧の算出</strong><br>
+          「標高が100m増すごとに気圧が約12hPa下がる」といった簡易ルールや、問題文で与えられた換算式を用いて、現地気圧と標高から海面気圧を求めます。
+        </li>
+        <li>
+          <strong>静水圧平衡の式の応用</strong><br>
+          観測地点から海面までの「仮想気柱」の平均密度 &rho;（または気温 T と状態方程式 <span class="formula">p = &rho; R T</span>）を使い、<span class="formula">&Delta;p = -&rho; g &Delta;z</span> から増加する気圧分（&Delta;p）を計算して現地気圧に足します。
+        </li>
+        <li>
+          <strong>定性的・半定量的な正誤判定</strong><br>
+          「標高が高い地点と低い地点」「気温が高い場合と低い場合」で、どちらの更正量（海面気圧 &minus; 現地気圧）が大きくなるかを数値例を使って判断します。
+        </li>
+      </ul>
+
+      <div class="point-box">
+        <strong>海面更正の重要ポイント：</strong><br>
+        &bull; <strong>単位の換算：</strong> <span class="formula">&Delta;p = &rho; g &Delta;z</span> の計算結果は <strong>Pa</strong> で出るため、最後に <strong>100で割って hPa に直す</strong>ことを忘れないこと。<br>
+        &bull; <strong>仮想気柱の気温減率：</strong> 地中の仮想気柱の気温減率には <strong>0.5&deg;C / 100m</strong> が使われます。
+      </div>
+    </section>
+
+    <!-- セクション2：その他の頻出分野 -->
+    <section class="card">
+      <h2>2. その他の頻出計算パターン（毎回2〜4問出題）</h2>
+      <p>四則演算と簡単な比例計算で解けるレベルの問題が各分野から出題されます。</p>
+
+      <h3>① 大気の熱力学・状態方程式 <span class="badge">最頻出</span></h3>
+      <ul>
+        <li><strong>乾燥空気の密度・気圧の算出：</strong> 状態方程式 <span class="formula">p = &rho; R T</span>（乾燥空気の気体定数 R &approx; 287 J/(kg&middot;K)）から密度 &rho; などを求めます。</li>
+        <li><strong>空気塊の上昇と雲底高度・フェーン現象：</strong> 乾燥断熱減率（1.0&deg;C/100m）、湿潤断熱減率（約0.5&deg;C/100m）、露点温度減率（約0.2&deg;C/100m）を使い、持ち上げ凝結高度や山越え後の気温を計算します。</li>
+        <li><strong>比湿・混合比・相対湿度：</strong> 飽和水蒸気圧と水蒸気圧の比率から相対湿度を求めたり、空気塊が混合した後の水蒸気量を計算します。</li>
+      </ul>
+
+      <h3>② 大気の力学（風の計算）</h3>
+      <ul>
+        <li><strong>地衡風・傾度風の風速：</strong> 気圧傾度力とコリオリ力（または遠心力）のつり合いの式から、等圧線の間隔や気圧差をもとに風速を求めます。</li>
+        <li><strong>温度風（風の鉛直シア）：</strong> 水平方向の温度傾度から、高度が上がったときの風向・風速の変化量を計算します。</li>
+      </ul>
+
+      <h3>③ 放射・エネルギー収支</h3>
+      <ul>
+        <li><strong>黒体放射（シュテファン・ボルツマンの法則）：</strong> 放射エネルギーが絶対温度の4乗（<span class="formula">T<sup>4</sup></span>）に比例することを使い、「温度が2倍になると放射量は16倍になる」といった比率を計算します。</li>
+        <li><strong>地球の放射平衡温度（アルベド）：</strong> 太陽放射の入射量と反射率（アルベド）、地球放射のバランスからエネルギー収支を求めます。</li>
+      </ul>
+
+      <h3>④ 降水過程・気象観測</h3>
+      <ul>
+        <li><strong>雨滴の落下速度と成長：</strong> 雨滴の半径と終端速度の関係や、雲粒が併合して成長する時間の目安を比例計算で求めます。</li>
+        <li><strong>気象レーダー・ドップラー効果：</strong> 電波の往復時間から雨雲までの距離を求めたり、周波数のズレから降水粒子の移動速度を計算します。</li>
+      </ul>
+    </section>
+
+    <!-- セクション3：共通攻略法 -->
+    <section class="card">
+      <h2>3. 共通する計算攻略のコツ</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>テクニック</th>
+            <th>具体的なやり方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>有効数字2桁で概算する</strong></td>
+            <td>5肢択一（マークシート）のため、<strong>287 &rarr; 290</strong>、<strong>9.8 &rarr; 10</strong>、<strong>273.15 &rarr; 273</strong> のように丸めて計算しても正解を十分に絞り込めます。</td>
+          </tr>
+          <tr>
+            <td><strong>単位の桁を最初に揃える</strong></td>
+            <td><strong>hPa &rarr; Pa（&times;100）</strong>、<strong>km &rarr; m（&times;1000）</strong>、<strong>&deg;C &rarr; K（+273）</strong> の変換を式に代入する前に済ませるとケアレスミスを防げます。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本製鉄・USスチール 財務・業績・リスク分析レポート</title>
+<style>
+  :root {
+    --primary: #0f2c59;
+    --secondary: #1e56a0;
+    --accent: #d9534f;
+    --bg: #f4f7f9;
+    --card-bg: #ffffff;
+    --text: #333333;
+    --muted: #666666;
+    --border: #e0e6ed;
+  }
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  header h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.8rem;
+  }
+  header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+  }
+  .section {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+  h2 {
+    color: var(--primary);
+    border-left: 5px solid var(--secondary);
+    padding-left: 12px;
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  h3 {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+  th, td {
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background-color: #eef3f8;
+    color: var(--primary);
+    font-weight: bold;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+  .badge-neg { background-color: #fdecea; color: #c9302c; }
+  .badge-sta { background-color: #e8f5e9; color: #2e7d32; }
+  .badge-up  { background-color: #e3f2fd; color: #1565c0; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .box {
+    background: #f9fbfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .box.risk {
+    background: #fffafa;
+    border-color: #f5c6cb;
+  }
+  .box.focus {
+    background: #f4f9ff;
+    border-color: #b8daff;
+  }
+  ul {
+    padding-left: 20px;
+    margin: 8px 0 0 0;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+  .highlight {
+    font-weight: bold;
+    color: var(--primary);
+  }
+  .note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 30px;
+  }
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>日本製鉄・USスチール 統合後の業績・格付け・リスク分析</h1>
+    <p>買収後の収益急回復の要因と、2030年度に向けた財務健全化・格付け維持の分岐点</p>
+  </header>
+
+  <!-- 1. 格付け状況 -->
+  <div class="section">
+    <h2>1. 主要格付機関による評価一覧（2026年時点）</h2>
+    <p>巨額の買収資金（約2兆円）と2028年までの追加投資義務（約110億ドル）を背景に、海外格付機関（S&amp;P・ムーディーズ）は国内機関（R&amp;I・JCR）よりも2〜3ノッチ厳しい評価を下しています。一方、USスチール単体は親会社支援が評価され格上げとなりました。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>対象企業</th>
+          <th>格付機関</th>
+          <th>長期格付け</th>
+          <th>見通し</th>
+          <th>評価の背景・ポイント</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><strong>日本製鉄</strong></td>
+          <td><strong>S&amp;P</strong>（海外）</td>
+          <td><strong>BBB</strong></td>
+          <td><span class="badge badge-neg">ネガティブ</span></td>
+          <td>2025年7月に1段階格下げ。投資負担によるFCF赤字と負債倍率の高止まりを警戒。</td>
+        </tr>
+        <tr>
+          <td><strong>ムーディーズ</strong>（海外）</td>
+          <td><strong>Baa2</strong></td>
+          <td><span class="badge badge-sta">安定的</span></td>
+          <td>S&amp;Pと同水準ながら、邦銀団の強固な支援や事業基盤を評価し「安定的」を維持。</td>
+        </tr>
+        <tr>
+          <td><strong>R&amp;I</strong>（国内）</td>
+          <td><strong>A+</strong></td>
+          <td><span class="badge badge-sta">安定的</span></td>
+          <td>劣後ローン等の資本性調達と海外収益の拡大を評価し、A格上位を維持。</td>
+        </tr>
+        <tr>
+          <td><strong>JCR</strong>（国内）</td>
+          <td><strong>AA</strong></td>
+          <td><span class="badge badge-sta">安定的</span></td>
+          <td>国内トップの競争力と財務規律を評価し、高い信用力を維持。</td>
+        </tr>
+        <tr>
+          <td><strong>USスチール</strong></td>
+          <td><strong>S&amp;P</strong>（海外）</td>
+          <td><strong>BB+</strong></td>
+          <td><span class="badge badge-up">格上げ済</span></td>
+          <td>買収前の「BB-」から2段階格上げ。社債借り換え時の調達コストが大幅に改善。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2. 利益改善の中身 -->
+  <div class="section">
+    <h2>2. USスチール利益急回復の中身（約2,400億円の増益要因）</h2>
+    <p>USスチール（スロバキア子会社含む）の実力事業利益は、2025年度の<strong>56億円の赤字</strong>から、2026年度には<strong>2,300億円以上の黒字</strong>へと急拡大する見通しです。改善の中身は「自力効果」と「外部の追い風」がほぼ半分ずつを占めています。</p>
+    <div class="grid-2">
+      <div class="box">
+        <h3>① 自力の改善効果（約1,300億円）</h3>
+        <ul>
+          <li><span class="highlight">最新鋭電炉の稼働安定化：</span>「ビッグ・リバー2」の立ち上げが軌道に乗り、年240〜250万トン規模で安定稼働を開始。</li>
+          <li><span class="highlight">技術移転と現場改善：</span>日本製鉄から約100名（約8割が技術者）を派遣。260項目の改善策を実行し、コスト削減と歩留まり・品質向上を加速。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>② 外部環境の追い風（約1,200億円）</h3>
+        <ul>
+          <li><span class="highlight">高関税政策による輸入抑制：</span>米国の鉄鋼追加関税（50%引き上げ）により、安価な海外鋼材の流入が減少。</li>
+          <li><span class="highlight">米国鋼材市況の高値推移：</span>AIデータセンター建設やインフラ投資などの堅調な内需を背景に、鋼材価格が会社想定を上回る水準で推移。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 今後の注目点とリスク -->
+  <div class="section">
+    <h2>3. 今後の注目点と主要リスク</h2>
+    <div class="grid-2">
+      <div class="box focus">
+        <h3>今後の注目点（格上げ・評価向上の鍵）</h3>
+        <ul>
+          <li><span class="highlight">有利子負債対EBITDA倍率「3.5倍未満」の達成：</span>買収後に4.0倍へ悪化した同指標を、中期目標（2030年度までに3.5倍未満）へ着実に引き下げられるか（S&amp;Pの見通し改善の分岐点）。</li>
+          <li><span class="highlight">成長投資の着実な実行：</span>米国への総額110億ドル投資（DRI設備新設、大型電炉新設、高炉改修）による収益基盤のさらなる強化。</li>
+          <li><span class="highlight">バランスシートのスリム化：</span>年間1,000億円超の政策保有株式・ノンコア資産の売却進捗と、転換社債（6,000億円）の株式転換による自己資本拡充。</li>
+        </ul>
+      </div>
+      <div class="box risk">
+        <h3>警戒すべき主要リスク</h3>
+        <ul>
+          <li><span class="highlight">巨額投資によるFCF（フリーキャッシュフロー）赤字：</span>2028年までの大型投資期間中は年間2,000〜3,000億円規模のFCF赤字が続く見通しで、負債圧縮のペースが鈍化する懸念。</li>
+          <li><span class="highlight">米国鋼材市況の軟化リスク：</span>増益の約半分が関税と市況の追い風に依存しているため、米国の景気後退や通商政策の変更で価格が下落した際の収益耐性。</li>
+          <li><span class="highlight">有利子負債・金利負担と国内不振：</span>約5.4兆円規模の有利子負債に伴う利払い負担の増加や、中国の過剰生産・輸出圧力による国内・アジア事業の収益悪化。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">※本レポートは2026年時点の決算発表および格付機関の公表資料をもとに整理したものです。</p>
+  </div>
+
+  <footer>
+    日本製鉄・USスチール 企業分析サマリー
+  </footer>
+</div>
+
+</body>
+</html>
