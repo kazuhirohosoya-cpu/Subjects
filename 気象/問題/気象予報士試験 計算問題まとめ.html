@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気象予報士試験 計算問題まとめ｜学習用チートシート</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- MathJax (数式表示用) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            skydeep: '#0c4a6e',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 印刷用スタイル */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .accordion-content {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+        padding-top: 1rem !important;
+      }
+      .accordion-icon {
+        display: none !important;
+      }
+    }
+
+    /* スムーズなスクロール */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* アコーディオンのアニメーション */
+    .accordion-content {
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-white to-blue-50 text-slate-800 font-sans antialiased min-h-screen">
+
+  <!-- ヘッダー -->
+  <header class="bg-gradient-to-r from-sky-700 via-sky-600 to-blue-600 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-sky-50 text-xs font-semibold tracking-wide backdrop-blur-sm mb-3">
+            <!-- 雲と太陽のアイコン (Inline SVG) -->
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+            </svg>
+            学習用チートシート
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">気象予報士試験 計算問題まとめ</h1>
+          <p class="mt-2 text-sky-100 text-sm sm:text-base max-w-2xl">
+            公式の意味・単位の整合性・比例感覚を押さえる学習ガイド。学科（一般・専門）から実技の換算まで1ページで総整理。
+          </p>
+        </div>
+        <div class="no-print flex flex-wrap gap-2">
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-sky-700 hover:bg-sky-50 font-semibold text-sm shadow-sm transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            印刷 / PDF保存
+          </button>
+        </div>
+      </div>
+
+      <!-- クイックナビゲーション -->
+      <nav class="no-print mt-6 flex flex-wrap gap-2 text-xs sm:text-sm">
+        <a href="#themes" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition font-medium">頻出テーマ一覧</a>
+        <a href="#gakka" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition font-medium">学科（一般知識）</a>
+        <a href="#jitsugi" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition font-medium">実技試験</a>
+        <a href="#examples" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition font-medium">例題と解説</a>
+        <a href="#tips" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition font-medium">優先順位とコツ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- 1. 頻出の計算テーマ一覧（テーブル） -->
+    <section id="themes" class="print-card bg-white rounded-2xl shadow-sm border border-sky-100 overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 bg-sky-50/70 border-b border-sky-100 flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-sm">1</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">頻出の計算テーマ一覧</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 text-xs sm:text-sm uppercase tracking-wider border-b border-slate-200">
+              <th class="px-5 py-3.5 font-semibold w-1/4">分野</th>
+              <th class="px-5 py-3.5 font-semibold w-2/5">代表的なテーマ</th>
+              <th class="px-5 py-3.5 font-semibold w-1/3">よく使う関係・考え方</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-sm sm:text-base">
+            <tr class="hover:bg-sky-50/40 transition">
+              <td class="px-5 py-4 font-semibold text-sky-900">熱力学・水分</td>
+              <td class="px-5 py-4 text-slate-700">温位・相当温位、露点・湿数、飽和水蒸気圧</td>
+              <td class="px-5 py-4 text-slate-700">乾燥断熱減率（約 $10\text{ K/km}$ ）、持ち上げ凝結高度の目安</td>
+            </tr>
+            <tr class="hover:bg-sky-50/40 transition">
+              <td class="px-5 py-4 font-semibold text-sky-900">力学</td>
+              <td class="px-5 py-4 text-slate-700">静力学平衡、高度換算、地衡風・温度風</td>
+              <td class="px-5 py-4 text-slate-700">$\Delta p \approx -\rho g \Delta z$ 、気圧傾度力とコリオリ力の釣り合い</td>
+            </tr>
+            <tr class="hover:bg-sky-50/40 transition">
+              <td class="px-5 py-4 font-semibold text-sky-900">放射・エネルギー</td>
+              <td class="px-5 py-4 text-slate-700">放射平衡、ステファン・ボルツマン則、アルベド</td>
+              <td class="px-5 py-4 text-slate-700">$F = \sigma T^4$ 、入射量と射出量のバランス</td>
+            </tr>
+            <tr class="hover:bg-sky-50/40 transition">
+              <td class="px-5 py-4 font-semibold text-sky-900">統計・予報評価</td>
+              <td class="px-5 py-4 text-slate-700">スコア、相関係数、移動平均・偏差</td>
+              <td class="px-5 py-4 text-slate-700">適中率・見逃し率などの定義の正確な適用</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 学科試験（一般知識） & 実技試験（2カラムグリッド） -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+
+      <!-- 学科試験（一般知識） -->
+      <section id="gakka" class="print-card bg-white rounded-2xl shadow-sm border border-sky-100 flex flex-col">
+        <div class="px-5 sm:px-6 py-4 bg-sky-50/70 border-b border-sky-100 flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-sm">2</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">学科試験（一般知識）の頻出計算</h2>
+        </div>
+        <div class="p-5 sm:p-6 space-y-5 flex-1">
+          <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            電卓は使えないため、複雑な数値計算よりも<strong>公式の理解・文字式の変形・比例や反比例の比率計算</strong>が中心になります。
+          </p>
+
+          <div class="space-y-4 text-sm sm:text-base">
+            <div>
+              <h3 class="font-bold text-sky-800 flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                大気の熱力学（最頻出）
+              </h3>
+              <ul class="list-disc list-inside space-y-1 text-slate-700 pl-2">
+                <li><strong>断熱減率と気温・高度：</strong>フェーン現象や持ち上げ凝結高度（LCL）の算出（乾燥断熱減率 約 $1^\circ\text{C}/100\text{ m}$ ）</li>
+                <li><strong>気体の状態方程式・静水圧平衡：</strong>空気密度の比較、層厚・海面更正気圧の計算</li>
+                <li><strong>水蒸気・湿度：</strong>飽和水蒸気圧、混合比、相対湿度、露点温度の関係</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-sky-800 flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                大気の力学
+              </h3>
+              <ul class="list-disc list-inside space-y-1 text-slate-700 pl-2">
+                <li><strong>地衡風・傾度風：</strong>等圧線の間隔や緯度（ $f$ ）が変わったときの風速変化（比例・反比例）</li>
+                <li><strong>渦度：</strong>相対渦度・絶対渦度保存則、発散・収束と渦度の符号関係</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-sky-800 flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                放射・降水過程
+              </h3>
+              <ul class="list-disc list-inside space-y-1 text-slate-700 pl-2">
+                <li><strong>放射平衡温度：</strong>ステファン・ボルツマン則やアルベドを用いた放射収支</li>
+                <li><strong>雨粒の落下速度・成長：</strong>終端速度の比較など</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 補足・微修正ポイント -->
+          <div class="mt-auto pt-4">
+            <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-4">
+              <h4 class="text-xs font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                補足・微修正ポイント
+              </h4>
+              <ul class="text-xs sm:text-sm text-amber-900 space-y-1.5 list-disc list-inside">
+                <li><strong>湿潤断熱減率の幅：</strong>一律 $0.5^\circ\text{C}/100\text{ m}$ ではなく、気温・高度で変わるため<strong>約 $0.3\text{〜}0.7^\circ\text{C}/100\text{ m}$ 程度</strong>と幅を持って理解しておく。</li>
+                <li><strong>学科専門の計算も重要：</strong>レーダー・衛星の分解能、ドップラー速度、予報精度評価（スレットスコア・適中率など）も押さえる。</li>
+                <li><strong>渦度の扱い：</strong>厳密な計算より、<strong>発散・収束と符号関係の定性・半定量問題</strong>が中心。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 実技試験 -->
+      <section id="jitsugi" class="print-card bg-white rounded-2xl shadow-sm border border-sky-100 flex flex-col">
+        <div class="px-5 sm:px-6 py-4 bg-sky-50/70 border-b border-sky-100 flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm">3</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">実技試験の頻出計算</h2>
+        </div>
+        <div class="p-5 sm:p-6 space-y-5 flex-1">
+          <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            専門的な数式よりも、<strong>図表からの正確な読み取りと単位換算（ノット・海里・km・m/s）</strong>が合否を分けるカギになります。
+          </p>
+
+          <div class="space-y-4 text-sm sm:text-base">
+            <div>
+              <h3 class="font-bold text-blue-800 flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                移動速度・距離・通過時刻
+              </h3>
+              <p class="text-slate-700 mb-2">台風・低気圧・前線・エコーの移動速度や通過時刻の逆算。</p>
+              <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm bg-blue-50/70 p-3 rounded-xl border border-blue-100 text-blue-900 font-medium">
+                <div>1海里 $\fallingdotseq$ 1.852 km</div>
+                <div>1ノット $\fallingdotseq$ 0.514 m/s</div>
+                <div>10ノット $\fallingdotseq$ 5 m/s</div>
+                <div>緯度1度 ＝ 60海里</div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-blue-800 flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                変化量・変化率
+              </h3>
+              <p class="text-slate-700">中心気圧の24時間変化量や、気温・風向の時系列変化。</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-blue-800 flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                エマグラムの読み取り
+              </h3>
+              <p class="text-slate-700">状態曲線から持ち上げ凝結高度（LCL）、自由対流高度（LFC）、ショワルターの安定指数（SSI）などを読み取って算出。</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-blue-800 flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                比の計算
+              </h3>
+              <ul class="list-disc list-inside space-y-1 text-slate-700 pl-2">
+                <li><strong>突風率：</strong>最大瞬間風速 $\div$ 最大風速</li>
+                <li><strong>雪水比：</strong>降雪量 $\div$ 降水量</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 補足・微修正ポイント -->
+          <div class="mt-auto pt-4">
+            <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-4">
+              <h4 class="text-xs font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                補足・微修正ポイント
+              </h4>
+              <ul class="text-xs sm:text-sm text-amber-900 space-y-1.5 list-disc list-inside">
+                <li><strong>経度方向の距離に注意：</strong>南北は緯度1度＝60海里だが、東西（経度）は<strong>$\cos\phi$（緯度の余弦）</strong>がかかるため、中緯度ではそのまま60海里にしない。</li>
+                <li><strong>エマグラムの計算：</strong>ゼロから数式で解くより、<strong>曲線・線を読んで差し引き・判定する</strong>比重が大きい。</li>
+                <li><strong>分母・分子と単位確認：</strong>突風率・雪水比は定義の取り違えや、単位のズレ（mmとcmなど）に注意。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. 代表的な例題と解説（アコーディオン） -->
+    <section id="examples" class="print-card bg-white rounded-2xl shadow-sm border border-sky-100 overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 bg-sky-50/70 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-sm">4</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">代表的な例題と解説</h2>
+        </div>
+        <button id="toggleAllBtn" onclick="toggleAllExamples()" class="no-print text-xs font-semibold text-sky-700 hover:text-sky-900 bg-white px-3 py-1.5 rounded-lg border border-sky-200 hover:bg-sky-50 transition">
+          すべて開く / 閉じる
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <!-- 例題1 -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion('ex1')" class="w-full px-5 py-4 text-left bg-slate-50 hover:bg-sky-50/60 transition flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md bg-sky-100 text-sky-800 mb-1.5">例題1｜一般・力学</span>
+              <h3 class="font-bold text-slate-900 text-base">静力学平衡と高度換算</h3>
+              <p class="text-sm text-slate-600 mt-1">
+                地上（高度 $0\text{ m}$ ）の気圧が $1013\text{ hPa}$ 、気温が $15^\circ\text{C}$ 、乾燥空気の密度が $1.2\text{ kg/m}^3$ とします。重力加速度を $g = 10\text{ m/s}^2$ とするとき、静力学平衡を仮定した高度 $500\text{ m}$ 付近の気圧として最も近い値を求めてください。
+              </p>
+            </div>
+            <svg id="icon-ex1" class="accordion-icon w-5 h-5 text-slate-400 shrink-0 mt-1 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="ex1" class="accordion-content hidden px-5 pb-5 pt-4 bg-white border-t border-slate-100 text-sm sm:text-base space-y-3">
+            <p class="text-slate-700">静力学平衡の式は次のように表されます。</p>
+            <div class="bg-sky-50/60 rounded-xl p-3 text-center overflow-x-auto">
+              $$\Delta p = -\rho g \Delta z$$
+            </div>
+            <ol class="list-decimal list-inside space-y-2 text-slate-700">
+              <li>
+                <strong>単位をSI単位系にそろえる</strong><br>
+                <span class="text-slate-600 pl-5 block">$\rho = 1.2\text{ kg/m}^3$ 、$g = 10\text{ m/s}^2$ 、$\Delta z = 500\text{ m}$</span>
+              </li>
+              <li>
+                <strong>気圧変化を計算する</strong><br>
+                <span class="text-slate-600 pl-5 block">$\Delta p = -1.2 \times 10 \times 500 = -6000\text{ Pa} = -60\text{ hPa}$</span>
+              </li>
+              <li>
+                <strong>地上気圧から引く</strong><br>
+                <span class="text-slate-600 pl-5 block">$1013 - 60 = 953\text{ hPa}$</span>
+              </li>
+            </ol>
+            <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold">
+              答え：約 $953\text{ hPa}$
+            </div>
+          </div>
+        </div>
+
+        <!-- 例題2 -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion('ex2')" class="w-full px-5 py-4 text-left bg-slate-50 hover:bg-sky-50/60 transition flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md bg-sky-100 text-sky-800 mb-1.5">例題2｜一般・熱力学</span>
+              <h3 class="font-bold text-slate-900 text-base">乾燥断熱減率と温位</h3>
+              <p class="text-sm text-slate-600 mt-1">
+                高度 $1000\text{ m}$ で気温 $20^\circ\text{C}$ の未飽和の空気塊があります。乾燥断熱減率を $10\text{ K/km}$ とするとき、この空気塊の温位（基準気圧 $1000\text{ hPa}$ に対する値として簡略化）を求めてください。
+              </p>
+            </div>
+            <svg id="icon-ex2" class="accordion-icon w-5 h-5 text-slate-400 shrink-0 mt-1 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="ex2" class="accordion-content hidden px-5 pb-5 pt-4 bg-white border-t border-slate-100 text-sm sm:text-base space-y-3">
+            <p class="text-slate-700">未飽和の空気塊が断熱的に高度 $1000\text{ m}$（ $= 1\text{ km}$ ）下降して基準面へ移ると、乾燥断熱減率に従って昇温します。</p>
+            <ol class="list-decimal list-inside space-y-2 text-slate-700">
+              <li>
+                <strong>昇温量を求める</strong><br>
+                <span class="text-slate-600 pl-5 block">$\Delta T = 10\text{ K/km} \times 1\text{ km} = 10\text{ K}$</span>
+              </li>
+              <li>
+                <strong>温位 $\theta$ を求める</strong><br>
+                <span class="text-slate-600 pl-5 block">$\theta = 20 + 10 = 30^\circ\text{C}$ （ケルビン表記では $303\text{ K}$ ）</span>
+              </li>
+            </ol>
+            <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold">
+              答え：$30^\circ\text{C}$（ $303\text{ K}$ ）
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 学習の優先順位とミスを減らすコツ -->
+    <section id="tips" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 優先順位 -->
+      <div class="print-card bg-white rounded-2xl shadow-sm border border-sky-100 p-5 sm:p-6">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-sm">5</span>
+          <h2 class="text-lg font-bold text-slate-900">効率が上がる学習の優先順位</h2>
+        </div>
+        <ol class="space-y-3">
+          <li class="flex items-start gap-3 p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+            <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <div class="font-bold text-slate-900 text-sm sm:text-base">実技の換算ルール</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">緯度目盛り、ノット ⇄ m/s、時刻の逆算、雪水比の単位</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3 p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+            <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <div class="font-bold text-slate-900 text-sm sm:text-base">学科の比例・反比例</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">地衡風の $1/f$ と $\Delta p/\Delta n$ 、放射平衡の $T^4$</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3 p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+            <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <div class="font-bold text-slate-900 text-sm sm:text-base">熱力学の「乾燥 ⇄ 湿潤」の切り替え</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">フェーン現象、LCL、温位・相当温位の保存</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ミスを減らすコツ -->
+      <div class="print-card bg-white rounded-2xl shadow-sm border border-sky-100 p-5 sm:p-6">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+          <h2 class="text-lg font-bold text-slate-900">計算問題でミスを減らすコツ</h2>
+        </div>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div class="text-sm sm:text-base text-slate-700">
+              <strong>hPa と Pa の換算を先に行う</strong><br>
+              <span class="text-xs sm:text-sm text-slate-600">$1\text{ hPa} = 100\text{ Pa}$ を最初に揃えて桁ミスを防ぐ。</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div class="text-sm sm:text-base text-slate-700">
+              <strong>温度差と絶対温度（$T^4$）を使い分ける</strong><br>
+              <span class="text-xs sm:text-sm text-slate-600">温度差（ $\Delta T$ ）は℃でもKでも同じだが、放射計算では必ず絶対温度（ $\text{K}$ ）を使う。</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div class="text-sm sm:text-base text-slate-700">
+              <strong>「乾燥」か「飽和（湿潤）」かを確認する</strong><br>
+              <span class="text-xs sm:text-sm text-slate-600">問題文の冒頭で丸をつけて、使う断熱減率の切り替えミスを防ぐ。</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 pt-2 text-center text-xs text-slate-400">
+    気象予報士試験 計算問題まとめ｜学習用チートシート（印刷・PDF保存にも対応）
+  </footer>
+
+  <!-- アコーディオン制御スクリプト -->
+  <script>
+    function toggleAccordion(id) {
+      const content = document.getElementById(id);
+      const icon = document.getElementById('icon-' + id);
+      if (!content) return;
+
+      const isHidden = content.classList.contains('hidden');
+      if (isHidden) {
+        content.classList.remove('hidden');
+        if (icon) icon.classList.add('rotate-180');
+      } else {
+        content.classList.add('hidden');
+        if (icon) icon.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleAllExamples() {
+      const ids = ['ex1', 'ex2'];
+      const anyHidden = ids.some(id => document.getElementById(id).classList.contains('hidden'));
+      ids.forEach(id => {
+        const content = document.getElementById(id);
+        const icon = document.getElementById('icon-' + id);
+        if (anyHidden) {
+          content.classList.remove('hidden');
+          if (icon) icon.classList.add('rotate-180');
+        } else {
+          content.classList.add('hidden');
+          if (icon) icon.classList.remove('rotate-180');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

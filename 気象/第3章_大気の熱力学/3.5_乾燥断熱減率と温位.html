@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.5節 乾燥断熱減率と温位｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html" class="active">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.5 乾燥断熱減率と温位</h1>
+      <p>断熱変化における乾燥空気の温度変化の割合（乾燥断熱減率）と、保存量である乾燥静的エネルギー・温位の定義および等温位面解析について学びます。</p>
+    </header>
+
+    <section>
+      <h2>乾燥断熱減率と乾燥静的エネルギー</h2>
+      <p>
+        熱力学の第一法則の式 (3.26) の右辺第2項 $-\alpha\Delta p$ に静水圧平衡の式 (3.12) を代入すると、次の関係が得られます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta Q = C_p \Delta T + g \Delta z$$</div>
+        <div class="formula-id">式 (3.30)</div>
+      </div>
+
+      <p>
+        空気塊に熱の出入りがない変化を<strong>断熱変化（adiabatic process）</strong>といいます。式 (3.30) において $\Delta Q = 0$ とすると、高度変化に対する温度低下の割合が得られます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$-\frac{\Delta T}{\Delta z} = \frac{g}{C_p} \equiv \Gamma_d$$</div>
+        <div class="formula-id">式 (3.31)</div>
+      </div>
+
+      <p>
+        空気塊が断熱的に上昇すると周囲の気圧が低くなるため膨張し、その膨張に必要な仕事は自分の内部エネルギーを消費する（温度を下げる）ことによって補われます。
+        このときの温度低下率 $\Gamma_d$ を<strong>乾燥断熱減率（dry adiabatic lapse rate）</strong>と呼びます。
+        地球大気では $\Gamma_d = 0.00976\text{ K m}^{-1}$ であり、断熱的に $1\text{ km}$ 上昇するごとに約 $10\text{ K}$ 下がり、逆に下降すると約 $10\text{ K km}^{-1}$ の割合で温度が上がります。
+      </p>
+
+      <h3>乾燥静的エネルギー</h3>
+      <p>また、式 (3.30) で $\Delta Q = 0$ とすれば次のように書けます。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta(C_p T + gz) = 0$$</div>
+        <div class="formula-id">式 (3.32)</div>
+      </div>
+
+      <p>
+        すなわち、断熱変化をしている空気塊では、エンタルピー（$C_p T$）と位置エネルギー（$gz$）の和である<strong>乾燥静的エネルギー（dry static energy）</strong> $h_d$ が保存されます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$h_d \equiv C_p T + gz$$</div>
+        <div class="formula-id">式 (3.33)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>温位の定義と保存性</h2>
+      <p>
+        乾燥静的エネルギーとは別の保存量として、次のように定義される<strong>温位（potential temperature）</strong> $\theta$ があります。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\theta = T\left(\frac{p_0}{p}\right)^{R_d / C_p}$$</div>
+        <div class="formula-id">式 (3.34)</div>
+      </div>
+
+      <p>
+        ここで $p_0$ は標準気圧（ふつう $1{,}000\text{ hPa}$ にとる）です。温位は、<strong>空気塊を断熱的に標準気圧のところまで下降（あるいは上昇）させたとき、その空気塊がもつ温度</strong>を意味します。
+      </p>
+
+      <div class="problem-box">
+        <p class="problem-title">【問題 3.5】乾燥断熱変化をしている空気塊では温位が保存されることを示せ。</p>
+        <p>
+          <strong>（答）</strong>はじめの温度と圧力 $(T, p)$ が微小量 $\Delta T, \Delta p$ だけ変化したために温位が $\Delta\theta$ だけ変化したとすれば、式 (3.34) より次式が成り立ちます。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$\theta\left(1 + \frac{\Delta\theta}{\theta}\right) = T\left(\frac{p_0}{p}\right)^{R_d / C_p}\left(1 + \frac{\Delta T}{T}\right)\left(1 + \frac{\Delta p}{p}\right)^{-R_d / C_p}$$</div>
+          <div class="formula-id">式 (3.35)</div>
+        </div>
+        <p>一般に実数 $x, \gamma$ について、$x$ が $1$ より十分小さいときには次の近似ができます。</p>
+        <div class="formula-box">
+          <div class="formula-main">$$(1 + x)^\gamma \simeq 1 + \gamma x$$</div>
+          <div class="formula-id">式 (3.36)</div>
+        </div>
+        <p>この近似を式 (3.35) に適用して整理すると、次式が得られます。</p>
+        <div class="formula-box">
+          <div class="formula-main">$$\frac{\Delta\theta}{\theta} = \frac{\Delta T}{T} - \frac{R_d}{C_p}\frac{\Delta p}{p} = \frac{1}{TC_p}(C_p \Delta T - \alpha\Delta p)$$</div>
+          <div class="formula-id">式 (3.37)</div>
+        </div>
+        <p>
+          ところが式 (3.26) により、断熱変化（$\Delta Q = 0$）をしているときには右辺の $(C_p\Delta T - \alpha\Delta p)$ は $0$ となります。したがって $\Delta\theta = 0$ となり、温位 $\theta$ が保存されることがわかります。
+        </p>
+      </div>
+
+      <h3>温度と温位による空気塊の比較</h3>
+      <p>
+        地表面で $30\,^\circ\text{C}$ の第1の空気塊と、高度 $10\text{ km}$ で $-50\,^\circ\text{C}$ の第2の空気塊を比べます。
+        そのまま温度で比べると第1の空気塊が暖かく見えますが、第1の空気塊を高度 $10\text{ km}$ まで断熱的に持ち上げると温度は $-68\,^\circ\text{C}$ まで下がり、同じ高度で比べれば第1の空気塊の方が冷たくなります。
+      </p>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 30%;">
+              <col style="width: 22%;">
+              <col style="width: 24%;">
+              <col style="width: 24%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>空気塊<span class="unit">(例)</span></th>
+                <th>高度<span class="unit">(km)</span></th>
+                <th>気温<span class="unit">($^\circ\text{C}$)</span></th>
+                <th>温位 $\theta$<span class="unit">(K)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-cell">第1の空気塊</td>
+                <td>0</td>
+                <td>30</td>
+                <td>303</td>
+              </tr>
+              <tr>
+                <td class="label-cell">第2の空気塊</td>
+                <td>10</td>
+                <td>-50</td>
+                <td>約 321</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">温位で比較すると、第1の空気塊（$303\text{ K}$）は第2の空気塊（約 $321\text{ K}$）より冷たいことがわかります。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>南北鉛直断面上の分布と等温位面解析</h2>
+      <h3>温度と温位の南北鉛直断面（図3.5・図3.6）</h3>
+      <p>
+        北半球の $80^\circ\text{W}$ に沿った1月の平均分布では、気温（図3.5）と温位（図3.6）に次のような特徴が見られます。
+      </p>
+      <ul>
+        <li><strong>気温の分布：</strong>気温が最も高いのは熱帯地方の下層であり、最も低いのは熱帯地方の対流圏界面付近です。</li>
+        <li><strong>温位の分布：</strong>温位が最も低いのは極地方の下層であり、どの緯度でも高度とともに温位が増加しています。特に対流圏界面付近で等温位線が密集しており、大気の静力学的安定度（3.9節）と深く関わります。</li>
+        <li><strong>中緯度（$40^\circ\text{N}$ 付近）：</strong>等温線・等温位線ともに急激に傾いており（南北傾度が大きい）、その緯度付近で東西方向の風速（西風）が大きくなっています。</li>
+      </ul>
+
+      <h3>等温位面解析（isentropic analysis）</h3>
+      <p>
+        一定の気圧面（たとえば $500\text{ hPa}$）のかわりに、一定の温位面（たとえば $305\text{ K}$ 面）の上に高度・風・気温・湿度などを記入して描く天気図を<strong>等温位面解析</strong>といいます。
+        大気の運動が断熱的である限り空気塊の温位は保存されるため、空気塊はその等温位面上を移動し、面から離れません。このため空気塊の追跡に適しています。
+      </p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="等温位面上の風と下降気流の模式図">
+          <defs>
+            <marker id="arr-wind" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+          </defs>
+
+          <!-- 地表 -->
+          <line x1="60" y1="185" x2="580" y2="185" stroke="#1e293b" stroke-width="2"/>
+          <text x="80" y="204" font-size="12" fill="#1e293b">北西（寒気ドーム側）</text>
+          <text x="455" y="204" font-size="12" fill="#1e293b">南東（温暖側）</text>
+
+          <!-- 寒気ドーム -->
+          <path d="M 60 110 C 160 110, 240 130, 320 185 L 60 185 Z" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+          <text x="155" y="160" font-size="12" fill="#1e40af" font-weight="700" text-anchor="middle">冷たい空気のドーム</text>
+
+          <!-- 等温位面（例: 305 K） -->
+          <path d="M 70 55 C 190 60, 290 95, 420 135 C 485 153, 535 158, 575 160" fill="none" stroke="#1e40af" stroke-width="2.5"/>
+          <text x="515" y="148" font-size="12" fill="#1e40af" font-weight="700">305 K 等温位面</text>
+
+          <!-- 等温位面に沿った下降気流の矢印 -->
+          <path d="M 190 66 Q 275 86 355 114" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr-wind)"/>
+          <text x="305" y="72" font-size="12" fill="#0f766e" font-weight="700" text-anchor="middle">等高度線を横切り低い高度へ吹く</text>
+          <text x="305" y="88" font-size="11" fill="#0f766e" text-anchor="middle">＝ 下降気流を示す</text>
+
+          <!-- 高度ラベル -->
+          <text x="64" y="48" font-size="11" fill="#64748b">高度 4,500 m</text>
+          <text x="370" y="150" font-size="11" fill="#64748b">高度 3,500 m</text>
+        </svg>
+      </div>
+      <p class="figure-caption">図3.7の模式化：等温位面（例：$305\text{ K}$）上で風が等高度線の高い方から低い方へ横切って吹くとき、空気塊は面に沿って下降している。</p>
+
+      <p>
+        元資料の図3.7（1979年4月26日12世界協定時、米国中西部上の $305\text{ K}$ 等温位面高度分布）では、発達した寒冷前線が北北東から南南西にかけて伸びており、前線から北西へ行くほど等温位面の高度が高くなっています（前線北西部の寒気ドームの反映）。
+        高度 $3{,}500\text{ m}$ から $4{,}500\text{ m}$ に増加する領域で風が等高度線を横切って高度の低い地域へ向かって吹いており、空気が $305\text{ K}$ 等温位面に沿って吹き降りている（下降気流がある）ことがわかります。
+      </p>
+      <p>
+        一般に上昇気流があるところでは雲が発生して天気が悪く、下降気流があるところでは雲は消えて天気がよくなります。
+        温帯低気圧や移動性高気圧に伴う上昇・下降運動は速さが小さいためレーウィンゾンデでは直接測定できませんが、等温位面解析は鉛直運動を間接的に見積もる方法の1つとして利用されます。
+      </p>
+
+      <div class="footnotes">
+        <p>
+          † 等温位面解析は大気が断熱的に運動しているという仮定が成り立つときのみ有効です。地表面付近の乱れによる空気の混合や、雲が発生している地域での凝結に伴う潜熱放出・雲粒や雨粒からの蒸発がある場合は断熱変化の仮定はあまり適しません。また対流圏の大気は絶えず放射によって熱を失っていますが、放射は比較的ゆっくりした過程であるため、鉛直運動が比較的強い場合には等温位面解析は有効です。
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

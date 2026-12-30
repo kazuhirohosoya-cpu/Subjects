@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気象予報士試験 計算問題：山を越える途中で雲が消えるケース</title>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f4f7f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #1a365d;
+      border-bottom: 3px solid #2b6cb0;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 1.25rem;
+      color: #2b6cb0;
+      margin-top: 30px;
+      border-left: 5px solid #2b6cb0;
+      padding-left: 10px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      color: #2d3748;
+      margin-top: 20px;
+    }
+    .problem-box {
+      background-color: #ebf8ff;
+      border: 1px solid #bee3f8;
+      border-radius: 6px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .choices {
+      list-style: none;
+      padding-left: 10px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .choices li {
+      margin-bottom: 6px;
+    }
+    .answer-banner {
+      background-color: #c6f6d5;
+      color: #22543d;
+      font-weight: bold;
+      font-size: 1.2rem;
+      padding: 12px 20px;
+      border-radius: 6px;
+      border-left: 6px solid #38a169;
+      margin: 25px 0;
+    }
+    .step-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+    }
+    .step-title {
+      font-weight: bold;
+      color: #2b6cb0;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .formula {
+      background-color: #edf2f7;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-family: "Consolas", "Meiryo", monospace;
+      font-weight: bold;
+      display: inline-block;
+      margin: 5px 0;
+    }
+    .point-box {
+      background-color: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-left: 5px solid #ed8936;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-top: 25px;
+    }
+    .point-box h3 {
+      color: #c05621;
+      margin-top: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e0;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    th {
+      background-color: #edf2f7;
+      color: #2d3748;
+    }
+    .highlight {
+      color: #e53e3e;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>大気の熱力学：山を越える途中で雲が消えるケース</h1>
+
+  <h2>【問題】雲粒が残ったまま下降するときの気温</h2>
+  <div class="problem-box">
+    <p>
+      標高 0 m で気温 20 ℃ の未飽和の空気塊が山を登り、標高 600 m で飽和して雲ができ始めた。空気塊はそのまま標高 1800 m の山頂を越え、風下側の平地（標高 0 m）まで吹き降りた。<br>
+      山を越える間に凝結した水分のうち <strong>半分</strong> は雨となって地表に落ち、残りの <strong>半分</strong> は雲粒（水滴）のまま空気塊と一緒に風下側へ運ばれて蒸発したとする。風下側の標高 0 m に到達したときの気温はいくらか。<br>
+      ただし、乾燥断熱減率は 1.0 ℃/100m、湿潤断熱減率は 0.5 ℃/100m とする。
+    </p>
+    <ul class="choices">
+      <li>1. 20 ℃</li>
+      <li>2. 23 ℃</li>
+      <li>3. 26 ℃</li>
+      <li>4. 29 ℃</li>
+    </ul>
+  </div>
+
+  <div class="answer-banner">
+    正解：2（23 ℃）
+  </div>
+
+  <h2>【解説】4つの区間に分けて計算する</h2>
+  <p>
+    雲粒が残ったまま山を下りる場合は、<strong>「雲粒がすべて蒸発するまでは湿潤断熱減率で変化し、蒸発しきった後から乾燥断熱減率に切り替わる」</strong>のが最大のポイントである。
+  </p>
+
+  <div class="step-box">
+    <span class="step-title">区間1（風上）：標高 0 m → 600 m（乾燥断熱変化）</span>
+    <p>
+      標高 600 m で飽和するまでは未飽和の状態なので、<strong>乾燥断熱減率（1.0 ℃/100m）</strong>で気温が下がる。
+    </p>
+    <ul>
+      <li>上昇距離：<strong>600 m</strong>（100 m × 6）</li>
+      <li>標高 600 m での気温：<span class="formula">20 ℃ － (1.0 ℃ × 6) ＝ 14 ℃</span></li>
+    </ul>
+  </div>
+
+  <div class="step-box">
+    <span class="step-title">区間2（風上）：標高 600 m → 山頂 1800 m（湿潤断熱変化）</span>
+    <p>
+      飽和した後は雲を作りながら上昇するため、<strong>湿潤断熱減率（0.5 ℃/100m）</strong>で気温が下がる。
+    </p>
+    <ul>
+      <li>上昇距離：1800 m － 600 m ＝ <strong>1200 m</strong>（100 m × 12）</li>
+      <li>山頂（1800 m）での気温：<span class="formula">14 ℃ － (0.5 ℃ × 12) ＝ 8 ℃</span></li>
+    </ul>
+    <p>※この <strong>1200 m 分の上昇</strong> によって雲粒（水滴）が作られた。</p>
+  </div>
+
+  <div class="step-box">
+    <span class="step-title">区間3（風下）：山頂 1800 m → 1200 m（湿潤断熱変化）</span>
+    <p>
+      作られた雲粒の「半分」が残っているため、下降するときも <span class="highlight">1200 m の半分（＝ 600 m）</span> を下るまでは雲粒の蒸発が続き、<strong>湿潤断熱減率（0.5 ℃/100m）</strong>で気温が上がる。
+    </p>
+    <ul>
+      <li>雲が消える高度：1800 m － 600 m ＝ <strong>1200 m</strong></li>
+      <li>下降距離：<strong>600 m</strong>（100 m × 6）</li>
+      <li>標高 1200 m での気温：<span class="formula">8 ℃ ＋ (0.5 ℃ × 6) ＝ 11 ℃</span></li>
+    </ul>
+  </div>
+
+  <div class="step-box">
+    <span class="step-title">区間4（風下）：標高 1200 m → 0 m（乾燥断熱変化）</span>
+    <p>
+      標高 1200 m で雲粒がすべて蒸発しきったため、ここからは未飽和の空気として<strong>乾燥断熱減率（1.0 ℃/100m）</strong>で一気に気温が上がる。
+    </p>
+    <ul>
+      <li>下降距離：<strong>1200 m</strong>（100 m × 12）</li>
+      <li>風下側の標高 0 m での気温：<span class="formula">11 ℃ ＋ (1.0 ℃ × 12) ＝ 23 ℃</span></li>
+    </ul>
+  </div>
+
+  <h2>【重要ポイントの補足】</h2>
+
+  <div class="point-box">
+    <h3>なぜ下り坂の途中まで「湿潤断熱減率」になるのか？</h3>
+    <p>
+      空気塊が下降して圧縮されると温度が上がろうとするが、空気の中に水滴（雲粒）が残っていると、その熱を使って水滴が<strong>蒸発（気化熱を奪う）</strong>する。そのため、水滴が完全になくなるまでは温度の上がり方が半分（0.5 ℃/100m）に抑えられる。
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>区間</th>
+          <th>高度の変化</th>
+          <th>空気の状態</th>
+          <th>適用する減率</th>
+          <th>気温の変化</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>風上①</td>
+          <td>0 m → 600 m</td>
+          <td>未飽和（雲なし）</td>
+          <td>乾燥（1.0℃/100m）</td>
+          <td>20 ℃ → 14 ℃</td>
+        </tr>
+        <tr>
+          <td>風上②</td>
+          <td>600 m → 1800 m</td>
+          <td>飽和（雲が発生）</td>
+          <td>湿潤（0.5℃/100m）</td>
+          <td>14 ℃ → 8 ℃</td>
+        </tr>
+        <tr>
+          <td>風下③</td>
+          <td>1800 m → 1200 m</td>
+          <td>飽和（雲が蒸発中）</td>
+          <td>湿潤（0.5℃/100m）</td>
+          <td>8 ℃ → 11 ℃</td>
+        </tr>
+        <tr>
+          <td>風下④</td>
+          <td>1200 m → 0 m</td>
+          <td>未飽和（雲が消滅）</td>
+          <td>乾燥（1.0℃/100m）</td>
+          <td>11 ℃ → <strong>23 ℃</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>【検算のコツ】</strong><br>
+      結局、雨として地面に落ちた分（1200 m の半分 ＝ 600 m 分）だけ乾燥断熱と湿潤断熱の差（0.5 ℃/100m）が生まれるため、<span class="formula">元の 20 ℃ ＋ (0.5 ℃ × 6) ＝ 23 ℃</span> と一瞬で検算できる。
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

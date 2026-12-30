@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.4節 熱力学の第一法則｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html" class="active">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.4 熱力学の第一法則</h1>
+      <p>空気塊に与えられた熱が仕事と内部エネルギーの変化にどう分配されるかを整理し、定容比熱・定圧比熱およびエンタルピー（顕熱）を導きます。</p>
+    </header>
+
+    <section>
+      <h2>空気塊のエネルギーと熱力学の第一法則</h2>
+      <p>
+        巨視的にみると、質量 $m$ の空気塊が速さ $v$ で運動しているときの運動エネルギーは $\frac{1}{2}mv^2$、地表面から高度 $z$ にあるときの重力に対する位置エネルギーは $mgz$（$g$ は重力加速度）です。
+        これに加えて、空気塊には<strong>内部エネルギー（internal energy）</strong>と呼ばれる別のエネルギーが存在します。
+      </p>
+      <p>
+        自動車のエンジンを例にすると、シリンダー内で混合気が燃焼して生じた熱は、(1) 気体を膨張させてピストンを押し上げる<strong>仕事</strong>と、(2) エンジン自体を温める<strong>内部エネルギーの増加</strong>に振り分けられます。
+        熱力学の第一法則は、物体（ここでは空気）に熱が加えられたとき、どれだけの仕事をし、どれだけの温度上昇（内部エネルギー変化）を生じるかを定める法則です。
+      </p>
+      <p>
+        運動エネルギーや位置エネルギーの変化を考えないとき、加えた熱量 $Q$ とした仕事 $W$ の差は内部エネルギーの変化 $u_2 - u_1$ に等しくなります（$u_1$ は加熱前、$u_2$ は加熱後の内部エネルギー）。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$Q - W = u_2 - u_1$$</div>
+        <div class="formula-id">式 (3.18)</div>
+      </div>
+
+      <p>
+        微小量 $\Delta Q$ の熱が加えられ、微小量 $\Delta W$ の仕事と微小量 $\Delta u$ の内部エネルギー増加が生じたとすると、<strong>熱力学の第一法則（first law of thermodynamics）</strong>は次のように表されます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta Q = \Delta W + \Delta u$$</div>
+        <div class="formula-id">式 (3.19)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>体積変化による仕事と内部エネルギー</h2>
+      <h3>膨張による仕事</h3>
+      <p>
+        圧力 $p$、表面積 $A$ の球形空気塊を考え、半径が $\Delta r$ だけ増加すると、表面の力 $pA$ がする仕事は $\Delta W = pA\Delta r$ となります。
+        $A\Delta r$ は容積の増加 $\Delta V$ に等しいため、一般の容積変化による仕事は次のようになります。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta W = p\Delta V$$</div>
+        <div class="formula-id">式 (3.20)</div>
+      </div>
+
+      <p>
+        単位質量あたりの容積である<strong>比容 $\alpha$</strong> を用いると、比容が $\Delta\alpha$ だけ増加したときの仕事は次の通りです。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta W = p\Delta\alpha$$</div>
+        <div class="formula-id">式 (3.21)</div>
+      </div>
+
+      <p>式 (3.21) を式 (3.19) に代入すると、単位質量あたりの熱力学の第一法則が得られます。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta Q = \Delta u + p\Delta\alpha$$</div>
+        <div class="formula-id">式 (3.22)</div>
+      </div>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="球形空気塊の膨張による仕事と熱の分配を示す模式図">
+          <defs>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/>
+            </marker>
+          </defs>
+
+          <!-- 初期の球 -->
+          <circle cx="155" cy="105" r="52" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+          <!-- 膨張後の外枠 -->
+          <circle cx="155" cy="105" r="72" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4"/>
+          <line x1="155" y1="105" x2="207" y2="105" stroke="#1e40af" stroke-width="1.6"/>
+          <line x1="207" y1="105" x2="227" y2="105" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+          <text x="155" y="102" font-size="13" font-weight="700" text-anchor="middle" fill="#1e40af">圧力 p, 面積 A</text>
+          <text x="155" y="120" font-size="12" text-anchor="middle" fill="#1e293b">初期: r</text>
+          <text x="217" y="92" font-size="12" font-weight="700" text-anchor="middle" fill="#0f766e">Δr</text>
+
+          <!-- 右側の分配図 -->
+          <rect x="295" y="42" width="130" height="44" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="360" y="69" font-size="13" font-weight="700" text-anchor="middle" fill="#0f766e">加熱: ΔQ</text>
+
+          <line x1="425" y1="64" x2="468" y2="54" stroke="#1e40af" stroke-width="2" marker-end="url(#arr-blue)"/>
+          <line x1="425" y1="64" x2="468" y2="136" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+          <rect x="474" y="28" width="142" height="52" rx="8" fill="#eff6ff" stroke="#1e40af" stroke-width="1.6"/>
+          <text x="545" y="51" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">内部エネルギー変化</text>
+          <text x="545" y="70" font-size="13" text-anchor="middle" fill="#1e293b">Δu = C_v ΔT</text>
+
+          <rect x="474" y="114" width="142" height="56" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="545" y="137" font-size="12" font-weight="700" text-anchor="middle" fill="#0f766e">膨張仕事</text>
+          <text x="545" y="158" font-size="13" text-anchor="middle" fill="#1e293b">ΔW = p Δα</text>
+        </svg>
+      </div>
+      <p class="figure-caption">空気塊に熱 $\Delta Q$ を加えたときの膨張（$\Delta r$）と、内部エネルギー変化・仕事への分配イメージ</p>
+
+      <h3>ジュールの発見と定容比熱 $C_v$</h3>
+      <p>
+        理想気体の内部エネルギーは温度のみに依存する（容積が異なっても温度が同じなら内部エネルギーは同じ）という事実を実験的に見出したのが<strong>ジュール（James Prescott Joule, 1818–1889）</strong>です。
+        したがって、微小な温度変化 $\Delta T$ に対する内部エネルギー変化は次のように書けます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta u = C_v \Delta T$$</div>
+        <div class="formula-id">式 (3.23)</div>
+      </div>
+
+      <p>これを式 (3.22) に代入すると、定容比熱を用いた第一法則が得られます。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta Q = C_v \Delta T + p\Delta\alpha$$</div>
+        <div class="formula-id">式 (3.24)</div>
+      </div>
+
+      <p>
+        式 (3.24) で容積変化がない条件（$\Delta\alpha = 0$）をとると $\Delta Q = C_v \Delta T$ となるため、$C_v$ は<strong>定容比熱（specific heat at constant volume）</strong>を表します。
+      </p>
+    </section>
+
+    <section>
+      <h2>定圧比熱 $C_p$ と熱力学の第一法則の別表現</h2>
+      <p>
+        圧力が $p+\Delta p$、比容が $\alpha+\Delta\alpha$ のとき温度が $T+\Delta T$ になる理想気体について、気体の状態方程式を展開します。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$(p+\Delta p)(\alpha+\Delta\alpha) = RT\left(1+\frac{\Delta T}{T}\right) = p\alpha\left(1+\frac{\Delta p}{p}+\frac{\Delta\alpha}{\alpha}+\frac{\Delta p}{p}\frac{\Delta\alpha}{\alpha}\right)$$</div>
+        <div class="formula-id">状態方程式展開</div>
+      </div>
+
+      <p>
+        $\Delta p/p$ と $\Delta\alpha/\alpha$ が $1$ より十分小さいとき、二次の積 $(\Delta p/p)(\Delta\alpha/\alpha)$ を無視すると次の近似式が得られます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\frac{\Delta T}{T} = \frac{\Delta\alpha}{\alpha} + \frac{\Delta p}{p}$$</div>
+        <div class="formula-id">式 (3.25)</div>
+      </div>
+
+      <p>
+        この関係から $\Delta\alpha$ を消去して式 (3.24) に代入・整理すると、定圧比熱 $C_p$ を用いた第一法則の表現が導かれます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta Q = C_p \Delta T - \alpha\Delta p$$</div>
+        <div class="formula-id">式 (3.26)</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-main">$$C_p = C_v + R$$</div>
+        <div class="formula-id">式 (3.27)</div>
+      </div>
+
+      <p>
+        式 (3.26) で圧力変化がない条件（$\Delta p = 0$）をとると $\Delta Q = C_p \Delta T$ となるため、$C_p$ は<strong>定圧比熱（specific heat at constant pressure）</strong>です。
+        乾燥空気では $C_v = 717\text{ J K}^{-1}\text{ kg}^{-1}$、$C_p = 1004\text{ J K}^{-1}\text{ kg}^{-1}$ であり、その差 $C_p - C_v$ は乾燥空気の気体定数 $R_d = 287\text{ J K}^{-1}\text{ kg}^{-1}$ に一致します。
+      </p>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 34%;">
+              <col style="width: 22%;">
+              <col style="width: 22%;">
+              <col style="width: 22%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>物理量<span class="unit">(記号)</span></th>
+                <th>定容比熱<span class="unit">($C_v$)</span></th>
+                <th>定圧比熱<span class="unit">($C_p$)</span></th>
+                <th>気体定数<span class="unit">($R_d$)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-cell">乾燥空気の値</td>
+                <td>717</td>
+                <td>1004</td>
+                <td>287</td>
+              </tr>
+              <tr>
+                <td class="label-cell">単位</td>
+                <td>$\text{J K}^{-1}\text{kg}^{-1}$</td>
+                <td>$\text{J K}^{-1}\text{kg}^{-1}$</td>
+                <td>$\text{J K}^{-1}\text{kg}^{-1}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">乾燥空気における比熱と気体定数の関係（$C_p - C_v = R_d$）。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>エンタルピーと顕熱</h2>
+      <p>
+        気象学では、単位質量あたりの内部エネルギー $u$ と体積仕事 $p\alpha$ の和として<strong>エンタルピー（enthalpy）</strong>を定義します（単位は $\text{J kg}^{-1}$）。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\text{エンタルピー} = u + p\alpha$$</div>
+        <div class="formula-id">式 (3.28)</div>
+      </div>
+
+      <p>
+        $u = C_v T$、気体の状態方程式、および式 (3.27)（$C_p = C_v + R$）を用いると、エンタルピーは次のように簡単化されます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\text{エンタルピー} = C_p T$$</div>
+        <div class="formula-id">式 (3.29)</div>
+      </div>
+
+      <p>
+        このエンタルピーは<strong>顕熱（sensible heat）</strong>とも呼ばれ、水蒸気の潜熱（3.6節）と対比して、大気中の熱収支やエネルギー収支を扱う際に用いられます。
+      </p>
+
+      <div class="problem-box">
+        <p class="problem-title">確認問題：乾燥空気の定圧比熱と気体定数</p>
+        <p>
+          <strong>問：</strong>乾燥空気の定容比熱 $C_v = 717\text{ J K}^{-1}\text{ kg}^{-1}$、気体定数 $R_d = 287\text{ J K}^{-1}\text{ kg}^{-1}$ のとき、定圧比熱 $C_p$ と $1\text{ K}$ あたりの顕熱変化を求めてください。
+        </p>
+        <p>
+          <strong>答：</strong>式 (3.27) より $C_p = C_v + R_d = 717 + 287 = 1004\text{ J K}^{-1}\text{ kg}^{-1}$ です。また式 (3.29) より、$1\text{ K}$ あたりの顕熱変化は $C_p \Delta T = 1004\text{ J kg}^{-1}$ となります。
+        </p>
+      </div>
+
+      <div class="footnotes">
+        <p>
+          † ジュール（James Prescott Joule, 1818–1889）は19世紀最大の実験物理学者の一人とされ、エネルギーの単位「ジュール（J）」はその名に由来します。
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

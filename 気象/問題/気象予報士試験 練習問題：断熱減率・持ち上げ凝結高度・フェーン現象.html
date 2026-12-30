@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気象予報士試験 練習問題：断熱減率・持ち上げ凝結高度・フェーン現象</title>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f4f7f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #1a365d;
+      border-bottom: 3px solid #2b6cb0;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    .common-note {
+      background-color: #edf2f7;
+      border-left: 5px solid #4a5568;
+      padding: 12px 18px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+    .question-card {
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+    .question-header {
+      background-color: #2b6cb0;
+      color: #fff;
+      padding: 10px 20px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .question-body {
+      padding: 20px;
+      background-color: #ebf8ff;
+    }
+    .question-body p {
+      margin-top: 0;
+    }
+    .sub-questions {
+      margin: 10px 0 0 0;
+      padding-left: 20px;
+      font-weight: bold;
+    }
+    details {
+      background-color: #fff;
+      border-top: 1px solid #cbd5e0;
+    }
+    summary {
+      padding: 12px 20px;
+      font-weight: bold;
+      color: #2b6cb0;
+      cursor: pointer;
+      background-color: #f8fafc;
+      user-select: none;
+    }
+    summary:hover {
+      background-color: #edf2f7;
+    }
+    .answer-content {
+      padding: 20px;
+      border-top: 1px dashed #cbd5e0;
+    }
+    .answer-badge {
+      display: inline-block;
+      background-color: #c6f6d5;
+      color: #22543d;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 6px 16px;
+      border-radius: 4px;
+      border-left: 5px solid #38a169;
+      margin-bottom: 15px;
+    }
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .step-list > li {
+      margin-bottom: 12px;
+    }
+    .step-title {
+      font-weight: bold;
+      color: #2d3748;
+    }
+    .formula {
+      background-color: #edf2f7;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: "Consolas", "Meiryo", monospace;
+      font-weight: bold;
+      display: inline-block;
+      margin: 3px 0;
+    }
+    .tip-box {
+      background-color: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-left: 4px solid #ed8936;
+      padding: 10px 15px;
+      border-radius: 4px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>気象予報士試験 練習問題：断熱減率・持ち上げ凝結高度・フェーン現象</h1>
+
+  <div class="common-note">
+    <strong>【共通条件】</strong><br>
+    すべての問題において、<strong>乾燥断熱減率は 1.0 ℃/100m</strong>、<strong>湿潤断熱減率は 0.5 ℃/100m</strong>、未飽和の空気塊が持ち上げられる際の<strong>露点温度の減率は 0.2 ℃/100m</strong> とする。
+  </div>
+
+  <!-- 第1問 -->
+  <div class="question-card">
+    <div class="question-header">第1問：持ち上げ凝結高度（LCL）と山頂の気温（基本）</div>
+    <div class="question-body">
+      <p>
+        標高 0 m で気温 24 ℃、露点温度 16 ℃ の未飽和の空気塊が、標高 1500 m の山の斜面に沿って山頂まで持ち上げられた。
+      </p>
+      <ol class="sub-questions">
+        <li>この空気塊が飽和して雲ができ始める高さ（持ち上げ凝結高度）は標高何 m か。</li>
+        <li>山頂（標高 1500 m）に到達したときの空気塊の気温は何 ℃ か。</li>
+      </ol>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：(1) 標高 1000 m　／　(2) 11.5 ℃</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">(1) 持ち上げ凝結高度（LCL）の算出</span><br>
+            スタート時の気温と露点温度の差は 24 ℃ － 16 ℃ ＝ <strong>8.0 ℃</strong>。<br>
+            100 m 上昇するごとに差が 0.8 ℃（1.0 － 0.2）ずつ縮まるため、飽和するまでの上昇距離は：<br>
+            <span class="formula">8.0 ÷ 0.8 ＝ 10（×100 m）＝ 1000 m</span><br>
+            （公式を使う場合：<span class="formula">125 × 8 ＝ 1000 m</span>）
+          </li>
+          <li>
+            <span class="step-title">(2) 山頂（標高 1500 m）の気温</span><br>
+            ・標高 0 m → 1000 m（乾燥断熱・1000 m 上昇）：<span class="formula">24 ℃ － (1.0 ℃ × 10) ＝ 14 ℃</span><br>
+            ・標高 1000 m → 1500 m（湿潤断熱・500 m 上昇）：<span class="formula">14 ℃ － (0.5 ℃ × 5) ＝ 11.5 ℃</span>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第2問 -->
+  <div class="question-card">
+    <div class="question-header">第2問：フェーン現象（凝結水がすべて雨として落ちるケース）</div>
+    <div class="question-body">
+      <p>
+        標高 0 m の海上で気温 22 ℃、露点温度 18 ℃ の空気塊が、標高 2000 m の山を越えて反対側の標高 0 m の平地に吹き降りた。上昇中に凝結した水蒸気はすべて雨となって風上側に降り落ちたものとする。風下側の標高 0 m に到達したときの気温は何 ℃ か。
+      </p>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：29.5 ℃</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">飽和する高度を求める</span><br>
+            気温と露点温度の差は 22 ℃ － 18 ℃ ＝ <strong>4.0 ℃</strong>。<br>
+            飽和する標高：<span class="formula">4.0 ÷ 0.8 ＝ 5（×100 m）＝ 500 m</span><br>
+            標高 500 m での気温：<span class="formula">22 ℃ － (1.0 ℃ × 5) ＝ 17 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">山頂（標高 2000 m）まで上昇する</span><br>
+            標高 500 m → 2000 m（湿潤断熱・1500 m 上昇）：<br>
+            <span class="formula">17 ℃ － (0.5 ℃ × 15) ＝ 9.5 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">風下側の平地（標高 0 m）へ下降する</span><br>
+            すべて雨として落ちたため、最初から乾燥断熱で下降する。<br>
+            標高 2000 m → 0 m（乾燥断熱・2000 m 下降）：<br>
+            <span class="formula">9.5 ℃ ＋ (1.0 ℃ × 20) ＝ 29.5 ℃</span>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第3問 -->
+  <div class="question-card">
+    <div class="question-header">第3問：フェーン現象の応用（凝結水の一部が雲粒として残るケース）</div>
+    <div class="question-body">
+      <p>
+        標高 0 m で気温 26 ℃ の未飽和の空気塊が山を登り、標高 800 m で飽和して雲ができ始めた。空気塊はそのまま標高 2000 m の山頂を越え、風下側の標高 0 m まで吹き降りた。<br>
+        山を越える間に凝結した水分のうち <strong>3分の2</strong> は雨となって地表に落ち、残りの <strong>3分の1</strong> は雲粒（水滴）のまま空気塊と一緒に風下側へ運ばれて蒸発したとする。風下側の標高 0 m に到達したときの気温は何 ℃ か。
+      </p>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：30 ℃</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">風上側で山頂（2000 m）に到達するまでの気温</span><br>
+            ・標高 0 m → 800 m（乾燥断熱・800 m 上昇）：<span class="formula">26 ℃ － (1.0 ℃ × 8) ＝ 18 ℃</span><br>
+            ・標高 800 m → 2000 m（湿潤断熱・1200 m 上昇）：<span class="formula">18 ℃ － (0.5 ℃ × 12) ＝ 12 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">山頂 → 風下側の標高 0 m（いったんすべて乾燥断熱で下ろす）</span><br>
+            まず、雲粒がすべて雨として落ちたと仮定して計算する。<br>
+            <span class="formula">12 ℃ ＋ (1.0 ℃ × 20) ＝ 32 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">雲粒の蒸発による冷却分を引く</span><br>
+            上昇中（1200 m 分）に凝結によって放出された潜熱の効果は、<span class="formula">(1.0 － 0.5) × 12 ＝ 6 ℃</span>。<br>
+            今回は凝結水の <strong>3分の1</strong> が残って蒸発するため、<span class="formula">6 ℃ × (1/3) ＝ 2 ℃</span> だけ冷却される。
+          </li>
+          <li>
+            <span class="step-title">最終的な気温</span><br>
+            <span class="formula">32 ℃ － 2 ℃ ＝ 30 ℃</span>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第4問 -->
+  <div class="question-card">
+    <div class="question-header">第4問：スタートとゴールの標高が異なるケース（ひっかけ注意）</div>
+    <div class="question-body">
+      <p>
+        標高 200 m の盆地にある気温 28 ℃、露点温度 20 ℃ の空気塊が、標高 2200 m の山を越えて、反対側の標高 0 m の海岸平地まで吹き降りた。上昇中に凝結した水蒸気はすべて雨となって風上側に落ちたものとする。海岸平地（標高 0 m）に到達したときの気温は何 ℃ か。
+      </p>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：35 ℃</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">飽和する標高を求める</span><br>
+            気温と露点温度の差は 28 ℃ － 20 ℃ ＝ <strong>8.0 ℃</strong>。<br>
+            飽和するまでに必要な上昇距離：<span class="formula">8.0 ÷ 0.8 ＝ 10（×100 m）＝ 1000 m</span><br>
+            スタートが標高 200 m なので、飽和する標高は <span class="formula">200 m ＋ 1000 m ＝ 標高 1200 m</span>。<br>
+            標高 1200 m での気温：<span class="formula">28 ℃ － (1.0 ℃ × 10) ＝ 18 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">山頂（標高 2200 m）まで上昇する</span><br>
+            標高 1200 m → 2200 m（湿潤断熱・1000 m 上昇）：<br>
+            <span class="formula">18 ℃ － (0.5 ℃ × 10) ＝ 13 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">風下側の海岸平地（標高 0 m）へ下降する</span><br>
+            標高 2200 m → 0 m（乾燥断熱・2200 m 下降）：<br>
+            <span class="formula">13 ℃ ＋ (1.0 ℃ × 22) ＝ 35 ℃</span>
+          </li>
+        </ol>
+        <div class="tip-box">
+          <strong>【注意点】</strong>スタート地点が標高 0 m ではないため、「持ち上げられる距離（1000 m）」にスタートの標高（200 m）を足して「飽和する標高（1200 m）」を正確に出すことがポイント。
+        </div>
+      </div>
+    </details>
+  </div>
+
+</div>
+
+</body>
+</html>

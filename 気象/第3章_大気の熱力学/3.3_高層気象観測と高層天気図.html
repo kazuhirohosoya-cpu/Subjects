@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.3節 高層気象観測と高層天気図｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html" class="active">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.3 高層気象観測と高層天気図</h1>
+      <p>レーウィンゾンデによる高層大気の観測仕組みと、等圧面上で描かれる高層天気図の読み方・特徴を整理します。</p>
+    </header>
+
+    <section>
+      <h2>レーウィンゾンデによる高層気象観測</h2>
+      <p>
+        世界各地の気象観測所では、毎日2回定時（日本では<strong>9時と21時</strong>）に、<strong>レーウィンゾンデ（rawin sonde）</strong>を用いて高層大気の状態を観測しています。
+        レーウィンゾンデは、ラジオゾンデ（radiosonde）と風（wind）を組み合わせた略語です。
+      </p>
+      <p>
+        高層の気圧・気温・湿度を自動的に測定するセンサーと小型無線発信機を一体化したものが<strong>ラジオゾンデ</strong>であり、これを水素またはヘリウムを詰めた気球につけて飛揚させます。
+      </p>
+      <p>
+        気球は毎分約 $300\text{ m} \sim 400\text{ m}$ の速さで上昇しながら、測定した気象要素を逐次送信し、地上の受信機で信号を受信・解読します。
+        地上気圧は既知であるため、観測された高層の気圧・気温から<strong>静水圧平衡の式</strong>を用いて高度を計算し、気圧・気温・湿度の高度分布を求めます。
+      </p>
+      <p>
+        さらに、上昇中の気球の位置を地上の無線方向高度探知機などで逐次測定し、その位置のずれから各高度の風向・風速を算出します。
+        この観測により、通常は高さ約 $30\text{ km}$ 付近までの気圧・気温・湿度・風を得ることができます。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">
+          $$dp = -\rho g\,dz \quad \Longleftrightarrow \quad dz = -\frac{R_d T_v}{g}\,d(\ln p)$$
+        </div>
+        <div class="formula-id">式 (3.3-ref)</div>
+      </div>
+      <p class="note">
+        補足：観測で得られる気圧 $p$ と仮温度 $T_v$（または気温 $T$）から静水圧平衡の関係を積分することで、各気圧面に対応する高度 $z$ を計算できます。
+      </p>
+    </section>
+
+    <section>
+      <h2>等圧面と等高度線の対応</h2>
+      <p>
+        世界各地で得られた高層観測データを地図上に記入したものが<strong>高層天気図</strong>です。
+        地上天気図のように一定の高度（たとえば $5\text{ km}$ の水平面）に値を記入する代わりに、高層天気図では一定の気圧をもつ面（<strong>等圧面</strong>、たとえば $500\text{ hPa}$ 面）における値を記入します。
+      </p>
+      <p>
+        気圧は高度とともに単調に減少するため、気温などを高度の関数ではなく気圧の関数として扱うことができます。
+        そのため高層天気図では、等圧線のかわりに<strong>等高度線</strong>（指定した気圧面が同じ高度となる点を結んだ線）を描きます。
+      </p>
+
+      <h3>水平面上の等圧線と等圧面上の等高度線の1対1対応</h3>
+      <p>
+        たとえば高度 $3\text{ km}$ の水平面上で気圧が低い領域は、$700\text{ hPa}$ 等圧面では高度が低くなります。
+        また、水平面上で等圧線が密集する領域では、等圧面上でも等高度線の間隔が狭くなります。
+        このように、水平面上の等圧線と等圧面上の等高度線には<strong>1対1の対応</strong>が成り立ちます。
+      </p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="水平面上の等圧線と等圧面上の等高度線の1対1対応を示す模式図">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+
+          <!-- 高度軸 -->
+          <line x1="76" y1="255" x2="76" y2="35" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="58" y="258" font-size="12" text-anchor="end" fill="#1e293b">0</text>
+          <text x="58" y="205" font-size="12" text-anchor="end" fill="#1e293b">1</text>
+          <text x="58" y="148" font-size="12" text-anchor="end" fill="#1e293b">2</text>
+          <text x="58" y="92" font-size="12" text-anchor="end" fill="#1e293b">3</text>
+          <text x="26" y="165" font-size="12" text-anchor="middle" fill="#1e293b" transform="rotate(-90 26 165)">高度 (km)</text>
+          <line x1="26" y1="205" x2="26" y2="178" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+          <!-- 破線（基準高度の水平面） -->
+          <line x1="76" y1="201" x2="540" y2="201" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <line x1="76" y1="144" x2="540" y2="144" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <line x1="76" y1="88" x2="540" y2="88" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+          <!-- 地表（0 km） -->
+          <line x1="76" y1="255" x2="540" y2="255" stroke="#1e293b" stroke-width="2"/>
+
+          <!-- 1,000 hPa -->
+          <path d="M 76 255 L 145 255 C 190 255, 220 262, 260 262 C 300 262, 330 245, 385 245 C 430 245, 470 255, 540 255" fill="none" stroke="#1e40af" stroke-width="2.4"/>
+          <text x="546" y="254" font-size="12" fill="#1e293b" font-weight="600">1,000 hPa</text>
+
+          <!-- 900 hPa -->
+          <path d="M 76 201 C 140 201, 175 224, 235 224 C 295 224, 335 184, 395 184 C 450 184, 485 201, 540 201" fill="none" stroke="#1e40af" stroke-width="2.4"/>
+          <text x="546" y="196" font-size="12" fill="#1e293b" font-weight="600">900 hPa</text>
+
+          <!-- 800 hPa -->
+          <path d="M 76 144 C 135 144, 175 174, 235 174 C 295 174, 335 118, 395 118 C 450 118, 485 144, 540 144" fill="none" stroke="#1e40af" stroke-width="2.4"/>
+          <text x="546" y="140" font-size="12" fill="#1e293b" font-weight="600">800 hPa</text>
+
+          <!-- 700 hPa -->
+          <path d="M 76 88 C 135 88, 175 124, 235 124 C 295 124, 335 60, 395 60 C 450 60, 485 88, 540 88" fill="none" stroke="#1e40af" stroke-width="2.4"/>
+          <text x="546" y="54" font-size="12" fill="#1e293b" font-weight="600">700 hPa</text>
+
+          <!-- L と H のラベル -->
+          <text x="235" y="114" font-size="13" font-weight="700" text-anchor="middle" fill="#0f766e">L</text>
+          <text x="395" y="76" font-size="13" font-weight="700" text-anchor="middle" fill="#1e40af">H</text>
+          <text x="235" y="278" font-size="13" font-weight="700" text-anchor="middle" fill="#0f766e">L</text>
+          <text x="395" y="278" font-size="13" font-weight="700" text-anchor="middle" fill="#1e40af">H</text>
+        </svg>
+      </div>
+      <p class="figure-caption">図3.3 1対1の対応をする水平面上の等圧線と等圧面上の等高度線（L：低気圧の中心、H：高気圧の中心）</p>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 30%;">
+              <col style="width: 35%;">
+              <col style="width: 35%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>等圧面<span class="unit">(hPa)</span></th>
+                <th>大体の高度<span class="unit">(km)</span></th>
+                <th>主な利用目安<span class="unit">(参考)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>100</td><td>約 15</td><td>成層圏下部付近</td></tr>
+              <tr><td>200</td><td>約 12</td><td>圏界面・ジェット付近</td></tr>
+              <tr><td>300</td><td>9〜10</td><td>対流圏上部・ジェット</td></tr>
+              <tr><td>500</td><td>5〜6</td><td>中層・寒気や気圧の谷</td></tr>
+              <tr><td>700</td><td>約 3</td><td>下層〜中層・湿潤域</td></tr>
+              <tr><td>850</td><td>1〜2</td><td>下層・気団や前線帯</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">表3.2 高層天気図の等圧面の例とその等圧面の大体の高度（日々の気象業務でよく用いられる代表的な面）</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>高層天気図（500 hPa例）から読み取れる特徴</h2>
+      <p>
+        元資料の<strong>図3.4（1982年7月23日21時の500 hPa天気図）</strong>では、等高度線（実線・$40\text{ m}$ おき）、等温線（破線・$3\text{ }^\circ\text{C}$ おき）、および風の矢羽根（長い矢羽根 $5\text{ m s}^{-1}$、短い矢羽根 $2.5\text{ m s}^{-1}$）が描かれており、高気圧（H）・低気圧（L）の中心位置が示されています。
+        ※地図の細かい数値・矢羽根は元画像の解像度上、読み取り誤差が生じるため、ここでは定性的な特徴を整理します。
+      </p>
+      <ol>
+        <li><strong>高度は一般に極にいくにつれ低くなる：</strong>南北方向の温度勾配に対応し、高緯度側ほど等圧面の高度が下がります。</li>
+        <li><strong>風は等高度線にほぼ平行に吹く：</strong>自由大気では地衡風平衡に近い状態となるため、流れは等高度線に沿います。</li>
+        <li><strong>等高度線の間隔が狭い地域では風速が強い：</strong>高度勾配（気圧傾度）が大きい領域ほど風速が強くなります（例：九州上空付近など）。</li>
+      </ol>
+
+      <div class="problem-box">
+        <p class="problem-title">確認問題：等圧面天気図の利点と読み取り</p>
+        <p>
+          <strong>問：</strong>高層天気図を一定高度の水平面ではなく等圧面で描く利点を1つ挙げ、また $500\text{ hPa}$ 天気図で等高度線の間隔が狭い領域について言えることを述べてください。
+        </p>
+        <p>
+          <strong>答：</strong>レーウィンゾンデ観測では各気圧点における気温・湿度などが得られるため、等圧面上に値をそのまま記入しやすい利点があります。また、等高度線の間隔が狭い領域では水平方向の高度勾配が大きく、一般に風速が強くなります。
+        </p>
+      </div>
+
+      <div class="footnotes">
+        <p>
+          † 等圧面上で高層天気図を描いた方が便利な点の1つは、高層気象観測がある気圧のところで気温や湿度を測定するため、観測値をそのまま等圧面上に記入しやすい点にあります。
+        </p>
+        <p>
+          † 図3.4の天気図は、1982年（昭和57年）7月23日に長崎地方で発生した豪雨時の事例であり、同時刻の $700\text{ hPa}$ 面や地上天気図とあわせて解析されます。
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.1節 理想気体の状態方程式｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html" class="active">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.1 理想気体の状態方程式</h1>
+      <p>気体の圧力・温度・密度（比容）を結びつける状態方程式と混合気体・乾燥空気の性質を整理します。</p>
+    </header>
+    <section>
+      <h2>1. 理想気体の状態方程式と基本法則</h2>
+      <p>気体の圧力・温度・密度（または比容）は互いに独立ではなく、<strong>状態方程式（equation of state）</strong>によって結ばれています。容積 $V$、質量 $m$、圧力 $p$、温度 $T$ の気体について、広い実験条件のもとで次の関係が成り立ちます。</p>
+      <div class="formula-box"><div class="formula-main">$$pV = mRT$$</div><div class="formula-id">式 (3.1)</div></div>
+      <ul>
+        <li>$R$：気体定数（gas constant）— 気体の種類に固有の定数</li>
+        <li>密度 $\rho = m/V$ を用いると：$p = R\rho T$（式 3.2）</li>
+        <li>比容 $\alpha = 1/\rho$ を用いると：$p\alpha = RT$（式 3.3）</li>
+      </ul>
+      <h3>特別な変化（ボイルの法則・シャルルの法則）</h3>
+      <ul>
+        <li><strong>ボイルの法則（Boyle's law）</strong>：温度 $T$ 一定の等温変化では、気体の容積は圧力に反比例します。</li>
+        <li><strong>シャルルの法則（Charles' law）</strong>：圧力 $p$ 一定の等圧変化では容積は温度に比例し、容積 $V$ 一定の定積変化では圧力は温度に比例します。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>2. キロモル・アボガドロの定数・一般気体定数</h2>
+      <p>物質量を表す単位として<strong>キロモル（kilomole, kmol）</strong>を導入します。分子量 $M$ の気体が $m\text{ kg}$ あるときのキロモル数 $n$ は次式で表されます。</p>
+      <div class="formula-box"><div class="formula-main">$$n = \frac{m}{M}\text{（キロモル）}$$</div><div class="formula-id">式 (3.4)</div></div>
+      <p>分子量 $M_1, M_2$ の2つの気体で同じ1キロモルの質量を $m_1, m_2$ とすると、$\dfrac{m_1}{M_1} = \dfrac{m_2}{M_2}$ となり、同じキロモル中には同じ個数の分子が含まれます。</p>
+      <ul>
+        <li><strong>アボガドロの定数（Avogadro's number）</strong>：1キロモルに含まれる分子数で、$N_A = 6.022 \times 10^{26}$ です。</li>
+        <li><strong>アボガドロの法則</strong>：同じ圧力・同じ温度のもとでは、同じ分子数の気体は同じ容積を占めます。</li>
+        <li><strong>一般気体定数 $R^*$</strong>：1キロモルの気体では $pV/T$ は気体の種類によらず一定値 $R^*$ となります。</li>
+      </ul>
+      <div class="formula-box"><div class="formula-main">$$\frac{pV}{T} = mR = MR = R^*$$</div><div class="formula-id">式 (3.5)</div></div>
+      <div class="formula-box"><div class="formula-main">$$MR = R^*$$</div><div class="formula-id">式 (3.6)</div></div>
+      <p>$T = 273.15\text{ K}$、$p = 1\text{ 気圧} = 1013.25\text{ hPa}$ のとき、1キロモルの気体の容積は $V = 22.415\text{ l}$ と実測されるため、$R^* = 8.3143 \times 10^3\text{ J K}^{-1}\text{ kmol}^{-1}$ となります。</p>
+    </section>
+    <section>
+      <h2>3. 混合気体と乾燥空気の状態方程式</h2>
+      <p>混合気体を構成する $i$ 番目の成分気体が、混合気体と同じ温度・同じ容積を占めるときの圧力を<strong>分圧</strong> $p_i$ とします。</p>
+      <ul>
+        <li><strong>ドルトンの法則（Dalton's law）</strong>：$p = \sum_i p_i$（式 3.7）</li>
+        <li>成分気体の分子量 $M_i$、質量 $m_i$ より：$p = \dfrac{TR^*}{V}\sum_i \dfrac{m_i}{M_i}$（式 3.8）</li>
+        <li><strong>平均分子量 $\overline{M}$</strong> と <strong>気体定数 $\overline{R}$</strong>：$\overline{M} = \sum_i m_i \Big/ \sum_i \dfrac{m_i}{M_i}$、$\overline{R} = \dfrac{R^*}{\overline{M}}$（式 3.9）</li>
+        <li>混合気体の状態方程式：$p\alpha = \overline{R}T$（式 3.10）</li>
+      </ul>
+      <h3>乾燥空気の平均分子量と気体定数</h3>
+      <p>乾燥空気の平均分子量 $M_d$ は約 $28.96$ であり、$1\text{ kg}$ の乾燥空気に対する気体定数 $R_d$ は次式となります。</p>
+      <div class="formula-box"><div class="formula-main">$$R_d = \frac{R^*}{M_d} = 287\text{ J K}^{-1}\text{ kg}^{-1} = 287\text{ m}^2\text{ s}^{-2}\text{ K}^{-1}$$</div><div class="formula-id">式 (3.11)</div></div>
+    </section>
+    <section>
+      <h2>4. 例題・問題</h2>
+      <div class="problem-box">
+        <p class="problem-title">【問題3.1】金星大気の平均分子量と気体定数</p>
+        <p>金星の大気では容積比で $\text{CO}_2$ が $95\%$、$\text{N}_2$ が $5\%$ を占めているとして、金星大気の平均分子量および $1\text{ kg}$ の金星大気の気体定数を求めよ。ただし $\text{C, O, N}$ の原子量はそれぞれ $12, 16, 14$ とする。</p>
+        <p><strong>（答）</strong>平均分子量 $= 43.2$、気体定数 $= 192.5\text{ J K}^{-1}\text{ kg}^{-1}$。</p>
+      </div>
+      <div class="problem-box">
+        <p class="problem-title">【問題3.2】高度 $5\text{ km}$ における気球の容積</p>
+        <p>容積 $0.01\text{ m}^3$ まで耐えられる気球に質量 $0.01\text{ kg}$ の乾燥空気をつめて、高度 $5\text{ km}$ で放球したら気球は破裂するか。この高度の気圧は $540\text{ hPa}$、気温は $-17\,^\circ\text{C}$ とする。</p>
+        <p><strong>（答）</strong>$540\text{ hPa} = 5.4 \times 10^4\text{ Pa}$、$-17\,^\circ\text{C} = 256\text{ K}$。式 (3.1) より $V = \dfrac{0.01 \times 287 \times 256}{5.4 \times 10^4} = 0.0136\text{ m}^3$ となり、気球は破裂する。</p>
+      </div>
+      <div class="footnotes">
+        <p>† Sir Robert Boyle（1627–91）：1662年にボイルの法則を発見。</p>
+        <p>† Jacques A. C. Charles（1746–1823）：フランスの物理・化学者かつ発明家。</p>
+        <p>†† Amedeo Avogadro（1776–1856）：1811年にアボガドロの仮説を発表。</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

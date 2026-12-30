@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.7節 大気中の水分｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html" class="active">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.7 大気中の水分</h1>
+      <p>相対湿度・混合比・仮温度・露点温度・湿球温度といった大気中の水蒸気量を表す各指標と、それらの関係および気象解析での活用を整理します。</p>
+    </header>
+
+    <section>
+      <h2>(1) 相対湿度（relative humidity）</h2>
+      <p>
+        <strong>相対湿度</strong>とは、単位容積内の水蒸気の量と、その時点の温度に対応する飽和水蒸気密度の比であり、ふつうパーセント（%）で表します[cite: 18]。
+      </p>
+
+      <div class="problem-box">
+        <p class="problem-title">【問題 3.7】次の3つの地点における単位容積中の水蒸気の量を求めよ。</p>
+        <p>
+          (a) サハラ砂漠のある地点で気温 $40\,^\circ\text{C}$、相対湿度 $20\%$、(b) 熱帯海洋上のある地点で気温 $30\,^\circ\text{C}$、相対湿度 $80\%$、(c) 南極大陸のある地点で気温 $-40\,^\circ\text{C}$、相対湿度 $80\%$。[cite: 18]
+        </p>
+        <p>
+          <strong>（答）</strong>(a) $10.2\text{ g m}^{-3}$、(b) $24.3\text{ g m}^{-3}$、(c) $0.1\text{ g m}^{-3}$。降雨量は大気中の水蒸気の量によって大きく左右されますが、この量は気温と相対湿度の両方に依存します。[cite: 18]
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>(2) 混合比（mixing ratio）と仮温度</h2>
+      <p>
+        <strong>混合比 $w$</strong> は、水蒸気密度 $\rho_v$（単位容積の空気に含まれている水蒸気の質量、絶対湿度ともいう）と乾燥空気の密度 $\rho_d$ の比として定義されます[cite: 19]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$w = \frac{\rho_v}{\rho_d}$$</div>
+        <div class="formula-id">式 (3.38)</div>
+      </div>
+
+      <p>
+        水蒸気の分圧を $e$、湿った空気全体の圧力を $p$ とすると、乾燥空気の分圧は $p - e$ です。水蒸気も理想気体の状態方程式に従います[cite: 19]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$e = R_v \rho_v T$$</div>
+        <div class="formula-id">式 (3.39)</div>
+      </div>
+
+      <p>
+        ここで $R_v$ は水蒸気に対する気体定数です。水の分子量 $M_v = 18.016$ から、$R_v$ および乾燥空気の気体定数 $R_d$ との比 $\varepsilon$ は次のように求まります[cite: 19]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$R_v = \frac{R^*}{M_v} = 461\text{ J K}^{-1}\text{ kg}^{-1}$$</div>
+        <div class="formula-id">式 (3.40)</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\frac{R_d}{R_v} = \frac{M_v}{M_d} \equiv \varepsilon = 0.622$$</div>
+        <div class="formula-id">式 (3.41)</div>
+      </div>
+
+      <p>一方、$1\text{ kg}$ の乾燥空気の状態方程式は次の通りです[cite: 19]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$p - e = R_d \rho_d T$$</div>
+        <div class="formula-id">式 (3.42)</div>
+      </div>
+
+      <p>式 (3.38)、(3.39)、(3.41)、(3.42) から、混合比は分圧を用いて次のように表せます[cite: 19]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$w = \frac{e}{p-e}\frac{R_d}{R_v} = 0.622\frac{e}{p-e}$$</div>
+        <div class="formula-id">式 (3.43)</div>
+      </div>
+
+      <p>
+        ふつう $e/p$ は $0.04$ を越えないため、分母の $p$ に比べて $e$ を省略した近似式がよく用いられます。飽和水蒸気圧 $e_s$ に対する飽和空気の混合比 $w_s$ も同様に書けます[cite: 19]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$w \simeq 0.622\frac{e}{p}$$</div>
+        <div class="formula-id">式 (3.44)</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-main">$$w_s \simeq 0.622\frac{e_s}{p}$$</div>
+        <div class="formula-id">式 (3.45)</div>
+      </div>
+
+      <p class="note">
+        $e_s$ は温度だけの関数ですが、$w_s$ は温度と気圧の両方の関数です[cite: 19]。
+      </p>
+
+      <div class="problem-box">
+        <p class="problem-title">【問題 3.8】気圧 $1{,}000\text{ hPa}$、温度 $20\,^\circ\text{C}$、相対湿度 $50\%$ の空気の混合比を求めよ。</p>
+        <p><strong>（答）</strong>$7.3 \times 10^{-3}\text{ kg kg}^{-1}$。[cite: 20]</p>
+      </div>
+
+      <h3>湿潤空気の状態方程式と仮温度</h3>
+      <p>乾燥空気と水蒸気の混合気体である湿潤空気の気体定数 $R_m$ は次のように近似されます[cite: 20]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$R_m = R_d \frac{1 + \frac{w}{\varepsilon}}{1 + w} \simeq R_d\left[1 + \left(\frac{1}{\varepsilon} - 1\right)w\right] = R_d(1 + 0.61w)$$</div>
+        <div class="formula-id">式 (3.46)</div>
+      </div>
+
+      <p>したがって、<strong>仮温度（virtual temperature）</strong> $T_v$ を導入すると、湿潤空気の状態方程式は見かけ上、乾燥大気と同じ形で表せます[cite: 20]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$p\alpha = R_d T_v$$</div>
+        <div class="formula-id">式 (3.47)</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-main">$$T_v = (1 + 0.61w)T$$</div>
+        <div class="formula-id">式 (3.48)</div>
+      </div>
+
+      <p>
+        仮温度は、混合比 $w$ をもつ湿潤空気と同圧・同比容の乾燥大気がもつべき仮想的な温度です。$w$ は $0.03$ を越すことはあまりないため、簡略化のために湿潤大気に対しても乾燥大気の状態方程式を用いることがあります[cite: 20]。
+      </p>
+    </section>
+
+    <section>
+      <h2>(3) 露点温度と (4) 湿球温度</h2>
+      <h3>露点温度（dew point temperature）</h3>
+      <p>
+        水蒸気を含む空気の温度が下がっていき、その水蒸気密度を飽和水蒸気密度とする温度に達すると空気が飽和し、露を結びます。この温度を<strong>露点温度（$T_d$）</strong>と呼びます[cite: 20]。
+        露点温度が高いほど空気中の水蒸気量は多く、またある温度に対しては露点温度が高いほど相対湿度が高くなります[cite: 20]。
+      </p>
+
+      <h3>湿球温度（wet bulb temperature）</h3>
+      <p>
+        相対湿度を測る測器の一つである乾湿温度計では、一方の水銀温度計の水銀溜を湿ったガーゼで包み、風に当てて十分に水を蒸発させてから読み取ります。この値が<strong>湿球温度（$T_w$）</strong>です[cite: 20]。
+        空気が乾いているほど蒸発が盛んになるため、乾球温度 $T$ と湿球温度 $T_w$ の差が大きくなります[cite: 20]。
+      </p>
+      <p>
+        吹き込む空気の混合比 $w$ を飽和混合比とする温度が $T_d$ であるのに対し、ガーゼからの蒸発で混合比が $w'$ となって湿球を離れる空気について $w'$ を飽和混合比とする温度が $T_w$ です。$w &lt; w'$ なので、一般に <strong>$T_d &lt; T_w &lt; T$</strong> が成り立ちます[cite: 20]。
+      </p>
+      <p>
+        $w' - w$ だけの蒸発（潜熱 $L$）によって温度が $T$ から $T_w$ まで下がったため、次の関係が成り立ちます[cite: 21]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$L(w' - w) = C_p(T - T_w)$$</div>
+        <div class="formula-id">式 (3.49)</div>
+      </div>
+
+      <p>$T_w$ に対応する飽和水蒸気圧を $e_s$ とすれば、式 (3.44) から次式が得られます[cite: 21]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$e_s - e = \frac{C_p p}{\varepsilon L}(T - T_w)$$</div>
+        <div class="formula-id">式 (3.50)</div>
+      </div>
+
+      <p>
+        水泳後に冷たく感じたり汗が蒸発して涼しく感じたりするのは、皮膚についた水が蒸発して皮膚の温度が湿球温度まで下がるためです。地球表面上で湿球温度が体温（約 $37\,^\circ\text{C}$）以上になることはめったにありません[cite: 21]。
+      </p>
+
+      <div class="problem-box">
+        <p class="problem-title">【問題 3.9】プールから上がったとき、次の2つのどちらの場合に余計冷たく感ずるか。</p>
+        <p>(a) $T = 40\,^\circ\text{C}$ で相対湿度 $= 10\%$、(b) $T = 25\,^\circ\text{C}$ で相対湿度 $= 80\%$。[cite: 22]</p>
+        <p>
+          <strong>（答）</strong>図3.8によれば (a) の場合は $T_w = 18.5\,^\circ\text{C}$、(b) の場合は $T_w = 22.5\,^\circ\text{C}$ です。したがって気温が $40\,^\circ\text{C}$ あっても風が吹いていて蒸発がよく起これば、(a) の場合の方が余計冷たく感じます。[cite: 22]
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>混合比の保存条件と水平分布の例</h2>
+      <p>
+        空気塊は風とともに移動・上昇して温度や圧力が変わりますが、次の3条件が満たされればその空気塊の<strong>混合比は変化しません</strong>。したがって混合比の分布変化を追うことで大気の動きの見当をつけることができます[cite: 23]。
+      </p>
+      <ol>
+        <li>空気塊が不飽和で水蒸気の凝結が起こらないこと</li>
+        <li>上方から雨粒が落ちてきて雨粒から蒸発が起こることがないこと</li>
+        <li>まわりの違った混合比をもつ空気と混合しないこと[cite: 23]</li>
+      </ol>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 24%;">
+              <col style="width: 30%;">
+              <col style="width: 46%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>図3.9<span class="unit">(高度面)</span></th>
+                <th>影付き領域<span class="unit">(混合比の目安)</span></th>
+                <th>主な特徴<span class="unit">(1982年7月23日21時)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center-cell">(a) 地表面</td>
+                <td>$&gt; 20\text{ g kg}^{-1}$</td>
+                <td class="label-cell">梅雨前線を境に南の湿った空気と北の乾燥空気が明瞭に分かれ、湿舌が南西から九州へ延びる</td>
+              </tr>
+              <tr>
+                <td class="center-cell">(b) $700\text{ hPa}$</td>
+                <td>$&gt; 8\text{ g kg}^{-1}$</td>
+                <td class="label-cell">前線・低気圧付近の上昇気流と中国南部〜九州への強い西風により、湿舌が西から九州へ延びる</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">一般に混合比は地表面に近いほど大きな値をもちます。図3.9では等値線が $2\text{ g kg}^{-1}$ おきに引かれています[cite: 22, 23]。</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

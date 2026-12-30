@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.8節 湿潤断熱減率｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html" class="active">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.8 湿潤断熱減率</h1>
+      <p>飽和した空気塊が断熱的に上昇するときの温度低下率（湿潤断熱減率）、保存量である相当温位、およびエマグラムを用いた熱力学量の読み取り方を整理します。</p>
+    </header>
+
+    <section>
+      <h2>湿潤断熱減率の定性的な理解と目安</h2>
+      <p>
+        水蒸気で飽和している空気塊を断熱的に上昇させると、断熱膨張によって温度が下がると同時に、その下がった温度に対応する飽和水蒸気密度も下がるため、余分な水蒸気が<strong>凝結（氷点下ならば昇華）</strong>します[cite: 24]。
+        この際に<strong>潜熱</strong>が放出されて空気塊を暖めるため、上昇に伴う温度の下がり方は不飽和空気塊（乾燥断熱減率 $\Gamma_d$）よりも小さくなります[cite: 24]。
+      </p>
+      <p>
+        このように飽和した空気塊が断熱的に上昇するとき、温度が高度とともに減少する割合を<strong>湿潤断熱減率（moist adiabatic lapse rate）</strong>と呼びます[cite: 24]。
+        その値は空気塊のはじめの温度や圧力によって異なり、温度が高いほど飽和空気塊が含みうる水蒸気量が大きいため凝結量が多く、温度の下がり方は小さくなります[cite: 24, 25]。
+      </p>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 34%;">
+              <col style="width: 28%;">
+              <col style="width: 38%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>高度・条件<span class="unit">(目安)</span></th>
+                <th>湿潤断熱減率<span class="unit">($^\circ\text{C km}^{-1}$)</span></th>
+                <th>特徴<span class="unit">(水蒸気量との関係)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-cell">大気下層の暖かい空気塊</td>
+                <td>約 4</td>
+                <td class="label-cell">水蒸気量が多く潜熱放出が大きい</td>
+              </tr>
+              <tr>
+                <td class="label-cell">対流圏中層の典型的な値</td>
+                <td>6〜7</td>
+                <td class="label-cell">乾燥断熱減率（約 10）より小さい</td>
+              </tr>
+              <tr>
+                <td class="label-cell">対流圏上層</td>
+                <td>$\simeq \Gamma_d$</td>
+                <td class="label-cell">低温で水蒸気量が少なく乾燥断熱減率とほぼ同じ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">湿潤断熱減率のおおまかな高度・温度依存性の目安[cite: 25]。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>湿潤断熱減率 $\Gamma_m$ の導出</h2>
+      <p>
+        乾燥空気 $1\text{ kg}$ の質量をもち水蒸気で飽和している空気塊を微小量 $\Delta z$ だけ断熱的に上昇させたとします[cite: 25]。
+        圧力と温度は $(p, T)$ から $(p+\Delta p, T+\Delta T)$ に変化し、飽和混合比も $w_s$ から $w_s + \Delta w_s$ に変化するため、余分な $-\Delta w_s$ の水蒸気が凝結（または昇華）して $-L\Delta w_s$ の熱が放出されます[cite: 25]。
+      </p>
+      <p>飽和混合比 $w_s$ の定義式 (3.45) より次式が成り立ちます[cite: 25]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$w_s + \Delta w_s = \varepsilon \frac{e_s\left(1 + \frac{\Delta e_s}{e_s}\right)}{p\left(1 + \frac{\Delta p}{p}\right)} \simeq w_s\left(1 + \frac{\Delta e_s}{e_s}\right)\left(1 - \frac{\Delta p}{p}\right)$$</div>
+        <div class="formula-id">式 (3.51)</div>
+      </div>
+
+      <p>近似的に $\Delta w_s = w_s\left(\frac{\Delta e_s}{e_s} - \frac{\Delta p}{p}\right)$ であり、$e_s$ は $T$ だけの関数なので次式のように書けます[cite: 25]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Delta w_s = w_s\left(\frac{1}{e_s}\frac{\Delta e_s}{\Delta T}\Delta T - \frac{\Delta p}{p}\right)$$</div>
+        <div class="formula-id">式 (3.52)</div>
+      </div>
+
+      <p>
+        凝結で放出された潜熱が水蒸気や水滴を暖める影響は小さいため無視し、熱力学の第一法則（式 3.26）で $\Delta Q = -L\Delta w_s$ とすると次式が得られます[cite: 25]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$-L\left(\frac{\varepsilon}{p}\frac{\Delta e_s}{\Delta T}\Delta T - w_s\frac{\Delta p}{p}\right) = C_p \Delta T - \alpha \Delta p$$</div>
+        <div class="formula-id">式 (3.53)</div>
+      </div>
+
+      <p>
+        両辺を $\Delta z$ で除し、静水圧平衡の式を使って整理すると、湿潤断熱減率 $\Gamma_m$ が次のように求められます（$\Gamma_d = g/C_p$ は乾燥断熱減率）[cite: 25]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\Gamma_m = -\frac{\Delta T}{\Delta z} = \Gamma_d \frac{1 + \dfrac{L w_s}{R_d T}}{1 + \dfrac{\varepsilon L}{C_p p}\dfrac{\Delta e_s}{\Delta T}}$$</div>
+        <div class="formula-id">式 (3.54)</div>
+      </div>
+
+      <div class="problem-box">
+        <p class="problem-title">【問題 3.10】表3.3を用い、気圧 $700\text{ hPa}$、気温 $10\,^\circ\text{C}$ で飽和している空気の湿潤断熱減率を求めよ。</p>
+        <p>ただし $C_p = 1004\text{ J K}^{-1}\text{ kg}^{-1}$、凝結の潜熱 $L = 2.5 \times 10^6\text{ J kg}^{-1}$ とする[cite: 25]。</p>
+        <p>
+          <strong>（答）</strong>表3.3より温度 $10\,^\circ\text{C}$ で $e_s = 12.28\text{ hPa}$、温度 $8\,^\circ\text{C}$ で $e_s = 10.73\text{ hPa}$ です[cite: 25]。したがって $\Delta e_s / \Delta T = 0.775\text{ hPa K}^{-1}$ となります[cite: 26]。
+          また温度 $10\,^\circ\text{C}$、気圧 $700\text{ hPa}$ のときの飽和混合比は $w_s = 10.9 \times 10^{-3}\text{ kg kg}^{-1}$ です[cite: 26]。
+          これらを式 (3.54) に代入すると、<strong>$\Gamma_m = 0.49\,\Gamma_d$、すなわち $\Gamma_m = 4.8\,^\circ\text{C km}^{-1}$</strong> となります[cite: 26]。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>相当温位（equivalent potential temperature）</h2>
+      <p>
+        乾燥空気塊の断熱変化では温位 $\theta$ が保存されましたが、飽和した空気塊が断熱的に上昇するときには、次のように定義される<strong>相当温位 $\theta_e$</strong> が保存されます[cite: 26]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\theta_e = \theta \exp\left(\frac{L w_s}{C_p T}\right)$$</div>
+        <div class="formula-id">式 (3.55)</div>
+      </div>
+
+      <p>厳密には、乾燥空気の分圧 $p - e$ を用いて定義した乾燥温位 $\theta_d$ を使って表します（多くの場合 $e \ll p$ なので式 3.55 を用います）[cite: 26]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\theta_d = T\left(\frac{p_0}{p-e}\right)^{R_d / C_p}$$</div>
+        <div class="formula-id">式 (3.56)</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\theta_e = \theta_d \exp\left(\frac{L w_s}{C_p T}\right)$$</div>
+        <div class="formula-id">式 (3.57)</div>
+      </div>
+
+      <h3>式 (3.55) の導出</h3>
+      <p>
+        式 (3.26) と式 (3.34) から、湿った空気塊に熱量 $dQ$ が加えられたとき温位が $d\theta$ 上昇すると $\frac{dQ}{T} = C_p \frac{d\theta}{\theta}$ が成り立ちます[cite: 26]。
+        飽和空気塊の上昇では $dQ = -L\,dw_s$ であるから、次式が得られます[cite: 26]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$-\frac{L}{C_p T}dw_s = \frac{d\theta}{\theta}$$</div>
+        <div class="formula-id">式 (3.58)</div>
+      </div>
+
+      <p>
+        対流圏内では一般に $\frac{dw_s}{w_s} \gg \frac{dT}{T}$ であり、$L/C_p$ は温度によってあまり変化しないため、次の近似を用いて式 (3.58) を積分します[cite: 26, 27]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$\frac{L}{C_p T}dw_s \approx d\left(\frac{L w_s}{C_p T}\right)$$</div>
+        <div class="formula-id">式 (3.59)</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-main">$$-\frac{L w_s}{C_p T} = \ln\theta + \text{積分定数}$$</div>
+        <div class="formula-id">式 (3.60)</div>
+      </div>
+
+      <p>上層で低温となり $w_s \to 0$ となときの $\theta$ の値を $\theta_e$ とおけば次式となり、式 (3.55) が導かれます[cite: 27]。</p>
+
+      <div class="formula-box">
+        <div class="formula-main">$$-\frac{L w_s}{C_p T} = \ln\frac{\theta}{\theta_e}$$</div>
+        <div class="formula-id">式 (3.61)</div>
+      </div>
+
+      <p>
+        <strong>物理的意味：</strong>飽和空気塊を断熱上昇させて水蒸気をすべて凝結・降水として落下させ、放出された潜熱をすべて乾燥空気の温度上昇に使った後、完全に乾燥した空気塊を再び断熱圧縮して $1{,}000\text{ hPa}$ の高さまで戻したときにもつ温度が相当温位 $\theta_e$ です[cite: 27]。
+        不飽和の空気塊の場合は、まず飽和に達するまで乾燥断熱的に上昇させ、その高度での $T, \theta, w_s$ を式 (3.55) に代入して求めます[cite: 27]。
+      </p>
+    </section>
+
+    <section>
+      <h2>エマグラムと熱力学諸量の関係</h2>
+      <p>
+        日本で最もよく使われている断熱図が<strong>エマグラム</strong>です[cite: 27]。横軸には温度を等間隔にとり、縦軸には高度の代わりにほぼ高度に比例する気圧の自然対数（$-R_d \ln p$）をとっています[cite: 27, 28]。
+      </p>
+      <ul>
+        <li><strong>乾燥断熱線群（実線）：</strong>左上がりのほぼ直線で、温位 $\theta$ の値が $10\text{ K}$ ごとに書き込まれています。</li>
+        <li><strong>湿潤断熱線群（一点鎖線）：</strong>乾燥断熱線よりやや立っており、上空へいくほど乾燥断熱線に接近します。湿球温位 $\theta_w$ の値が書き込まれています。</li>
+        <li><strong>等飽和混合比線群（点線）：</strong>左上がりの傾きの大きいほぼ直線で、$\text{g kg}^{-1}$ 単位で混合比の値が書き込まれています[cite: 28]。</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 280" width="640" height="280" role="img" aria-label="エマグラム上で乾燥断熱線・湿潤断熱線・等飽和混合比線および持ち上げ凝結高度を示す模式図">
+          <defs>
+            <marker id="arr-ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+
+          <!-- 座標軸 -->
+          <line x1="90" y1="230" x2="580" y2="230" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-ax)"/>
+          <line x1="90" y1="230" x2="90" y2="25" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-ax)"/>
+          <text x="545" y="252" font-size="12" fill="#1e293b">温度 →</text>
+          <text x="48" y="130" font-size="12" text-anchor="middle" fill="#1e293b" transform="rotate(-90 48 130)">← 気圧 / 高度 →</text>
+          <text x="76" y="234" font-size="11" text-anchor="end" fill="#1e293b">1,000</text>
+          <text x="76" y="248" font-size="10" text-anchor="end" fill="#64748b">(hPa)</text>
+          <text x="76" y="196" font-size="12" text-anchor="end" fill="#1e293b">p</text>
+
+          <!-- 水平線 p -->
+          <line x1="90" y1="192" x2="540" y2="192" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+          <!-- 乾燥断熱線 (初期状態 -> LCL -> θ) -->
+          <line x1="255" y1="45" x2="465" y2="230" stroke="#1e40af" stroke-width="2.2"/>
+          <text x="315" y="96" font-size="11" fill="#1e40af" font-weight="700" transform="rotate(41 315 96)">乾燥断熱線</text>
+
+          <!-- 等飽和混合比線 (Td -> LCL) -->
+          <line x1="335" y1="230" x2="290" y2="45" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,4"/>
+          <text x="275" y="62" font-size="11" fill="#64748b">等飽和混合比線</text>
+
+          <!-- 湿潤断熱線 (LCL -> 上空 & 下へ θw) -->
+          <path d="M 311 94 C 345 140, 378 188, 405 230" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="8,4,2,4"/>
+          <path d="M 311 94 C 292 70, 280 54, 270 38" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="8,4,2,4"/>
+          <text x="348" y="176" font-size="11" fill="#0f766e" font-weight="700">湿潤断熱線</text>
+
+          <!-- 上空の乾燥断熱線 (-> θe) -->
+          <line x1="335" y1="45" x2="545" y2="230" stroke="#1e40af" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+          <!-- 重要な点 -->
+          <circle cx="422" cy="192" r="5" fill="#ffffff" stroke="#1e40af" stroke-width="2.2"/>
+          <circle cx="422" cy="192" r="2.2" fill="#1e40af"/>
+          <text x="434" y="188" font-size="12" font-weight="700" fill="#1e40af">T</text>
+
+          <circle cx="326" cy="192" r="4" fill="#64748b"/>
+          <text x="314" y="208" font-size="12" fill="#1e293b">T_d</text>
+
+          <circle cx="380" cy="192" r="4" fill="#0f766e"/>
+          <text x="374" y="208" font-size="12" fill="#0f766e">T_w</text>
+
+          <!-- 持ち上げ凝結高度 (LCL) -->
+          <circle cx="311" cy="94" r="5" fill="#0f766e"/>
+          <text x="298" y="110" font-size="12" font-weight="700" text-anchor="end" fill="#0f766e">持ち上げ凝結高度</text>
+
+          <!-- 下軸のラベル -->
+          <text x="405" y="250" font-size="12" font-weight="700" text-anchor="middle" fill="#0f766e">θ_w</text>
+          <text x="465" y="250" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">θ</text>
+          <text x="545" y="250" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">θ_e</text>
+        </svg>
+      </div>
+      <p class="figure-caption">図3.11の模式化：エマグラム上で気圧 $p$・気温 $T$・露点 $T_d$ から温位 $\theta$、持ち上げ凝結高度、湿球温位 $\theta_w$、相当温位 $\theta_e$ を読み取る関係[cite: 28, 29]。</p>
+
+      <h3>エマグラムを用いた読み取り手順</h3>
+      <ol>
+        <li><strong>温位 $\theta$：</strong>気圧 $p$ と気温 $T$ をプロットし、その点を通る乾燥断熱線を下（$p = 1{,}000\text{ hPa}$）にたどって交わる点の温度を読み取ります[cite: 28]。</li>
+        <li><strong>持ち上げ凝結高度：</strong>乾燥断熱線を上にたどり、実測の混合比と等しい等飽和混合比線（または露点 $T_d$ を通る等飽和混合比線）に達した点が飽和する高度（ほぼ雲底の高度）を与えます[cite: 28, 29]。</li>
+        <li><strong>湿球温位 $\theta_w$：</strong>持ち上げ凝結高度から湿潤断熱線を下にたどり、$p = 1{,}000\text{ hPa}$ と交わる点の温度が湿球温位 $\theta_w$ です。相当温位と同じく、断熱変化で保存されます[cite: 28, 29]。</li>
+      </ol>
+      <p class="note">
+        レーウィンゾンデの観測データをエマグラム上にプロットすることで、大気の静的安定度（3.9節）を判定することができます[cite: 29]。
+      </p>
+    </section>
+  </div>
+</body>
+</html>

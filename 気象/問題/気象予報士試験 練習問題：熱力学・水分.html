@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気象予報士試験 練習問題：熱力学・水分</title>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f4f7f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #1a365d;
+      border-bottom: 3px solid #2b6cb0;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    .common-note {
+      background-color: #edf2f7;
+      border-left: 5px solid #4a5568;
+      padding: 12px 18px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+    .question-card {
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+    .question-header {
+      background-color: #2b6cb0;
+      color: #fff;
+      padding: 10px 20px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .question-body {
+      padding: 20px;
+      background-color: #ebf8ff;
+    }
+    .question-body p {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .sub-questions {
+      margin: 10px 0 0 0;
+      padding-left: 20px;
+      font-weight: bold;
+    }
+    details {
+      background-color: #fff;
+      border-top: 1px solid #cbd5e0;
+    }
+    summary {
+      padding: 12px 20px;
+      font-weight: bold;
+      color: #2b6cb0;
+      cursor: pointer;
+      background-color: #f8fafc;
+      user-select: none;
+    }
+    summary:hover {
+      background-color: #edf2f7;
+    }
+    .answer-content {
+      padding: 20px;
+      border-top: 1px dashed #cbd5e0;
+    }
+    .answer-badge {
+      display: inline-block;
+      background-color: #c6f6d5;
+      color: #22543d;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 6px 16px;
+      border-radius: 4px;
+      border-left: 5px solid #38a169;
+      margin-bottom: 15px;
+    }
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .step-list > li {
+      margin-bottom: 12px;
+    }
+    .step-title {
+      font-weight: bold;
+      color: #2d3748;
+    }
+    .formula {
+      background-color: #edf2f7;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: "Consolas", "Meiryo", monospace;
+      font-weight: bold;
+      display: inline-block;
+      margin: 3px 0;
+    }
+    .tip-box {
+      background-color: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-left: 4px solid #ed8936;
+      padding: 10px 15px;
+      border-radius: 4px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>気象予報士試験 練習問題：熱力学・水分（代表テーマ別）</h1>
+
+  <div class="common-note">
+    <strong>【共通条件・ポイント】</strong><br>
+    電卓なしで解けるよう、<strong>比例・差の引き算・単位のそろえ方</strong>を重視した構成です。<br>
+    特に指定がない限り、<strong>乾燥断熱減率は 1.0 ℃/100m</strong>、<strong>湿潤断熱減率は 0.5 ℃/100m</strong>、未飽和の空気塊が持ち上げられる際の<strong>露点温度の減率は 0.2 ℃/100m</strong> とします。
+  </div>
+
+  <!-- 第1問 -->
+  <div class="question-card">
+    <div class="question-header">第1問：断熱減率とフェーン現象（乾燥・湿潤の切り替え）</div>
+    <div class="question-body">
+      <p>
+        風上側の山麓（高度 0 m）で気温 24 ℃ の未飽和の空気塊が、高さ 2000 m の山頂を越えて風下側の山麓（高度 0 m）へ降りました。山頂で凝結が始まり、山越え中は湿潤断熱減率を 0.5 ℃/100m、乾燥断熱減率を 1.0 ℃/100m とします。風下側山麓の気温を求めてください。
+      </p>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：24 ℃</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">風上側（0 m → 2000 m）</span><br>
+            未飽和のまま上昇し、山頂で凝結に達したとみなします。<br>
+            気温変化：<span class="formula">-1.0 ℃/100m × 20 ＝ -20 ℃</span><br>
+            山頂の気温：<span class="formula">24 ℃ － 20 ℃ ＝ 4 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">風下側（2000 m → 0 m）</span><br>
+            潜熱放出の寄与が消え、乾燥断熱減率で下降・昇温します。<br>
+            気温変化：<span class="formula">+1.0 ℃/100m × 20 ＝ +20 ℃</span><br>
+            風下側山麓の気温：<span class="formula">4 ℃ ＋ 20 ℃ ＝ 24 ℃</span>
+          </li>
+        </ol>
+        <div class="tip-box">
+          <strong>【実戦のポイント】</strong>フェーン現象の典型ひっかけは「<strong>凝結して水分が抜けた分、下降時は乾燥断熱減率で温まる</strong>」ことです。今回は「山頂でちょうど凝結」の単純形なので、実戦では「山腹で凝結開始 → 山頂まで湿潤 → 山麓まで乾燥」の2段階に分けて計算します。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第2問 -->
+  <div class="question-card">
+    <div class="question-header">第2問：湿数と持ち上げ凝結高度（LCL）の目安</div>
+    <div class="question-body">
+      <p>
+        地上（高度 0 m）で気温 26 ℃、露点温度 18 ℃ の空気塊があります。乾燥断熱減率を 1.0 ℃/100m、露点温度の高度変化率（露点減率）を 0.2 ℃/100m とするとき、この空気塊が飽和に達する高度（LCLの概算）を求めてください。
+      </p>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：約 1000 m</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">地上の湿数（気温と露点の差）を求める</span><br>
+            <span class="formula">T － Td ＝ 26 ℃ － 18 ℃ ＝ 8 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">上昇に伴う湿数の縮まり方を求める</span><br>
+            乾燥断熱減率と露点減率の差で決まります。<br>
+            <span class="formula">(1.0 － 0.2) ℃/100m ＝ 0.8 ℃/100m</span>
+          </li>
+          <li>
+            <span class="step-title">湿数が 0 になる高度 z を求める</span><br>
+            <span class="formula">z ＝ (8 ÷ 0.8) × 100 m ＝ 1000 m</span>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第3問 -->
+  <div class="question-card">
+    <div class="question-header">第3問：温位と大気の安定度（鉛直分布の比較）</div>
+    <div class="question-body">
+      <p>
+        ある地点の 1000 hPa 面で気温 20 ℃、850 hPa 面で気温 14 ℃ です。乾燥断熱減率による 1000 hPa → 850 hPa の気温低下を 14 ℃ とするとき、この層の温位差（θ850 － θ1000）と、乾燥断熱に対する成層の安定度を判定してください。
+      </p>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：温位差 +8 K　／　乾燥断熱に対して絶対安定（中立より安定）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">1000 hPa 面の温位</span><br>
+            <span class="formula">θ1000 ＝ 20 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">850 hPa 面の温位</span><br>
+            乾燥断熱で 1000 hPa に戻すと 14 ＋ 14 ＝ 28 ℃ なので、<br>
+            <span class="formula">θ850 ＝ 28 ℃</span>
+          </li>
+          <li>
+            <span class="step-title">温位差と安定度の判定</span><br>
+            <span class="formula">θ850 － θ1000 ＝ 28 － 20 ＝ +8 K</span><br>
+            高度とともに温位が増加しているため、乾燥断熱に対して絶対安定（中立より安定）です。
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第4問 -->
+  <div class="question-card">
+    <div class="question-header">第4問：気体の状態方程式と空気密度の比較</div>
+    <div class="question-body">
+      <p>
+        同じ気圧（1000 hPa）で、空気Aの温度は 300 K、空気Bの温度は 270 K です。乾燥空気とみなすとき、空気Bの密度は空気Aの何倍ですか。
+      </p>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：約 1.11 倍（10/9 倍）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">理想気体の状態方程式から比例関係を確認する</span><br>
+            <span class="formula">p ＝ ρ Rd T</span> より、気圧 p が一定なら密度 ρ は絶対温度 T に<strong>反比例</strong>します。
+          </li>
+          <li>
+            <span class="step-title">密度の比を計算する</span><br>
+            <span class="formula">ρB / ρA ＝ TA / TB ＝ 300 / 270 ＝ 10/9 ≒ 1.11</span>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第5問 -->
+  <div class="question-card">
+    <div class="question-header">第5問：水蒸気圧・混合比・相対湿度の関係</div>
+    <div class="question-body">
+      <p>
+        ある気温における飽和水蒸気圧が 30 hPa、実際の水蒸気圧が 18 hPa です。このときの相対湿度を求め、全圧を 1000 hPa としたときの混合比の概算（ε ≒ 0.622）を求めてください。
+      </p>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：相対湿度 60 %　／　混合比 約 11.4 g/kg</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">相対湿度 RH を求める</span><br>
+            <span class="formula">RH ＝ (e / es) × 100 ＝ (18 / 30) × 100 ＝ 60 %</span>
+          </li>
+          <li>
+            <span class="step-title">混合比 w を求める</span><br>
+            乾燥空気の分圧：<span class="formula">p － e ＝ 1000 － 18 ＝ 982 hPa</span><br>
+            <span class="formula">w ≒ 0.622 × (18 / 982) ≒ 0.622 × 0.0183 ≒ 0.0114 kg/kg（約 11.4 g/kg）</span>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+</div>
+
+</body>
+</html>

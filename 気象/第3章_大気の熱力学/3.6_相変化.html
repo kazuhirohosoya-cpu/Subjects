@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.6節 相変化｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html" class="active">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.6 相変化</h1>
+      <p>大気中の水蒸気が固体・液体・気体へと変化する仕組みと潜熱、さらに飽和水蒸気圧・飽和水蒸気密度の温度依存性や過冷却水、沸点との関係を学びます。</p>
+    </header>
+
+    <section>
+      <h2>物質の三態と相変化・潜熱</h2>
+      <p>
+        一般に物質は固体・液体・気体の三つの形（相）をとります。水蒸気が気象学で特に重要な理由の一つは、地球大気に存在する温度の範囲内で、気体・液体・固体と自由に形を変えるためです[cite: 14]。
+      </p>
+      <ul>
+        <li><strong>固体（氷）：</strong>分子同士が電磁気的な力で相互に結合されており、わずかに振動することができます。</li>
+        <li><strong>液体（水）：</strong>分子は互いに滑り合って形を変えられますが、液体全体から逃げ出すことはできません。</li>
+        <li><strong>気体（水蒸気）：</strong>分子は相互に結合されておらず、不規則に飛び回っては他の分子と衝突しています[cite: 14]。</li>
+      </ul>
+      <p>
+        固体の温度を上げていくと分子の振動が激しくなり、やがて融解が始まります。融解中は加えた熱が分子の配置状態を変えることに使われるため、すべてが融けきるまで温度は上がりません[cite: 14]。
+        さらに加熱すると分子は他の分子との結合を断ち切るのに十分なエネルギーを得て自由になり、<strong>気化</strong>が起こります[cite: 14]。
+        逆に物質を冷やすことで、気体から液体、さらに固体へと変化します。このような変化を<strong>相変化（phase change）</strong>と呼びます[cite: 14, 15]。
+      </p>
+
+      <h3>相変化に伴う熱（潜熱：latent heat）</h3>
+      <p>相変化には大きなエネルギー（熱）の出入りが伴い、これを一般に<strong>潜熱（latent heat）</strong>といいます[cite: 15]。</p>
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 34%;">
+              <col style="width: 34%;">
+              <col style="width: 32%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>相変化の種類<span class="unit">(過程)</span></th>
+                <th>潜熱の名称<span class="unit">(熱の分類)</span></th>
+                <th>値<span class="unit">($\text{J kg}^{-1}$)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center-cell">氷 $\to$ 水</td>
+                <td class="center-cell">融解熱</td>
+                <td>$3.34 \times 10^5$</td>
+              </tr>
+              <tr>
+                <td class="center-cell">水 $\to$ 水蒸気</td>
+                <td class="center-cell">蒸発熱（凝結熱）</td>
+                <td>$2.50 \times 10^6$</td>
+              </tr>
+              <tr>
+                <td class="center-cell">氷 $\to$ 水蒸気</td>
+                <td class="center-cell">昇華の潜熱</td>
+                <td>$2.83 \times 10^6$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">水蒸気が凝結して液体の水になるときは、蒸発熱と同量の凝結熱を放出します。また、水分子が固体（氷）から直接気体へ逃げ出すときは、液体から蒸発するときよりも多量の熱を必要とします[cite: 15]。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>平衡状態と飽和水蒸気圧・飽和水蒸気密度</h2>
+      <p>
+        容器の一部に水を入れて密閉し、全体を一定温度に保つと、水面からは分子同士の結合を断った水分子が飛び出し（蒸発）、一方で水蒸気分子も絶えず水面に衝突して捕捉されます[cite: 15]。
+        やがて水面から出ていく分子数と入ってくる分子数がちょうど等しくなると、液相の水と気相の水が<strong>平衡状態</strong>に達し、この状態を空気が水蒸気で<strong>飽和（saturation）</strong>したといいます[cite: 15]。
+      </p>
+      <p>
+        飽和時の水蒸気の密度を<strong>飽和水蒸気密度</strong>、水蒸気が及ぼす圧力（分圧）を<strong>飽和水蒸気圧</strong>と呼びます。
+        これらは<strong>温度だけの関数</strong>であり、容器中に他の気体が存在していても平衡状態には無関係であるため、水蒸気の分圧だけを考えればよくなります[cite: 15]。同様に、固体の水（氷）と平衡状態にある水蒸気の密度・圧力も定義できます[cite: 15]。
+      </p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="密閉容器における蒸発と凝結の平衡状態の模式図">
+          <defs>
+            <marker id="arr-up" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/>
+            </marker>
+            <marker id="arr-down" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+          </defs>
+
+          <!-- 容器 -->
+          <rect x="190" y="20" width="260" height="150" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+          <!-- 水部分 -->
+          <rect x="191" y="112" width="258" height="57" rx="0" fill="#eff6ff"/>
+          <line x1="191" y1="112" x2="449" y2="112" stroke="#1e40af" stroke-width="2"/>
+
+          <!-- 分子（気相） -->
+          <circle cx="240" cy="52" r="4" fill="#0f766e"/>
+          <circle cx="295" cy="40" r="4" fill="#0f766e"/>
+          <circle cx="350" cy="58" r="4" fill="#0f766e"/>
+          <circle cx="400" cy="46" r="4" fill="#0f766e"/>
+          <circle cx="320" cy="72" r="4" fill="#0f766e"/>
+
+          <!-- 蒸発矢印 -->
+          <line x1="255" y1="126" x2="255" y2="82" stroke="#1e40af" stroke-width="2.4" marker-end="url(#arr-up)"/>
+          <line x1="305" y1="126" x2="305" y2="82" stroke="#1e40af" stroke-width="2.4" marker-end="url(#arr-up)"/>
+          <!-- 凝結矢印 -->
+          <line x1="355" y1="80" x2="355" y2="124" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr-down)"/>
+          <line x1="405" y1="80" x2="405" y2="124" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr-down)"/>
+
+          <!-- ラベル -->
+          <text x="175" y="96" font-size="12" font-weight="700" text-anchor="end" fill="#1e40af">蒸発する分子数</text>
+          <text x="465" y="96" font-size="12" font-weight="700" text-anchor="start" fill="#0f766e">捕捉される分子数</text>
+          <text x="320" y="146" font-size="13" font-weight="700" text-anchor="middle" fill="#1e40af">液相（水）</text>
+          <text x="320" y="190" font-size="12" text-anchor="middle" fill="#64748b">平衡状態：出ていく分子数 ＝ 入ってくる分子数（飽和）</text>
+        </svg>
+      </div>
+      <p class="figure-caption">密閉容器内での水と水蒸気の平衡状態（飽和）。温度が一定に保たれているとき、蒸発と捕捉の数が釣り合う[cite: 15]。</p>
+    </section>
+
+    <section>
+      <h2>飽和水蒸気圧・飽和水蒸気密度の温度依存性（表3.3）</h2>
+      <p>
+        表3.3から注意すべき重要な点は2つあります[cite: 15, 17]。
+      </p>
+      <ol>
+        <li><strong>温度上昇に伴う急増：</strong>温度とともに飽和水蒸気密度（飽和水蒸気圧）は急激に増加し、温度が<strong>$8\,^\circ\text{C}$ 高くなるごとに飽和水蒸気圧は約2倍</strong>になります[cite: 17]。</li>
+        <li><strong>過冷却水の存在：</strong>一般に $0\,^\circ\text{C}$ は氷点ですが、水をゆっくり冷やすと $0\,^\circ\text{C}$ をすぎてもなかなか凍りません。このように $0\,^\circ\text{C}$ 以下で液体でいる水を<strong>過冷却水</strong>といいます。したがって $0\,^\circ\text{C}$ 以下では、過冷却水に対する飽和水蒸気圧と氷面に対する飽和水蒸気圧の2つが存在し、これが雨を降らせるうえで重要な役割を果たします（4.6節参照）[cite: 17]。</li>
+      </ol>
+
+      <h3>表3.3（上部）：$0\,^\circ\text{C} \sim 50\,^\circ\text{C}$（水面に対して）</h3>
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 26%;">
+              <col style="width: 37%;">
+              <col style="width: 37%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>温度<span class="unit">($^\circ\text{C}$)</span></th>
+                <th>飽和水蒸気圧<span class="unit">(hPa)</span></th>
+                <th>飽和水蒸気密度<span class="unit">($\text{g m}^{-3}$)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>50</td><td>123.3</td><td>82.1</td></tr>
+              <tr><td>48</td><td>111.5</td><td>75.6</td></tr>
+              <tr><td>46</td><td>100.9</td><td>68.8</td></tr>
+              <tr><td>44</td><td>91.1</td><td>62.5</td></tr>
+              <tr><td>42</td><td>82.0</td><td>56.6</td></tr>
+              <tr><td>40</td><td>73.7</td><td>51.2</td></tr>
+              <tr><td>38</td><td>66.2</td><td>46.3</td></tr>
+              <tr><td>36</td><td>59.4</td><td>41.8</td></tr>
+              <tr><td>34</td><td>53.2</td><td>37.6</td></tr>
+              <tr><td>32</td><td>47.5</td><td>33.8</td></tr>
+              <tr><td>30</td><td>42.43</td><td>30.4</td></tr>
+              <tr><td>28</td><td>37.78</td><td>27.3</td></tr>
+              <tr><td>26</td><td>33.65</td><td>24.4</td></tr>
+              <tr><td>24</td><td>29.82</td><td>21.8</td></tr>
+              <tr><td>22</td><td>26.40</td><td>19.4</td></tr>
+              <tr><td>20</td><td>23.37</td><td>17.31</td></tr>
+              <tr><td>18</td><td>20.61</td><td>15.37</td></tr>
+              <tr><td>16</td><td>18.16</td><td>13.65</td></tr>
+              <tr><td>14</td><td>15.98</td><td>12.09</td></tr>
+              <tr><td>12</td><td>14.03</td><td>10.68</td></tr>
+              <tr><td>10</td><td>12.28</td><td>9.41</td></tr>
+              <tr><td>8</td><td>10.73</td><td>8.29</td></tr>
+              <tr><td>6</td><td>9.35</td><td>7.27</td></tr>
+              <tr><td>4</td><td>8.13</td><td>6.37</td></tr>
+              <tr><td>2</td><td>7.05</td><td>5.56</td></tr>
+              <tr><td>0</td><td>6.105</td><td>4.85</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">表3.3 氷・水面に対する飽和水蒸気圧および飽和水蒸気密度の温度依存性（$0\,^\circ\text{C} \sim 50\,^\circ\text{C}$）[cite: 16]。</p>
+      </div>
+
+      <h3>表3.3（下部）：$-40\,^\circ\text{C} \sim 0\,^\circ\text{C}$（過冷却水・氷に対して）</h3>
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 16%;">
+              <col style="width: 21%;">
+              <col style="width: 21%;">
+              <col style="width: 21%;">
+              <col style="width: 21%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>温度<span class="unit">($^\circ\text{C}$)</span></th>
+                <th>過冷却水<span class="unit">水蒸気圧 (hPa)</span></th>
+                <th>氷<span class="unit">水蒸気圧 (hPa)</span></th>
+                <th>過冷却水<span class="unit">密度 ($\text{g m}^{-3}$)</span></th>
+                <th>氷<span class="unit">密度 ($\text{g m}^{-3}$)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>6.105</td><td>6.105</td><td>4.85</td><td>4.85</td></tr>
+              <tr><td>-2</td><td>5.27</td><td>5.17</td><td>4.22</td><td>4.14</td></tr>
+              <tr><td>-4</td><td>4.54</td><td>4.37</td><td>3.66</td><td>3.53</td></tr>
+              <tr><td>-6</td><td>3.90</td><td>3.69</td><td>3.17</td><td>3.00</td></tr>
+              <tr><td>-8</td><td>3.34</td><td>3.10</td><td>2.74</td><td>2.54</td></tr>
+              <tr><td>-10</td><td>2.86</td><td>2.60</td><td>2.36</td><td>2.14</td></tr>
+              <tr><td>-12</td><td>2.44</td><td>2.18</td><td>2.03</td><td>1.81</td></tr>
+              <tr><td>-14</td><td>2.07</td><td>1.80</td><td>1.74</td><td>1.51</td></tr>
+              <tr><td>-16</td><td>1.75</td><td>1.51</td><td>1.48</td><td>1.28</td></tr>
+              <tr><td>-18</td><td>1.48</td><td>1.25</td><td>1.26</td><td>1.06</td></tr>
+              <tr><td>-20</td><td>1.24</td><td>1.04</td><td>1.07</td><td>0.892</td></tr>
+              <tr><td>-22</td><td>—</td><td>0.854</td><td>—</td><td>0.738</td></tr>
+              <tr><td>-24</td><td>—</td><td>0.702</td><td>—</td><td>0.612</td></tr>
+              <tr><td>-26</td><td>—</td><td>0.576</td><td>—</td><td>0.506</td></tr>
+              <tr><td>-28</td><td>—</td><td>0.468</td><td>—</td><td>0.414</td></tr>
+              <tr><td>-30</td><td>—</td><td>0.381</td><td>—</td><td>0.340</td></tr>
+              <tr><td>-32</td><td>—</td><td>0.310</td><td>—</td><td>0.279</td></tr>
+              <tr><td>-34</td><td>—</td><td>0.205</td><td>—</td><td>0.227</td></tr>
+              <tr><td>-36</td><td>—</td><td>0.202</td><td>—</td><td>0.185</td></tr>
+              <tr><td>-38</td><td>—</td><td>0.163</td><td>—</td><td>0.151</td></tr>
+              <tr><td>-40</td><td>—</td><td>0.131</td><td>—</td><td>0.122</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">注記：$-22\,^\circ\text{C} \sim -40\,^\circ\text{C}$ の過冷却水欄は元表で空欄です。$-34\,^\circ\text{C}$ の氷に対する飽和水蒸気圧は元資料の印刷表記に従い「0.205」としています（$-32\,^\circ\text{C}$ の 0.310 と $-36\,^\circ\text{C}$ の 0.202 の間）[cite: 16]。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>飽和水蒸気圧と水の沸点</h2>
+      <p>
+        水は、その飽和水蒸気圧がまわりの気圧と同じになるような温度で<strong>沸騰</strong>します[cite: 17]。
+        水の沸点が $100\,^\circ\text{C}$ であるのは地表面の平均気圧に対する値であり、気圧の低い高い山の頂上では沸点が下がるため、熱いコーヒーが飲めず、料理をするのに圧力鍋が必要となります[cite: 17]。
+      </p>
+
+      <div class="problem-box">
+        <p class="problem-title">【問題 3.6】人間の血液が水であるとし体温を $37\,^\circ\text{C}$ とすれば、体内の血液が沸騰するのは高度何 $\text{km}$ か。</p>
+        <p>
+          <strong>（答）</strong>$37\,^\circ\text{C}$ に対する飽和水蒸気圧は約 $62\text{ hPa}$ です。これを気圧とする高度を表3.1から読み取ると<strong>約 $19.4\text{ km}$</strong> となります。
+        </p>
+        <p>
+          ごくおおざっぱに見積もる場合は、高度が $5.5\text{ km}$ 増すごとに気圧が約半分になる目安を用います。地上の気圧を $1{,}000\text{ hPa}$ とすると、高度 $5.5\text{ km}$ で $500\text{ hPa}$、$11\text{ km}$ で $250\text{ hPa}$、$16.5\text{ km}$ で $125\text{ hPa}$、$22\text{ km}$ で $62.5\text{ hPa}$ となり、およそ $20\text{ km}$ 付近で沸騰する見当がつきます[cite: 17]。
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

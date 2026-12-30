@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 大気の熱力学｜気象学・熱力学 学習ノート</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.75;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.14);
+    }
+    header h1 { margin: 6px 0 8px; font-size: 1.75rem; }
+    header p { margin: 0; color: rgba(255, 255, 255, 0.92); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .card .num { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+    .card .title { font-size: 1.08rem; font-weight: 700; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>第3章 大気の熱力学</div>
+      <h1>気象学・熱力学 学習ノート（統一版）</h1>
+      <p>3.1節〜3.8節のHTMLスタイル・章表記・数式表示・表組・ナビゲーションを統一しました。</p>
+    </header>
+    <div class="grid">
+      <a class="card" href="3.1_理想気体の状態方程式.html"><div class="num">3.1節</div><div class="title">理想気体の状態方程式</div></a>
+      <a class="card" href="3.2_静水圧平衡.html"><div class="num">3.2節</div><div class="title">静水圧平衡</div></a>
+      <a class="card" href="3.3_高層気象観測と高層天気図.html"><div class="num">3.3節</div><div class="title">高層気象観測と高層天気図</div></a>
+      <a class="card" href="3.4_熱力学の第一法則.html"><div class="num">3.4節</div><div class="title">熱力学の第一法則</div></a>
+      <a class="card" href="3.5_乾燥断熱減率と温位.html"><div class="num">3.5節</div><div class="title">乾燥断熱減率と温位</div></a>
+      <a class="card" href="3.6_相変化.html"><div class="num">3.6節</div><div class="title">相変化</div></a>
+      <a class="card" href="3.7_大気中の水分.html"><div class="num">3.7節</div><div class="title">大気中の水分</div></a>
+      <a class="card" href="3.8_湿潤断熱減率.html"><div class="num">3.8節</div><div class="title">湿潤断熱減率</div></a>
+    </div>
+  </div>
+</body>
+</html>
