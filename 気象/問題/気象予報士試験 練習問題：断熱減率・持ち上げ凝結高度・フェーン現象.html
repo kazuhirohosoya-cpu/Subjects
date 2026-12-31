@@ -61,6 +61,16 @@
       padding-left: 20px;
       font-weight: bold;
     }
+    .choices {
+      list-style: none;
+      padding-left: 10px;
+      margin-top: 15px;
+      margin-bottom: 0;
+      font-weight: bold;
+    }
+    .choices li {
+      margin-bottom: 6px;
+    }
     details {
       background-color: #fff;
       border-top: 1px solid #cbd5e0;
@@ -98,9 +108,22 @@
     .step-list > li {
       margin-bottom: 12px;
     }
+    .step-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+    }
     .step-title {
       font-weight: bold;
       color: #2d3748;
+    }
+    .step-box .step-title {
+      color: #2b6cb0;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: block;
     }
     .formula {
       background-color: #edf2f7;
@@ -119,6 +142,38 @@
       border-radius: 4px;
       margin-top: 12px;
       font-size: 0.95rem;
+    }
+    .point-box {
+      background-color: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-left: 5px solid #ed8936;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .point-box h3 {
+      color: #c05621;
+      margin-top: 0;
+      font-size: 1.05rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e0;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    th {
+      background-color: #edf2f7;
+      color: #2d3748;
+    }
+    .highlight {
+      color: #e53e3e;
+      font-weight: bold;
     }
   </style>
 </head>
@@ -147,7 +202,7 @@
     <details>
       <summary>解答・解説を表示する</summary>
       <div class="answer-content">
-        <div class="answer-badge">正解：(1) 標高 1000 m　／　(2) 11.5 ℃</div>
+        <div class="answer-badge">正解：(1) 標高 1000 m ／ (2) 11.5 ℃</div>
         <ol class="step-list">
           <li>
             <span class="step-title">(1) 持ち上げ凝結高度（LCL）の算出</span><br>
@@ -272,6 +327,256 @@
         </ol>
         <div class="tip-box">
           <strong>【注意点】</strong>スタート地点が標高 0 m ではないため、「持ち上げられる距離（1000 m）」にスタートの標高（200 m）を足して「飽和する標高（1200 m）」を正確に出すことがポイント。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第5問（フェーン現象と断熱減率） -->
+  <div class="question-card">
+    <div class="question-header">第5問：フェーン現象と断熱減率の計算（選択式）</div>
+    <div class="question-body">
+      <p>
+        標高 0 m の海上で気温 25 ℃、露点温度 17 ℃ の湿った空気塊が、標高 2000 m の山を越えて反対側の標高 0 m の平地に吹き降りた。<br>
+        上昇中に凝結した水蒸気はすべて雨となって山肌（風上側）に降り落ちたものとする。風下側の標高 0 m に到達したときの空気塊の気温はいくらか。<br>
+        ただし、乾燥断熱減率は 1.0 ℃/100m、湿潤断熱減率は 0.5 ℃/100m とし、空気塊が持ち上げられる際の露点温度の減率は 0.2 ℃/100m とする。
+      </p>
+      <ul class="choices">
+        <li>1. 25 ℃</li>
+        <li>2. 28 ℃</li>
+        <li>3. 30 ℃</li>
+        <li>4. 35 ℃</li>
+      </ul>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：3（30 ℃）</div>
+        <p>フェーン現象の計算は、空気塊の動きを<strong>「① 飽和するまで上がる → ② 山頂まで雲を作りながら上がる → ③ 風下側へ一気に降りる」</strong>の3段階に分けて計算する。</p>
+
+        <div class="step-box">
+          <span class="step-title">ステップ1：持ち上げ凝結高度（LCL）を求める</span>
+          <p>
+            未飽和の空気塊が上昇すると、100 m ごとに気温は 1.0 ℃ 下がり、露点温度は 0.2 ℃ 下がる。<br>
+            つまり、100 m 上昇するごとに気温と露点温度の差（湿数）は <span class="highlight">0.8 ℃</span>（1.0 － 0.2）ずつ縮まる。
+          </p>
+          <ul>
+            <li>スタート時の気温と露点温度の差：25 ℃ － 17 ℃ ＝ <strong>8.0 ℃</strong></li>
+            <li>差が 0 ℃ になる（飽和する）高度：<span class="formula">8.0 ℃ ÷ 0.8 ℃/100m ＝ 10（×100m）＝ 1000 m</span></li>
+            <li>標高 1000 m での気温：<span class="formula">25 ℃ － (1.0 ℃ × 10) ＝ 15 ℃</span></li>
+          </ul>
+        </div>
+
+        <div class="step-box">
+          <span class="step-title">ステップ2：標高 1000 m から山頂（2000 m）まで上昇する</span>
+          <p>
+            標高 1000 m で飽和したため、ここからは雲（水滴）を作りながら<strong>湿潤断熱減率（0.5 ℃/100m）</strong>で気温が下がる。
+          </p>
+          <ul>
+            <li>残りの上昇距離：2000 m － 1000 m ＝ <strong>1000 m</strong>（100 m × 10）</li>
+            <li>温度の下がり幅：<span class="formula">0.5 ℃/100m × 10 ＝ 5 ℃</span></li>
+            <li>山頂（2000 m）での気温：<span class="formula">15 ℃ － 5 ℃ ＝ 10 ℃</span></li>
+          </ul>
+        </div>
+
+        <div class="step-box">
+          <span class="step-title">ステップ3：山頂（2000 m）から風下側の平地（0 m）へ下降する</span>
+          <p>
+            凝結した水蒸気はすべて雨として落ちたため、下降するときは最初から最後まで未飽和（乾燥断熱変化）となる。<strong>乾燥断熱減率（1.0 ℃/100m）</strong>で気温が上がる。
+          </p>
+          <ul>
+            <li>下降距離：<strong>2000 m</strong>（100 m × 20）</li>
+            <li>温度の上がり幅：<span class="formula">1.0 ℃/100m × 20 ＝ 20 ℃</span></li>
+            <li>風下側の標高 0 m での気温：<span class="formula">10 ℃ ＋ 20 ℃ ＝ 30 ℃</span></li>
+          </ul>
+        </div>
+
+        <div class="point-box">
+          <h3>① 「0.8 ℃/100m」はどこから算出したのか？</h3>
+          <p>
+            これは<strong>「100 m 上がるごとに、気温と露点温度の差がどれだけ縮まるか（追いつくスピード）」</strong>を表した数値である。
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>標高</th>
+                <th>気温（-1.0℃/100m）</th>
+                <th>露点温度（-0.2℃/100m）</th>
+                <th>気温と露点の差</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0 m</td>
+                <td>25.0 ℃</td>
+                <td>17.0 ℃</td>
+                <td><strong>8.0 ℃</strong></td>
+              </tr>
+              <tr>
+                <td>100 m</td>
+                <td>24.0 ℃</td>
+                <td>16.8 ℃</td>
+                <td><strong>7.2 ℃</strong>（0.8℃縮んだ）</td>
+              </tr>
+              <tr>
+                <td>200 m</td>
+                <td>23.0 ℃</td>
+                <td>16.6 ℃</td>
+                <td><strong>6.4 ℃</strong>（さらに0.8℃縮んだ）</td>
+              </tr>
+              <tr>
+                <td>…</td>
+                <td>…</td>
+                <td>…</td>
+                <td>…</td>
+              </tr>
+              <tr>
+                <td>1000 m</td>
+                <td>15.0 ℃</td>
+                <td>15.0 ℃</td>
+                <td><strong>0.0 ℃（飽和・雲が発生）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            ※試験では、この関係を逆算した公式 <span class="formula">持ち上げ凝結高度(m) ＝ 125 × (気温 － 露点温度)</span> を使うことも多い（100 ÷ 0.8 ＝ 125 のため）。今回も 125 × 8 ＝ 1000 m と一発で求められる。
+          </p>
+        </div>
+
+        <div class="point-box">
+          <h3>② 「水蒸気はすべて雨として落ちた」とはどういう意味か？</h3>
+          <p>
+            これは、<strong>「山頂を越えて下り坂に入った瞬間から、空気の中に雲（水滴）が1粒も残っていない状態にするため」</strong>の条件設定である。
+          </p>
+          <ul>
+            <li>もし空気の中に水滴が残ったまま山を下り始めると、気温の上昇とともに水滴が<strong>蒸発</strong>して周りの熱（気化熱）を奪うため、気温の上がり方が鈍くなる（湿潤断熱減率 0.5℃/100m になる）。</li>
+            <li>「すべて雨として落ちた」と書かれている場合は、山頂で空気の中の水滴がゼロになっているため、<strong>「下り坂は最初から最後まで乾燥断熱減率（1.0 ℃/100m）で計算してよい」という試験問題特有の合図</strong>になる。</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第6問（山を越える途中で雲が消えるケース） -->
+  <div class="question-card">
+    <div class="question-header">第6問：山を越える途中で雲が消えるケース（雲粒が残ったまま下降）</div>
+    <div class="question-body">
+      <p>
+        標高 0 m で気温 20 ℃ の未飽和の空気塊が山を登り、標高 600 m で飽和して雲ができ始めた。空気塊はそのまま標高 1800 m の山頂を越え、風下側の平地（標高 0 m）まで吹き降りた。<br>
+        山を越える間に凝結した水分のうち <strong>半分</strong> は雨となって地表に落ち、残りの <strong>半分</strong> は雲粒（水滴）のまま空気塊と一緒に風下側へ運ばれて蒸発したとする。風下側の標高 0 m に到達したときの気温はいくらか。<br>
+        ただし、乾燥断熱減率は 1.0 ℃/100m、湿潤断熱減率は 0.5 ℃/100m とする。
+      </p>
+      <ul class="choices">
+        <li>1. 20 ℃</li>
+        <li>2. 23 ℃</li>
+        <li>3. 26 ℃</li>
+        <li>4. 29 ℃</li>
+      </ul>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：2（23 ℃）</div>
+        <p>
+          雲粒が残ったまま山を下りる場合は、<strong>「雲粒がすべて蒸発するまでは湿潤断熱減率で変化し、蒸発しきった後から乾燥断熱減率に切り替わる」</strong>のが最大のポイントである。
+        </p>
+
+        <div class="step-box">
+          <span class="step-title">区間1（風上）：標高 0 m → 600 m（乾燥断熱変化）</span>
+          <p>
+            標高 600 m で飽和するまでは未飽和の状態なので、<strong>乾燥断熱減率（1.0 ℃/100m）</strong>で気温が下がる。
+          </p>
+          <ul>
+            <li>上昇距離：<strong>600 m</strong>（100 m × 6）</li>
+            <li>標高 600 m での気温：<span class="formula">20 ℃ － (1.0 ℃ × 6) ＝ 14 ℃</span></li>
+          </ul>
+        </div>
+
+        <div class="step-box">
+          <span class="step-title">区間2（風上）：標高 600 m → 山頂 1800 m（湿潤断熱変化）</span>
+          <p>
+            飽和した後は雲を作りながら上昇するため、<strong>湿潤断熱減率（0.5 ℃/100m）</strong>で気温が下がる。
+          </p>
+          <ul>
+            <li>上昇距離：1800 m － 600 m ＝ <strong>1200 m</strong>（100 m × 12）</li>
+            <li>山頂（1800 m）での気温：<span class="formula">14 ℃ － (0.5 ℃ × 12) ＝ 8 ℃</span></li>
+          </ul>
+          <p>※この <strong>1200 m 分の上昇</strong> によって雲粒（水滴）が作られた。</p>
+        </div>
+
+        <div class="step-box">
+          <span class="step-title">区間3（風下）：山頂 1800 m → 1200 m（湿潤断熱変化）</span>
+          <p>
+            作られた雲粒の「半分」が残っているため、下降するときも <span class="highlight">1200 m の半分（＝ 600 m）</span> を下るまでは雲粒の蒸発が続き、<strong>湿潤断熱減率（0.5 ℃/100m）</strong>で気温が上がる。
+          </p>
+          <ul>
+            <li>雲が消える高度：1800 m － 600 m ＝ <strong>1200 m</strong></li>
+            <li>下降距離：<strong>600 m</strong>（100 m × 6）</li>
+            <li>標高 1200 m での気温：<span class="formula">8 ℃ ＋ (0.5 ℃ × 6) ＝ 11 ℃</span></li>
+          </ul>
+        </div>
+
+        <div class="step-box">
+          <span class="step-title">区間4（風下）：標高 1200 m → 0 m（乾燥断熱変化）</span>
+          <p>
+            標高 1200 m で雲粒がすべて蒸発しきったため、ここからは未飽和の空気として<strong>乾燥断熱減率（1.0 ℃/100m）</strong>で一気に気温が上がる。
+          </p>
+          <ul>
+            <li>下降距離：<strong>1200 m</strong>（100 m × 12）</li>
+            <li>風下側の標高 0 m での気温：<span class="formula">11 ℃ ＋ (1.0 ℃ × 12) ＝ 23 ℃</span></li>
+          </ul>
+        </div>
+
+        <div class="point-box">
+          <h3>なぜ下り坂の途中まで「湿潤断熱減率」になるのか？</h3>
+          <p>
+            空気塊が下降して圧縮されると温度が上がろうとするが、空気の中に水滴（雲粒）が残っていると、その熱を使って水滴が<strong>蒸発（気化熱を奪う）</strong>する。そのため、水滴が完全になくなるまでは温度の上がり方が半分（0.5 ℃/100m）に抑えられる。
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>区間</th>
+                <th>高度の変化</th>
+                <th>空気の状態</th>
+                <th>適用する減率</th>
+                <th>気温の変化</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>風上①</td>
+                <td>0 m → 600 m</td>
+                <td>未飽和（雲なし）</td>
+                <td>乾燥（1.0℃/100m）</td>
+                <td>20 ℃ → 14 ℃</td>
+              </tr>
+              <tr>
+                <td>風上②</td>
+                <td>600 m → 1800 m</td>
+                <td>飽和（雲が発生）</td>
+                <td>湿潤（0.5℃/100m）</td>
+                <td>14 ℃ → 8 ℃</td>
+              </tr>
+              <tr>
+                <td>風下③</td>
+                <td>1800 m → 1200 m</td>
+                <td>飽和（雲が蒸発中）</td>
+                <td>湿潤（0.5℃/100m）</td>
+                <td>8 ℃ → 11 ℃</td>
+              </tr>
+              <tr>
+                <td>風下④</td>
+                <td>1200 m → 0 m</td>
+                <td>未飽和（雲が消滅）</td>
+                <td>乾燥（1.0℃/100m）</td>
+                <td>11 ℃ → <strong>23 ℃</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            <strong>【検算のコツ】</strong><br>
+            結局、雨として地面に落ちた分（1200 m の半分 ＝ 600 m 分）だけ乾燥断熱と湿潤断熱の差（0.5 ℃/100m）が生まれるため、<span class="formula">元の 20 ℃ ＋ (0.5 ℃ × 6) ＝ 23 ℃</span> と一瞬で検算できる。
+          </p>
         </div>
       </div>
     </details>

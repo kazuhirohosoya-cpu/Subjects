@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>湿潤断熱減率の導出解説</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_湿潤断熱減率の導出解説.html" class="appendix active">付録：導出解説</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_相当温位の物理的意味と計算方法の解説.html" class="appendix">付録：相当温位</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_エマグラム上の熱力学関係と曲線（p–T 関数）.html" class="appendix">付録：エマグラム</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <span class="chapter">気象学・大気熱力学 導出ガイド</span>
+      <h1>湿潤断熱減率 $\Gamma_m$ の導出プロセス解説</h1>
+      <p>
+        飽和した大気（雲の中など）が上昇するとき、温度低下に伴って水蒸気が凝結し、潜熱（凝結熱）を放出します。この影響で、乾燥した大気が上昇するとき（乾燥断熱減率 $\Gamma_d$）よりも温度の下がり方が緩やかになります。この数式展開のプロセスをステップごとに解説します。
+      </p>
+    </header>
+
+    <main>
+      <!-- 1. 前提となる定義 -->
+      <section>
+        <h2><span class="badge">1</span> 前提となる定義（式 3.45）</h2>
+        <p>
+          水蒸気が飽和している大気の<strong>飽和混合比 $w_s$</strong> は、大気圧 $p$ と飽和水蒸気圧 $e_s$ を用いて次のように定義されます。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$w_s \simeq \varepsilon \frac{e_s}{p} \qquad \text{(式 3.45)}$$</div>
+        </div>
+        <p class="note">
+          ここで、$\varepsilon \approx 0.622$ は「水蒸気の分子量」と「乾燥空気の平均分子量」の比（$18.016 / 28.966$）です。
+        </p>
+      </section>
+
+      <!-- 2. 数式の変形プロセス -->
+      <section>
+        <h2><span class="badge badge-accent">2</span> 数式の変形プロセス</h2>
+
+        <div class="sub-card">
+          <h3>Step 1: 断熱上昇による微小変化と近似（式 3.51）</h3>
+          <p>
+            空気塊が高さ $\Delta z$ だけ上昇すると、圧力が $p \to p + \Delta p$、温度が $T \to T + \Delta T$、飽和混合比が $w_s \to w_s + \Delta w_s$ に変化します。変化後の状態を式 (3.45) に代入します。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$w_s + \Delta w_s = \varepsilon \frac{e_s + \Delta e_s}{p + \Delta p}$$</div>
+          </div>
+          <p>
+            分子・分母からそれぞれ $e_s$ と $p$ を因数分解して外に引っ張り出します。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$w_s + \Delta w_s = \varepsilon \frac{e_s \left(1 + \dfrac{\Delta e_s}{e_s}\right)}{p \left(1 + \dfrac{\Delta p}{p}\right)}$$</div>
+          </div>
+          <p>
+            ここで、分母の項に対して一次近似の公式 <strong>$1/(1+x) \simeq 1 - x$</strong> を適用します。分子は因数分解しただけなのでプラスのまま、分母が分子に上がってきたためマイナスに変わります。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$w_s + \Delta w_s \simeq \varepsilon \frac{e_s}{p} \left(1 + \frac{\Delta e_s}{e_s}\right)\left(1 - \frac{\Delta p}{p}\right) \qquad \text{(式 3.51)}$$</div>
+          </div>
+          <p>
+            右辺を展開すると、$\varepsilon \dfrac{e_s}{p} = w_s$ より：
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$w_s + \Delta w_s \simeq w_s \left(1 + \frac{\Delta e_s}{e_s} - \frac{\Delta p}{p} - \frac{\Delta e_s}{e_s}\frac{\Delta p}{p}\right)$$</div>
+          </div>
+          <p>
+            最後の項は「微小量 × 微小量」となり極めて小さいため無視します（2次の微小項の省略）。両辺から $w_s$ を引くと、変化量 $\Delta w_s$ の近似式が得られます。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$\Delta w_s = w_s \left(\frac{\Delta e_s}{e_s} - \frac{\Delta p}{p}\right)$$</div>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3>Step 2: 温度変化への書き換え（式 3.52）</h3>
+          <p>
+            飽和水蒸気圧 $e_s$ は<strong>温度 $T$ のみによって決まる関数</strong>であるため、連鎖律（チェインルール）を用いて $\Delta e_s = \dfrac{\Delta e_s}{\Delta T}\Delta T$ と書き換えることができます。これを代入します。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$\Delta w_s = w_s \left(\frac{1}{e_s}\frac{\Delta e_s}{\Delta T}\Delta T - \frac{\Delta p}{p}\right) \qquad \text{(式 3.52)}$$</div>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3>Step 3: 熱力学第一法則への代入（式 3.53）</h3>
+          <p>
+            大気の熱力学第一法則の式（$\Delta Q = C_p \Delta T - \alpha \Delta p$）において、水蒸気が凝結して減った量（$-\Delta w_s$）に潜熱 $L$ をかけたものが加熱量となるため、$\Delta Q = -L \Delta w_s$ とします。これに式 (3.52) を代入し、第一項の $\dfrac{w_s}{e_s}$ に式 (3.45) の関係（$\dfrac{w_s}{e_s} \approx \dfrac{\varepsilon}{p}$）を適用すると、式 (3.53) が導かれます。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$-L \left(\frac{\varepsilon}{p}\frac{\Delta e_s}{\Delta T}\Delta T - w_s \frac{\Delta p}{p}\right) = C_p \Delta T - \alpha \Delta p \qquad \text{(式 3.53)}$$</div>
+          </div>
+        </div>
+
+        <div class="sub-card accent-card">
+          <h3>Step 4: 湿潤断熱減率 $\Gamma_m$ の完成（式 3.54）</h3>
+          <p>
+            <strong>静水圧平衡の式</strong>（$\Delta p = -\rho g \Delta z$）と<strong>状態方程式</strong>から得られる比体積（$\alpha = \dfrac{1}{\rho} = \dfrac{R_d T}{p}$）を用いて、式 (3.53) の右辺第二項を $-\alpha \Delta p = g \Delta z$ と変形し、左辺の $\Delta p$ も $\Delta z$ に書き換えて $\Gamma_m = -\dfrac{\Delta T}{\Delta z}$ について整理します。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$\Gamma_m = -\frac{\Delta T}{\Delta z} = \frac{g\left(1 + \dfrac{L w_s}{R_d T}\right)}{C_p + \dfrac{L^2 w_s \varepsilon}{R_d T^2}} \qquad \text{(式 3.54)}$$</div>
+          </div>
+          <div class="highlight-box">
+            <p class="problem-title">物理的な意味</p>
+            <ul>
+              <li>分子の $1 + \dfrac{L w_s}{R_d T}$ は、凝結に伴う体積・圧力変化の寄与を表します。</li>
+              <li>分母の $\dfrac{L^2 w_s \varepsilon}{R_d T^2}$ は潜熱放出による「熱容量的な緩衝効果」を表し、温度低下を緩やかにします。</li>
+              <li>$w_s \to 0$（乾燥極限）では $\Gamma_m \to \dfrac{g}{C_p} = \Gamma_d$（乾燥断熱減率）に一致します。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>気象学基礎ノート - 湿潤断熱減率の導出解説</p>
+    </footer>
+  </div>
+</body>
+</html>

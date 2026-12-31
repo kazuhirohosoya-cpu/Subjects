@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>エンタルピー（Enthalpy）の解説</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../Appendix/3.4_熱力学の第一法則_エンタルピー（Enthalpy）の解説.html" class="appendix active">付録：エンタルピー</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <span class="chapter">第3章 補足</span>
+      <h1>エンタルピー（Enthalpy）の解説</h1>
+      <p>熱力学・化学・気象学における定義と意義の整理</p>
+    </header>
+
+    <main>
+      <!-- Section 1: 定義 -->
+      <section>
+        <h2>1. エンタルピーとは？（定義）</h2>
+
+        <p>
+          <strong>エンタルピー（記号：$H$）</strong>は、熱力学における状態量のひとつで、<strong>「物質が持つ内部エネルギー」に「空間を押し広げるために必要なエネルギー（圧力×体積）」を加えた物理量</strong>です。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-main">$$H = U + P V$$</div>
+          <div class="formula-id">単位質量あたり：$h = u + P \alpha$</div>
+        </div>
+
+        <div class="sub-card">
+          <ul>
+            <li>$H$ ： エンタルピー $[\mathrm{J}]$（または比エンタルピー $h \ [\mathrm{J/kg}]$）</li>
+            <li>$U$ ： 内部エネルギー $[\mathrm{J}]$（熱運動や分子間力によるエネルギー）</li>
+            <li>$P$ ： 圧力 $[\mathrm{Pa}]$</li>
+            <li>$V$ ： 体積 $[\mathrm{m^3}]$（比容 $\alpha = \frac{1}{\rho} \ [\mathrm{m^3/kg}]$）</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 2: なぜエンタルピーを使うのか -->
+      <section>
+        <h2>2. なぜエンタルピーを使うのか？（直感的理解）</h2>
+
+        <p>
+          大気中での変化や実験室での反応の多くは、大気圧（一定の圧力）のもとで進行します。<strong>定圧条件（$P = \text{一定}$）</strong>では、系に熱を加えると膨張して外部に仕事をします。
+        </p>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>定積（体積が一定）の場合</h3>
+            <p>
+              外部への仕事（$P \Delta V$）がないため、加えた熱量はすべて内部エネルギーの増加に使われます。
+            </p>
+            <div class="formula-box">
+              <div class="formula-main">$$Q_v = \Delta U$$</div>
+            </div>
+          </div>
+          <div class="sub-card accent-card">
+            <h3>定圧（圧力が一定）の場合</h3>
+            <p>
+              加えた熱量は「内部エネルギーの増加」と「外部へ押し広げる仕事」の両方に使われます。この合計値が<strong>エンタルピーの変化量</strong>となります。
+            </p>
+            <div class="formula-box">
+              <div class="formula-main">$$Q_p = \Delta H$$</div>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          つまり、<strong>「定圧下でやり取りされる熱量そのもの」</strong>をシンプルに扱うために導入されたのがエンタルピーです。
+        </p>
+      </section>
+
+      <!-- Section 3: 理想気体のエンタルピー -->
+      <section>
+        <h2>3. 理想気体とエンタルピー</h2>
+
+        <p>
+          理想気体では、状態方程式 $P \alpha = R_{gas} T$ が成り立つため、比エンタルピー $h$ は<strong>絶対温度 $T$ のみに依存</strong>します。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-main">$$dh = C_p dT$$</div>
+          <div class="formula-id">$C_p$：定圧比熱</div>
+        </div>
+
+        <p class="note">
+          定圧下で温度が $1\,\mathrm{K}$ 上昇したときに必要な熱量が定圧比熱 $C_p$ であり、温度変化とエンタルピー変化が直結していることを示します。
+        </p>
+      </section>
+
+      <!-- Section 4: 応用分野 -->
+      <section>
+        <h2>4. 主な応用分野</h2>
+
+        <div class="step-list">
+          <div class="sub-card">
+            <h3>① 化学反応熱（反応エンタルピー）</h3>
+            <p>
+              定圧下での化学反応において、発熱反応では $\Delta H < 0$（系から熱を放出）、吸熱反応では $\Delta H > 0$（周囲から熱を吸収）となります。
+            </p>
+          </div>
+          <div class="sub-card">
+            <h3>② 潜熱（相変化）</h3>
+            <p>
+              水が水蒸気に蒸発する際に必要な「蒸発熱」は、一定圧力下でのエンタルピー変化（蒸発エンタルピー）そのものです。
+            </p>
+          </div>
+          <div class="sub-card">
+            <h3>③ 気象学・空調工学（湿潤空気）</h3>
+            <p>
+              大気中や空調設備内の空気が持つ総熱量を評価する際、乾き空気の熱（顕熱）と水蒸気の持つ熱（潜熱）を合わせた湿潤空気の比エンタルピーが用いられます。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>熱力学・気象学基礎ノート - エンタルピーの解説</p>
+    </footer>
+  </div>
+</body>
+</html>

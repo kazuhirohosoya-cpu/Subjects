@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気体定数の基礎と乾燥空気の比気体定数の導出</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../Appendix/3.1_理想気体の状態方程式_気体の状態方程式の解説（モル・モル質量・比容）.html" class="appendix">付録：導出まとめ</a>
+      <a href="../Appendix/3.1_理想気体の状態方程式_気体定数（Gas Constant）の解説.html" class="appendix active">付録：気体定数</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <span class="chapter">付録 2・第3章 補足</span>
+      <h1>気体定数の基礎と比気体定数の導出</h1>
+      <p>普遍気体定数・比気体定数の違いから、ダルトンの法則を用いた $R_d$ の算出まで</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. 気体定数とは？</h2>
+        <p>
+          気体定数は、気体の状態方程式（$PV = nRT$ や $P\alpha = R_{gas}T$）に登場する<strong>比例定数</strong>です。気体の圧力・体積（または比容）・温度を結びつける重要な物理定数であり、扱う単位系（物質量ベースか質量ベースか）によって2種類に大別されます。
+        </p>
+      </section>
+
+      <section>
+        <h2>2. 2種類の気体定数の比較</h2>
+        <div class="grid-2">
+          <div class="sub-card">
+            <span class="badge">① 普遍気体定数（一般気体定数）</span>
+            <h3>記号：$R^*$ （または $R$）</h3>
+            <p>
+              気体の種類（水素、酸素、窒素等）に依存せず、すべての理想気体に共通する定数です。
+            </p>
+            <div class="formula-box">
+              <div class="formula-main">$$R^* \approx 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$$</div>
+            </div>
+            <p class="note">
+              ※ 物質量（モル数 $n$）を用いた状態方程式 $PV = nR^*T$ で使用します。
+            </p>
+          </div>
+
+          <div class="sub-card accent-card">
+            <span class="badge badge-accent">② 比気体定数</span>
+            <h3>記号：$\overline{R}$ （$R_{gas}, R_d$ など）</h3>
+            <p>
+              単位質量（$1\,\mathrm{kg}$）あたりの気体定数で、気体の平均分子量 $\overline{M}$ によって値が異なります。
+            </p>
+            <div class="formula-box">
+              <div class="formula-main">$$\overline{R} = \frac{R^*}{\overline{M}}$$</div>
+            </div>
+            <p class="note">
+              ※ 比容 $\alpha$ や密度 $\rho$ を用いた状態方程式 $P\alpha = \overline{R}T$ で使用します。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. 混合気体の状態方程式の導出</h2>
+        <p>
+          乾燥空気は複数の気体の混合気体です。ダルトンの法則（Dalton's law）によると、混合気体の全圧力 $p$ は各成分気体の分圧 $p_i$ の和に等しくなります。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$p = \sum_{i} p_i$$</div>
+        </div>
+
+        <p>
+          $i$ 番目の成分気体の分子量を $M_i$、質量を $m_i$ とすると、各成分の状態方程式 $p_i V = m_i T \frac{R^*}{M_i}$ から、混合気体の圧力は次のように表されます。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$p = \frac{T}{V} \sum_{i} \frac{m_i}{M_i}$$</div>
+        </div>
+
+        <p>
+          ここで混合気体の比容を $\alpha = V / \sum m_i$ とおき、平均分子量 $\overline{M}$ および $1\,\mathrm{kg}$ あたりの気体定数 $\overline{R}$ を次のように定義します。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$\overline{M} = \sum_{i} m_i \Big/ \sum_{i} \frac{m_i}{M_i}, \quad \overline{R} = \frac{R^*}{\overline{M}}$$</div>
+        </div>
+
+        <p>
+          これにより、混合気体（乾燥空気など）に対する状態方程式が導かれます。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$p\alpha = \overline{R}T$$</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. 乾燥空気の平均分子量 ($M_d$) と比気体定数 ($R_d$) の算出</h2>
+        <p>
+          大気の主要成分（窒素、酸素、アルゴンなど）の質量比を用いて、乾燥空気の平均分子量 $M_d$ を計算します。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$M_d = \frac{1}{\frac{0.755}{28} + \frac{0.231}{32} + \frac{0.013}{40}} = 28.96$$</div>
+        </div>
+
+        <p>
+          求めた平均分子量 $M_d$ と普遍気体定数 $R^*$ を用いることで、$1\,\mathrm{kg}$ の乾燥空気に対する比気体定数 $R_d$ が算出されます。
+        </p>
+        <div class="problem-box">
+          <div class="formula-box">
+            <div class="formula-main">$$R_d = \frac{R^*}{M_d} = 287\,\mathrm{J\,K^{-1}\,kg^{-1}}$$</div>
+          </div>
+        </div>
+
+        <p class="note">
+          この $R_d \approx 287\,\mathrm{J\,kg^{-1}\,K^{-1}}$ は、気象学における静水圧平衡、海面補正、断熱変化、温位の計算など、すべての基礎となる重要な定数です。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>気象学基礎ノート - 気体定数と比気体定数の導出解説</p>
+    </footer>
+  </div>
+</body>
+</html>

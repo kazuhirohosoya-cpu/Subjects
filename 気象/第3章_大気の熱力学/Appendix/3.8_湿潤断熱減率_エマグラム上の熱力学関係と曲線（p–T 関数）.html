@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>エマグラム上の熱力学関係と曲線（p–T 関数）</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_湿潤断熱減率の導出解説.html" class="appendix">付録：導出解説</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_相当温位の物理的意味と計算方法の解説.html" class="appendix">付録：相当温位</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_エマグラム上の熱力学関係と曲線（p–T 関数）.html" class="appendix active">付録：エマグラム</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <span class="chapter">Atmospheric Thermodynamics</span>
+      <h1>エマグラム上の熱力学量と各曲線の関係</h1>
+      <p>
+        横軸に気温 \(T\)、縦軸に気圧 \(p\)（上方向ほど低圧＝高度上昇）をとったときの、
+        乾燥断熱線・等飽和混合比線・湿潤断熱線の関数関係と物理的意味を整理しました。
+      </p>
+      <div class="legend-pills">
+        <span class="pill"><span class="dot dry"></span>乾燥断熱線（温位 \(\theta\) 保存）</span>
+        <span class="pill"><span class="dot mix"></span>等飽和混合比線（飽和混合比 \(w_s\) 一定）</span>
+        <span class="pill"><span class="dot moist"></span>湿潤断熱線（相当温位 \(\theta_e\) 保存）</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Section 1 -->
+      <section>
+        <h2><span class="badge">1</span> 気圧 \(p\) と気温 \(T\) の関係式</h2>
+        <p class="note">
+          基準気圧 \(p_0 = 1000\,\text{hPa}\)、乾燥空気の気体定数 \(R_d \approx 287\,\text{J/(kg}\cdot\text{K)}\)、
+          定圧比熱 \(c_{pd} \approx 1004\,\text{J/(kg}\cdot\text{K)}\)、\(\kappa_d = R_d / c_{pd} \approx 0.286\) とします。
+        </p>
+
+        <div class="eq-card dry">
+          <h3>乾燥断熱線 <span class="tag">温位 \(\theta = \text{const.}\)</span></h3>
+          <p>
+            未飽和の空気塊が断熱上昇・下降するとき温位 \(\theta\) が保存され、ポアソン式により \(T\) と \(p\) がべき乗関係で結びつきます。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$T(p) = \theta \left(\frac{p}{p_0}\right)^{\kappa_d}, \qquad p(T) = p_0 \left(\frac{T}{\theta}\right)^{1/\kappa_d}$$</div>
+          </div>
+        </div>
+
+        <div class="eq-card mix">
+          <h3>等飽和混合比線 <span class="tag">飽和混合比 \(w_s = \text{const.}\)</span></h3>
+          <p>
+            飽和水蒸気圧 \(e_s(T)\) と気圧 \(p\) から飽和混合比 \(w_s\) が定まります（\(\varepsilon = R_d / R_v \approx 0.622\)）。
+            \(w_s\) を一定とすると、\(p\) は \(e_s(T)\) の定数倍として表せます。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$w_s(T, p) = \varepsilon \frac{e_s(T)}{p - e_s(T)} \quad \Longrightarrow \quad p(T) = e_s(T)\left(1 + \frac{\varepsilon}{w_s}\right)$$</div>
+          </div>
+        </div>
+
+        <div class="eq-card moist">
+          <h3>湿潤断熱線 <span class="tag">相当温位 \(\theta_e\)・湿潤エントロピー一定</span></h3>
+          <p>
+            飽和空気塊の上昇では凝結による潜熱放出が断熱冷却を和らげるため、乾燥断熱線より緩やかな傾きになります。
+            一般には微分方程式（または相当温位 \(\theta_e\) の保存式）で与えられます。
+          </p>
+          <div class="formula-box">
+            <div class="formula-main">$$\frac{dT}{dp} = \frac{1}{p}\,\frac{R_d T + L_v w_s}{c_{pd} + c_{pv} w_s + L_v \dfrac{dw_s}{dT}}$$</div>
+            <div class="formula-main">$$\theta_e \approx T \left(\frac{p_0}{p - e_s(T)}\right)^{\kappa_d} \exp\left(\frac{L_v w_s}{c_{pd} T}\right) = \text{const.}$$</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section>
+        <h2><span class="badge">2</span> 気圧 \(p\) と気温 \(T\) の曲線比較グラフ</h2>
+        <p class="note">
+          縦軸に気圧 \(p\)（下 \(1000\,\text{hPa}\) 〜 上 \(400\,\text{hPa}\)、\(\ln p\) に比例）、横軸に気温 \(T\)（\(-30\,^\circ\text{C}\) 〜 \(30\,^\circ\text{C}\)）をとった数値計算グラフです。
+        </p>
+        <div class="visual-box">
+          <svg id="emagramChart" class="diagram-svg" viewBox="0 0 840 490" width="840" height="490" role="img" aria-label="気圧と気温の関数グラフ"></svg>
+          <p class="caption">
+            Magnus 式による \(e_s(T)\) を用いた計算曲線（乾燥断熱線：\(\theta = 300\,\text{K}\)、湿潤断熱線：\(1000\,\text{hPa}, 20\,^\circ\text{C}\) 始点、等飽和混合比線：\(w_s = 10\,\text{g/kg}\)）。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section>
+        <h2><span class="badge">3</span> 持ち上げ凝結高度（LCL）と対流（CAPE）の模式図</h2>
+        <p class="note">
+          地上付近の空気塊を持ち上げると、乾燥断熱線と露点 \(T_d\) 由来の等飽和混合比線が交わる高さ（LCL）で飽和します。
+          その後、湿潤断熱線に沿う空気塊温度が環境気温を上回る領域が浮力（CAPE）に対応します。
+        </p>
+        <div class="visual-box">
+          <svg class="diagram-svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-label="LCLとCAPEの模式図">
+            <defs>
+              <linearGradient id="capeGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#059669" stop-opacity="0.12" />
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="840" height="410" fill="#ffffff" />
+
+            <!-- 等圧補助線 -->
+            <line x1="95" y1="320" x2="780" y2="320" stroke="#e2e8f0" stroke-dasharray="4 4" />
+            <text x="85" y="324" text-anchor="end" font-size="12" fill="#475569">1000 hPa</text>
+
+            <line x1="95" y1="220" x2="780" y2="220" stroke="#93c5fd" stroke-dasharray="6 4" stroke-width="1.2" />
+            <text x="85" y="224" text-anchor="end" font-size="12" fill="#1d4ed8" font-weight="bold">LCL 高度</text>
+
+            <line x1="95" y1="90" x2="780" y2="90" stroke="#e2e8f0" stroke-dasharray="4 4" />
+            <text x="85" y="94" text-anchor="end" font-size="12" fill="#475569">500 hPa</text>
+
+            <!-- 軸 -->
+            <line x1="95" y1="42" x2="95" y2="348" stroke="#334155" stroke-width="1.6" />
+            <line x1="95" y1="348" x2="780" y2="348" stroke="#334155" stroke-width="1.6" />
+            <text x="95" y="28" font-size="12" fill="#334155" font-weight="bold">気圧 p（上＝低圧・高高度）</text>
+            <text x="780" y="372" text-anchor="end" font-size="12" fill="#334155" font-weight="bold">気温 T →</text>
+
+            <!-- CAPE 領域 -->
+            <polygon points="480,220 438,220 418,155 396,90 375,90" fill="url(#capeGrad)" />
+            <text x="455" y="182" font-size="12.5" fill="#047857" font-weight="bold">正の浮力 (CAPE)</text>
+
+            <!-- 環境気温 -->
+            <polyline points="555,320 480,220 375,90" fill="none" stroke="#0f172a" stroke-width="2.6" />
+            <text x="368" y="82" text-anchor="end" font-size="12" fill="#0f172a" font-weight="bold">環境気温</text>
+
+            <!-- 乾燥断熱線 -->
+            <line x1="595" y1="320" x2="438" y2="220" stroke="#dc2626" stroke-width="2.6" />
+            <text x="530" y="272" font-size="12" fill="#dc2626" font-weight="bold">乾燥断熱線 (θ)</text>
+
+            <!-- 等飽和混合比線 -->
+            <line x1="465" y1="320" x2="438" y2="220" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3" />
+            <text x="465" y="338" text-anchor="middle" font-size="11.5" fill="#7c3aed" font-weight="bold">露点 Td → w_s</text>
+
+            <!-- 湿潤断熱線 -->
+            <polyline points="438,220 418,155 396,90" fill="none" stroke="#059669" stroke-width="2.6" />
+            <text x="424" y="148" font-size="12" fill="#059669" font-weight="bold">湿潤断熱線 (θ_e)</text>
+
+            <!-- LCL マーカー -->
+            <circle cx="438" cy="220" r="6" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />
+            <rect x="448" y="198" width="126" height="22" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+            <text x="511" y="213" text-anchor="middle" font-size="11.5" fill="#1d4ed8" font-weight="bold">LCL（凝結高度）</text>
+          </svg>
+          <p class="caption">
+            LCL 到達後、湿潤断熱線に沿う空気塊が環境気温より右側（高温側）にある間、正の浮力が得られます。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section>
+        <h2><span class="badge">4</span> 関係まとめ</h2>
+        <div class="table-wrap wide">
+          <table class="table-auto">
+            <thead>
+              <tr>
+                <th>線・量</th>
+                <th>保存・基準</th>
+                <th>\(p\text{–}T\) 空間での性質</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-cell"><span class="line-badge dry">乾燥断熱線</span></td>
+                <td class="center-cell">温位 \(\theta\)</td>
+                <td>\(T \propto p^{\kappa_d}\)。未飽和時の断熱上昇経路で冷却率が大きい。</td>
+              </tr>
+              <tr>
+                <td class="label-cell"><span class="line-badge mix">等飽和混合比線</span></td>
+                <td class="center-cell">飽和混合比 \(w_s\)</td>
+                <td>\(p \propto e_s(T)\)。露点 \(T_d\) から水蒸気量（混合比）を読み取る基準になる。</td>
+              </tr>
+              <tr>
+                <td class="label-cell"><span class="line-badge moist">湿潤断熱線</span></td>
+                <td class="center-cell">相当温位 \(\theta_e\)</td>
+                <td>凝結潜熱の放出により、乾燥断熱線より緩やかに冷却する。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>気象学基礎ノート - エマグラム上の熱力学関係と曲線（p–T 関数）</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const svg = document.getElementById("emagramChart");
+      const ns = "http://www.w3.org/2000/svg";
+
+      const width = 840;
+      const height = 490;
+      const pad = { left: 90, right: 36, top: 38, bottom: 58 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      const tMinC = -30;
+      const tMaxC = 30;
+      const pMax = 1000;
+      const pMin = 400;
+
+      function pToY(p) {
+        const lnMin = Math.log(pMin);
+        const lnMax = Math.log(pMax);
+        const ratio = (Math.log(p) - lnMax) / (lnMin - lnMax);
+        return pad.top + plotH * (1 - ratio);
+      }
+
+      function tToX(tC) {
+        return pad.left + ((tC - tMinC) / (tMaxC - tMinC)) * plotW;
+      }
+
+      function addEl(tag, attrs) {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        svg.appendChild(el);
+        return el;
+      }
+
+      addEl("rect", { x: 0, y: 0, width, height, fill: "#ffffff" });
+
+      for (let t = -30; t <= 30; t += 10) {
+        const x = tToX(t);
+        addEl("line", {
+          x1: x, y1: pad.top, x2: x, y2: pad.top + plotH,
+          stroke: t === 0 ? "#cbd5e1" : "#f1f5f9",
+          "stroke-width": t === 0 ? "1.6" : "1"
+        });
+        const lbl = addEl("text", {
+          x, y: pad.top + plotH + 22,
+          "text-anchor": "middle", "font-size": "12", fill: "#475569"
+        });
+        lbl.textContent = `${t}℃`;
+      }
+
+      [1000, 850, 700, 500, 400].forEach((p) => {
+        const y = pToY(p);
+        addEl("line", {
+          x1: pad.left, y1: y, x2: pad.left + plotW, y2: y,
+          stroke: "#f1f5f9", "stroke-width": "1"
+        });
+        const lbl = addEl("text", {
+          x: pad.left - 12, y: y + 4,
+          "text-anchor": "end", "font-size": "12", fill: "#475569"
+        });
+        lbl.textContent = `${p} hPa`;
+      });
+
+      addEl("rect", {
+        x: pad.left, y: pad.top, width: plotW, height: plotH,
+        fill: "none", stroke: "#334155", "stroke-width": "1.4"
+      });
+
+      const xTitle = addEl("text", {
+        x: pad.left + plotW / 2, y: height - 12,
+        "text-anchor": "middle", "font-size": "12.5", fill: "#0f172a", "font-weight": "bold"
+      });
+      xTitle.textContent = "気温 T [℃]";
+
+      const yTitle = addEl("text", {
+        x: 22, y: pad.top + plotH / 2,
+        "text-anchor": "middle", "font-size": "12.5", fill: "#0f172a", "font-weight": "bold",
+        transform: `rotate(-90, 22, ${pad.top + plotH / 2})`
+      });
+      yTitle.textContent = "気圧 p [hPa]（上＝高高度）";
+
+      function esMagnusHpa(tC) {
+        return 6.1078 * Math.exp((17.27 * tC) / (tC + 237.3));
+      }
+
+      const theta = 300.0;
+      const kappa = 0.286;
+      const dryPts = [];
+      for (let p = pMax; p >= pMin; p -= 10) {
+        const tK = theta * Math.pow(p / 1000.0, kappa);
+        const tC = tK - 273.15;
+        if (tC >= tMinC && tC <= tMaxC) {
+          dryPts.push(`${tToX(tC).toFixed(1)},${pToY(p).toFixed(1)}`);
+        }
+      }
+      addEl("polyline", {
+        points: dryPts.join(" "),
+        fill: "none", stroke: "#dc2626", "stroke-width": "2.6", "stroke-linecap": "round"
+      });
+
+      const ws = 0.01;
+      const eps = 0.622;
+      const mixPts = [];
+      for (let tC = tMinC; tC <= tMaxC; tC += 1) {
+        const es = esMagnusHpa(tC);
+        const p = es * (1 + eps / ws);
+        if (p >= pMin && p <= pMax) {
+          mixPts.push(`${tToX(tC).toFixed(1)},${pToY(p).toFixed(1)}`);
+        }
+      }
+      addEl("polyline", {
+        points: mixPts.join(" "),
+        fill: "none", stroke: "#7c3aed", "stroke-width": "2.4", "stroke-dasharray": "6 4", "stroke-linecap": "round"
+      });
+
+      let pCur = 1000.0;
+      let tCurC = 20.0;
+      const dp = -5.0;
+      const moistPts = [`${tToX(tCurC).toFixed(1)},${pToY(pCur).toFixed(1)}`];
+
+      while (pCur + dp >= pMin) {
+        const tK = tCurC + 273.15;
+        const es = esMagnusHpa(tCurC);
+        const wsCur = (eps * es) / Math.max(pCur - es, 1.0);
+        const Lv = 2.501e6;
+        const Rd = 287.0;
+        const cpd = 1004.0;
+        const cpv = 1850.0;
+
+        const esPlus = esMagnusHpa(tCurC + 0.5);
+        const wsPlus = (eps * esPlus) / Math.max(pCur - esPlus, 1.0);
+        const dws_dT = (wsPlus - wsCur) / 0.5;
+
+        const dT_dp = (1.0 / pCur) * ((Rd * tK + Lv * wsCur) / (cpd + cpv * wsCur + Lv * dws_dT));
+        tCurC += dT_dp * dp;
+        pCur += dp;
+
+        if (tCurC >= tMinC && tCurC <= tMaxC) {
+          moistPts.push(`${tToX(tCurC).toFixed(1)},${pToY(pCur).toFixed(1)}`);
+        }
+      }
+      addEl("polyline", {
+        points: moistPts.join(" "),
+        fill: "none", stroke: "#059669", "stroke-width": "2.6", "stroke-linecap": "round"
+      });
+
+      const legend = [
+        { label: "乾燥断熱線 (θ=300K)", color: "#dc2626", dash: "" },
+        { label: "湿潤断熱線 (1000hPa, 20℃発)", color: "#059669", dash: "" },
+        { label: "等飽和混合比線 (ws=10g/kg)", color: "#7c3aed", dash: "6 4" }
+      ];
+      addEl("rect", {
+        x: pad.left + 12, y: pad.top + 10,
+        width: 248, height: 74, rx: 8,
+        fill: "#f8fafc", stroke: "#e2e8f0"
+      });
+      legend.forEach((item, idx) => {
+        const lx = pad.left + 22;
+        const ly = pad.top + 27 + idx * 20;
+        addEl("line", {
+          x1: lx, y1: ly, x2: lx + 26, y2: ly,
+          stroke: item.color, "stroke-width": "2.6",
+          ...(item.dash ? { "stroke-dasharray": item.dash } : {})
+        });
+        const txt = addEl("text", {
+          x: lx + 34, y: ly + 4,
+          "font-size": "12", fill: "#1e293b", "font-weight": "600"
+        });
+        txt.textContent = item.label;
+      });
+    })();
+  </script>
+</body>
+</html>

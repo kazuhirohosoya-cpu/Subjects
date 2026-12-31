@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.11節 逆転層｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="3.11_逆転層.html" class="active">3.11 逆転層</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.11 逆転層</h1>
+      <p>対流圏内で高度とともに気温が上昇する「逆転層」について、成因別の3つの型（接地・沈降・移流）と大気環境への影響を整理します。</p>
+    </header>
+
+    <section>
+      <h2>逆転層とは</h2>
+      <p>
+        一般に対流圏内では、気温は高度とともに低くなります[cite: 37]。
+        ところが、ときには逆に<strong>気温が高度とともに高くなる層</strong>（$\frac{\partial T}{\partial z} &gt; 0$）が出現することがあり、この層を<strong>逆転層</strong>と呼びます[cite: 37]。
+        逆転層は成因によって主に<strong>接地逆転層</strong>・<strong>沈降逆転層</strong>・<strong>移流逆転層</strong>の3つに分類されます[cite: 38, 39]。
+      </p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 660 230" width="660" height="230" role="img" aria-label="接地逆転層と沈降逆転層の模式図">
+          <defs>
+            <marker id="arr-inv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+
+          <!-- 左図: (a) 接地逆転層 -->
+          <line x1="65" y1="185" x2="290" y2="185" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-inv)"/>
+          <line x1="65" y1="185" x2="65" y2="25" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-inv)"/>
+          <text x="178" y="210" font-size="12" text-anchor="middle" fill="#1e293b">温度 →</text>
+          <text x="178" y="226" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">(a) 接地逆転層</text>
+          <text x="30" y="105" font-size="12" text-anchor="middle" fill="#1e293b" transform="rotate(-90 30 105)">高度 →</text>
+
+          <!-- 逆転層の帯（夜間） -->
+          <rect x="66" y="128" width="210" height="56" fill="#eff6ff" opacity="0.85"/>
+          <line x1="66" y1="128" x2="276" y2="128" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+          <!-- 昼間プロファイル -->
+          <path d="M 248 185 Q 206 148 192 128 L 105 42" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="232" y="158" font-size="11" fill="#64748b" font-weight="700">昼間</text>
+
+          <!-- 夜間プロファイル -->
+          <path d="M 122 185 Q 178 152 192 128 L 105 42" fill="none" stroke="#1e40af" stroke-width="2.6"/>
+          <text x="115" y="158" font-size="11" fill="#1e40af" font-weight="700">夜間</text>
+
+          <!-- 右図: (b) 沈降逆転層 -->
+          <line x1="385" y1="185" x2="610" y2="185" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-inv)"/>
+          <line x1="385" y1="185" x2="385" y2="25" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-inv)"/>
+          <text x="498" y="210" font-size="12" text-anchor="middle" fill="#1e293b">温度 →</text>
+          <text x="498" y="226" font-size="12" font-weight="700" text-anchor="middle" fill="#0f766e">(b) 沈降逆転層</text>
+
+          <!-- 逆転層の帯（上空） -->
+          <rect x="386" y="96" width="210" height="32" fill="#f0fdfa" opacity="0.9"/>
+          <line x1="386" y1="96" x2="596" y2="96" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <line x1="386" y1="128" x2="596" y2="128" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+          <!-- 沈降逆転層プロファイル -->
+          <polyline points="540,185 480,128 504,96 420,42" fill="none" stroke="#0f766e" stroke-width="2.6"/>
+          <text x="530" y="116" font-size="11" fill="#0f766e" font-weight="700">逆転層</text>
+        </svg>
+      </div>
+      <p class="figure-caption">図3.17の模式化：主な逆転層の型。(a) 地表面付近にできる接地逆転層、(b) 上空にできる沈降逆転層[cite: 38]。</p>
+    </section>
+
+    <section>
+      <h2>成因による3つの分類</h2>
+
+      <h3>(1) 接地逆転層（図3.17(a)）</h3>
+      <p>
+        夜間の<strong>放射冷却</strong>により、地表面付近の空気が冷えてできる逆転層です[cite: 38]。
+        冬季に雲がない夜、陸上で発生しやすく、<strong>霧（放射霧）</strong>も発生しやすくなりますが、日の出とともに逆転層も放射霧も消えはじめます[cite: 38]。
+        また、同じ型の逆転層は暖かい空気が冷たい海上を流れても形成され、このときも霧が発生しやすくなります。初夏ごろ、北海道の太平洋岸を襲う<strong>海霧</strong>がこれにあたります[cite: 38]。
+      </p>
+
+      <h3>(2) 沈降逆転層（図3.17(b)）</h3>
+      <p>
+        下降流により空気が沈降し、<strong>断熱圧縮の昇温</strong>によって地表面から離れた高度にできる逆転層です[cite: 38]。
+        温位の言葉で表現すると、一般に上空の空気の温位の方が高いため、その空気が断熱的に下降してくると、下層の温位の低い空気との境に逆転層が生じます[cite: 38]。
+        逆転層のすぐ上の大気の温度減率はほぼ<strong>乾燥断熱減率</strong>となっています[cite: 38, 39]。
+      </p>
+      <p>
+        図3.17(b)の下層の温度分布は暖かい海上の高気圧域内で発生しやすい型を表しており、大気下層は下から暖められて空気がよく混合され、温位が高度に対してほぼ一様になっています[cite: 39]。
+        貿易風帯ではたいていこの型の逆転層があり<strong>貿易風帯逆転層</strong>と呼ばれます[cite: 39]。
+        また、冬季に寒波が吹き出す日本海上でも発生しやすく、逆転層の高度は $2\text{ km}$ 前後で、海上に発生する筋状の雲はこの逆転層によって頭を抑えられています[cite: 39]。
+      </p>
+
+      <h3>(3) 移流逆転層</h3>
+      <p>
+        温暖前線面や寒冷前線面のように、冷たい気団と暖かい気団の境である<strong>前線面</strong>は逆転層を形成します[cite: 39]。
+        図3.18（館野の高層気象台における1991年11月28日9時・21時の観測例）では、関東平野に前日からの冷気が滞留し、その上を接近中の低気圧に伴う暖かい南よりの風が吹き渡って逆転層ができています[cite: 38, 39]。
+      </p>
+    </section>
+
+    <section>
+      <h2>逆転層の比較と大気環境への影響</h2>
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 24%;">
+              <col style="width: 28%;">
+              <col style="width: 48%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>逆転層の型<span class="unit">(分類)</span></th>
+                <th>主な発生高度<span class="unit">(場所)</span></th>
+                <th>主な成因・具体例<span class="unit">(特徴)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center-cell"><strong>接地逆転層</strong></td>
+                <td class="center-cell">地表面・海上付近</td>
+                <td class="label-cell">夜間の放射冷却や暖気の冷たい海上への移流。放射霧、北海道太平洋岸の海霧</td>
+              </tr>
+              <tr>
+                <td class="center-cell"><strong>沈降逆転層</strong></td>
+                <td class="center-cell">地表面から離れた高度<br>（約 $2\text{ km}$ など）</td>
+                <td class="label-cell">下降流の断熱圧縮による昇温。貿易風帯逆転層、冬季日本海上の筋状の雲の上端</td>
+              </tr>
+              <tr>
+                <td class="center-cell"><strong>移流逆転層</strong></td>
+                <td class="center-cell">前線面付近</td>
+                <td class="label-cell">冷気団と暖気団の境（前線面）。滞留した冷気の上に暖気が流入</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">成因による主な逆転層の比較まとめ[cite: 38, 39]。</p>
+      </div>
+
+      <div class="problem-box">
+        <p class="problem-title">確認ポイント：逆転層がもたらす影響</p>
+        <p>
+          いずれの型であっても、逆転層が<strong>地表面近く</strong>に発生すると対流や混合が抑えられるため、<strong>大気汚染や視程障害</strong>が起こりやすくなります[cite: 39]。
+          実際に図3.18の事例では、視程障害と強風のため、予定していた羽田空港に着陸できず大阪に着陸した旅客機もありました[cite: 39]。
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

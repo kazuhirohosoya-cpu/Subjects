@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気象予報士試験 練習問題：力学（静力学平衡・高度換算・地衡風・温度風）</title>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f4f7f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #1a365d;
+      border-bottom: 3px solid #2b6cb0;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    .common-note {
+      background-color: #edf2f7;
+      border-left: 5px solid #4a5568;
+      padding: 12px 18px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+    .question-card {
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+    .question-header {
+      background-color: #2b6cb0;
+      color: #fff;
+      padding: 10px 20px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .question-body {
+      padding: 20px;
+      background-color: #ebf8ff;
+    }
+    .question-body p {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .choices {
+      margin: 10px 0 0 0;
+      padding-left: 20px;
+      font-weight: bold;
+      list-style-type: none;
+    }
+    .choices li {
+      margin-bottom: 4px;
+    }
+    details {
+      background-color: #fff;
+      border-top: 1px solid #cbd5e0;
+    }
+    summary {
+      padding: 12px 20px;
+      font-weight: bold;
+      color: #2b6cb0;
+      cursor: pointer;
+      background-color: #f8fafc;
+      user-select: none;
+    }
+    summary:hover {
+      background-color: #edf2f7;
+    }
+    .answer-content {
+      padding: 20px;
+      border-top: 1px dashed #cbd5e0;
+    }
+    .answer-badge {
+      display: inline-block;
+      background-color: #c6f6d5;
+      color: #22543d;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 6px 16px;
+      border-radius: 4px;
+      border-left: 5px solid #38a169;
+      margin-bottom: 15px;
+    }
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .step-list > li {
+      margin-bottom: 12px;
+    }
+    .step-title {
+      font-weight: bold;
+      color: #2d3748;
+    }
+    .formula {
+      background-color: #edf2f7;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: "Consolas", "Meiryo", monospace;
+      font-weight: bold;
+      display: inline-block;
+      margin: 3px 0;
+    }
+    .tip-box {
+      background-color: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-left: 4px solid #ed8936;
+      padding: 10px 15px;
+      border-radius: 4px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>気象予報士試験 練習問題：力学（静力学平衡・高度換算・地衡風・温度風）</h1>
+
+  <div class="common-note">
+    <strong>【共通の物理定数（問題で指定がない場合の目安）】</strong><br>
+    ・重力加速度：<strong>g = 9.8 m/s²</strong><br>
+    ・乾燥空気の気体定数：<strong>Rd = 287 J/(kg・K)</strong><br>
+    ・自然対数：<strong>ln 2 ≒ 0.693</strong><br>
+    ・単位換算：<strong>1 hPa = 100 Pa</strong>
+  </div>
+
+  <!-- 第1問 -->
+  <div class="question-card">
+    <div class="question-header">第1問：静力学平衡（高度差と気圧変化）</div>
+    <div class="question-body">
+      <p>
+        地上付近の空気密度が ρ = 1.2 kg/m³ で一定とみなせる薄い気層を考える。静力学平衡が成り立つとき、高度が 500 m 上がると気圧は約何 hPa 低下するか。
+      </p>
+      <ul class="choices">
+        <li>1. 約 29 hPa</li>
+        <li>2. 約 49 hPa</li>
+        <li>3. 約 59 hPa</li>
+        <li>4. 約 82 hPa</li>
+      </ul>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：3（約 59 hPa）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">静力学平衡の式</span><br>
+            <span class="formula">Δp = -ρ × g × Δz</span>
+          </li>
+          <li>
+            <span class="step-title">数値の代入と単位換算</span><br>
+            <span class="formula">Δp = -1.2 × 9.8 × 500 = -5880 Pa = -58.8 hPa</span><br>
+            したがって、気圧は約 59 hPa 低下します。
+          </li>
+        </ol>
+        <div class="tip-box">
+          <strong>【試験のポイント】</strong>Δp の単位は Pa（N/m²）になるため、最後に 100 で割って hPa に直すのを忘れないようにします。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第2問 -->
+  <div class="question-card">
+    <div class="question-header">第2問：高度換算（層厚の計算）</div>
+    <div class="question-body">
+      <p>
+        1000 hPa 面から 500 hPa 面までの気層の平均気温が 260 K（約 -13 ℃）であるとき、この気層の厚さ（層厚） Δz として最も近いものはどれか。
+      </p>
+      <ul class="choices">
+        <li>1. 約 3660 m</li>
+        <li>2. 約 5280 m</li>
+        <li>3. 約 7610 m</li>
+        <li>4. 約 10980 m</li>
+      </ul>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：2（約 5280 m）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">静力学平衡と理想気体の状態方程式から導く層厚の式</span><br>
+            <span class="formula">Δz = (Rd × T̄ / g) × ln(p1 / p2)</span>
+          </li>
+          <li>
+            <span class="step-title">数値の代入</span><br>
+            ・<span class="formula">Rd × T̄ / g = (287 × 260) / 9.8 ≒ 7614 m</span><br>
+            ・p1 / p2 = 1000 / 500 = 2 なので、ln 2 ≒ 0.693<br>
+            <span class="formula">Δz ≒ 7614 × 0.693 ≒ 5277 m</span>
+          </li>
+        </ol>
+        <div class="tip-box">
+          <strong>【試験のポイント】</strong>層厚は<strong>気層の平均気温に比例</strong>します。暖かい気団ほど層厚は厚く、寒い気団ほど薄くなります。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第3問 -->
+  <div class="question-card">
+    <div class="question-header">第3問：地衡風（等圧線間隔と風速）</div>
+    <div class="question-body">
+      <p>
+        北半球のある中緯度で、コリオリパラメータ f = 1.0 × 10⁻⁴ s⁻¹、空気密度 ρ = 1.2 kg/m³ とする。水平距離 200 km の間に 4 hPa の気圧差があるとき、地衡風の速さとして最も近いものはどれか。
+      </p>
+      <ul class="choices">
+        <li>1. 約 8.3 m/s</li>
+        <li>2. 約 16.7 m/s</li>
+        <li>3. 約 24.0 m/s</li>
+        <li>4. 約 33.3 m/s</li>
+      </ul>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：2（約 16.7 m/s）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">気圧傾度の算出（SI単位系へ変換）</span><br>
+            <span class="formula">Δp / L = (4 × 100 Pa) / (200 × 10³ m) = 400 / (2 × 10⁵) = 2.0 × 10⁻³ Pa/m</span>
+          </li>
+          <li>
+            <span class="step-title">地衡風速の式</span><br>
+            <span class="formula">vg = (1 / (f × ρ)) × (Δp / L)</span><br>
+            <span class="formula">vg = (2.0 × 10⁻³) / (1.0 × 10⁻⁴ × 1.2) = 20 / 1.2 ≒ 16.7 m/s</span>
+          </li>
+        </ol>
+        <div class="tip-box">
+          <strong>【試験のポイント】</strong>気圧傾度力が大きい（等圧線が混んでいる）ほど風速は強く、ρ や f が大きいほど同じ気圧傾度に対する地衡風速は小さくなります。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第4問 -->
+  <div class="question-card">
+    <div class="question-header">第4問：温度風（上空の風向・風速変化と水平温度傾度）</div>
+    <div class="question-body">
+      <p>
+        北半球において、850 hPa 面の地衡風が南風 10 m/s、500 hPa 面の地衡風が西風 20 m/s であった。この気層における温度風の大きさとして最も近いものはどれか。また、高温側が存在する方位として適切なものを選べ。
+      </p>
+      <ul class="choices">
+        <li>1. 約 10.0 m/s ／ 高温側は北西側</li>
+        <li>2. 約 22.4 m/s ／ 高温側は南西〜南南西側</li>
+        <li>3. 約 22.4 m/s ／ 高温側は北東〜北北東側</li>
+        <li>4. 約 30.0 m/s ／ 高温側は南東側</li>
+      </ul>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：2（約 22.4 m/s ／ 高温側は南西〜南南西側）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">成分表示（東向きを u、北向きを v とする）</span><br>
+            ・下層（850 hPa）：南風 10 m/s → <span class="formula">V850 = (0, 10)</span><br>
+            ・上層（500 hPa）：西風 20 m/s → <span class="formula">V500 = (20, 0)</span>
+          </li>
+          <li>
+            <span class="step-title">温度風の計算</span><br>
+            <span class="formula">VT = V500 - V850 = (20 - 0, 0 - 10) = (20, -10) m/s</span><br>
+            <span class="formula">|VT| = √(20² + (-10)²) = √500 ≒ 22.4 m/s</span>
+          </li>
+          <li>
+            <span class="step-title">高温側の判定</span><br>
+            VT = (20, -10) は<strong>東南東寄り</strong>に吹くベクトルです。北半球では、温度風の向きに向かって<strong>左側が低温部、右側が高温部</strong>になるため、高温側は南西〜南南西側にあります。
+          </li>
+        </ol>
+        <div class="tip-box">
+          <strong>【試験のポイント】</strong>温度風は「上層風 － 下層風」のベクトル差です。図を描いて矢印の引き算をすると符号ミスを防げます。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第5問 -->
+  <div class="question-card">
+    <div class="question-header">第5問：層厚勾配と温度風の大きさ（融合問題）</div>
+    <div class="question-body">
+      <p>
+        北半球において、f = 1.0 × 10⁻⁴ s⁻¹ とする。ある気層の層厚が、水平距離 300 km の間に 60 m 変化しているとき、この気層における温度風の大きさとして最も近いものはどれか。
+      </p>
+      <ul class="choices">
+        <li>1. 約 2.0 m/s</li>
+        <li>2. 約 12.0 m/s</li>
+        <li>3. 約 19.6 m/s</li>
+        <li>4. 約 29.4 m/s</li>
+      </ul>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：3（約 19.6 m/s）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">層厚勾配の算出</span><br>
+            <span class="formula">|ΔZ / Δn| = 60 m / (300 × 10³ m) = 2.0 × 10⁻⁴</span>
+          </li>
+          <li>
+            <span class="step-title">温度風の大きさの式</span><br>
+            <span class="formula">VT = (g / f) × |ΔZ / Δn|</span><br>
+            <span class="formula">VT = (9.8 / (1.0 × 10⁻⁴)) × (2.0 × 10⁻⁴) = 9.8 × 2.0 = 19.6 m/s</span>
+          </li>
+        </ol>
+        <div class="tip-box">
+          <strong>【試験のポイント】</strong>等圧面高度差（ジオポテンシャル高度）の水平勾配と地衡風の関係と同じ形で、層厚の水平勾配から温度風の大きさを求められます。
+        </div>
+      </div>
+    </details>
+  </div>
+
+</div>
+
+</body>
+</html>

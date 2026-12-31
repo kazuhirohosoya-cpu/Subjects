@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.9節 大気の静的安定度｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="index.html">目次</a>
+      <a href="3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="3.6_相変化.html">3.6 相変化</a>
+      <a href="3.7_大気中の水分.html">3.7 水分</a>
+      <a href="3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="3.9_大気の静的安定度.html" class="active">3.9 大気の安定</a>
+      <a href="3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測</div>
+      <h1>3.9 大気の静的安定度</h1>
+      <p>密度の鉛直分布に基づく成層の安定・不安定・中立の考え方から、乾燥大気と湿潤大気における静的安定度の判定条件までを整理します。</p>
+    </header>
+
+    <section>
+      <h2>成層の静的安定性（水によるたとえ）</h2>
+      <p>
+        地球大気の代わりにビーカーの中の水に染料を溶かした例で考えます。上下方向の運動の起きやすさは密度の鉛直分布に関係し、この性質を<strong>成層の静力学的安定性（hydrostatic stability）</strong>、あるいは簡単に<strong>静的安定性</strong>といいます[cite: 30]。
+      </p>
+      <ul>
+        <li><strong>安定な成層（stable stratification）：</strong>ビーカーの底を氷水につけて冷やすと、底付近の水は重いため上下に混ざりにくくなり、染料は水平方向に広がります[cite: 30]。</li>
+        <li><strong>不安定な成層（unstable stratification）：</strong>ビーカーの底を湯につけて温めると、底付近の水の密度が小さくなって浮き上がり、かき混ぜなくても染料が全体に混ざります[cite: 30]。</li>
+        <li><strong>中立の成層（neutral stratification）：</strong>水温が高さによらず一定の場合は、安定でも不安定でもありません[cite: 30]。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>乾燥大気の静的安定性</h2>
+      <p>
+        水の場合は密度が温度によってほぼ決まりますが、空気の密度は温度だけでなく気圧にも依存します[cite: 31]。
+        簡単のため乾燥空気を考え、地表面で $20\,^\circ\text{C}$ だった空気塊を断熱的に高さ $100\text{ m}$ まで持ち上げると、乾燥断熱減率 $\Gamma_d$ に従って温度は $19\,^\circ\text{C}$ になります[cite: 31]。
+        このとき、まわりの空気の温度減率 $\Gamma$ と $\Gamma_d$ の関係によって安定性が決まります[cite: 31]。
+      </p>
+      <ul>
+        <li><strong>安定（$\Gamma &lt; \Gamma_d$）：</strong>高度 $100\text{ m}$ で空気塊の温度は周囲より低く、負の浮力が働いて元の位置に戻ろうとします[cite: 31]。</li>
+        <li><strong>中立（$\Gamma = \Gamma_d$）：</strong>上昇した空気塊の温度が周囲と等しくなります[cite: 31]。</li>
+        <li><strong>不安定（$\Gamma &gt; \Gamma_d$）：</strong>上昇した空気塊の温度が周囲より高く、ますます上昇を続けます[cite: 31]。</li>
+      </ul>
+
+      <h3>温位を用いた表現</h3>
+      <p>
+        不飽和のまま断熱的に上昇する空気塊の温位は一定に保たれます[cite: 31]。
+        そのため、観測された大気の温位が<strong>高度とともに増加</strong>していれば安定、<strong>高度とともに減少</strong>していれば不安定、一定であれば中立と簡単に判定できます[cite: 31, 32]。
+      </p>
+      <p>
+        平均すると大気の温位は高度とともに増大しており乾燥断熱変化に対して安定です。特に対流圏界面付近から成層圏下部にかけては等温位線が密集しており非常に安定なため、下から発達してきた積乱雲もその層を通過できず水平に広がり、頂上付近に<strong>かなとこ雲（アンヴィル、anvil）</strong>が形成されます[cite: 32]。
+      </p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 660 220" width="660" height="220" role="img" aria-label="乾燥大気の静的安定性を温度分布と温位分布で示した模式図">
+          <defs>
+            <marker id="arr-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+
+          <!-- 左図: 温度 -->
+          <line x1="70" y1="180" x2="290" y2="180" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-axis)"/>
+          <line x1="70" y1="180" x2="70" y2="25" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-axis)"/>
+          <text x="180" y="206" font-size="12" text-anchor="middle" fill="#1e293b">温度 (°C) → (a)</text>
+          <text x="32" y="102" font-size="12" text-anchor="middle" fill="#1e293b" transform="rotate(-90 32 102)">高度 (m) →</text>
+          <text x="62" y="184" font-size="11" text-anchor="end" fill="#1e293b">0</text>
+          <text x="62" y="48" font-size="11" text-anchor="end" fill="#1e293b">100</text>
+          <text x="108" y="194" font-size="10" text-anchor="middle" fill="#64748b">18</text>
+          <text x="176" y="194" font-size="10" text-anchor="middle" fill="#64748b">19</text>
+          <text x="244" y="194" font-size="10" text-anchor="middle" fill="#64748b">20</text>
+
+          <!-- 不安定 -->
+          <line x1="244" y1="180" x2="108" y2="44" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,3"/>
+          <text x="115" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">不安定</text>
+          <!-- 中立 (Γd) -->
+          <line x1="244" y1="180" x2="176" y2="44" stroke="#1e40af" stroke-width="2.4"/>
+          <text x="178" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">中立</text>
+          <!-- 安定 -->
+          <line x1="244" y1="180" x2="218" y2="44" stroke="#64748b" stroke-width="2.2"/>
+          <text x="224" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#64748b">安定</text>
+
+          <!-- 右図: 温位 -->
+          <line x1="380" y1="180" x2="610" y2="180" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-axis)"/>
+          <line x1="380" y1="180" x2="380" y2="25" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-axis)"/>
+          <text x="495" y="206" font-size="12" text-anchor="middle" fill="#1e293b">温位 θ → (b)</text>
+
+          <!-- 不安定 -->
+          <line x1="495" y1="180" x2="430" y2="44" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,3"/>
+          <text x="430" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">不安定</text>
+          <!-- 中立 -->
+          <line x1="495" y1="180" x2="495" y2="44" stroke="#1e40af" stroke-width="2.4"/>
+          <text x="495" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">中立</text>
+          <!-- 安定 -->
+          <line x1="495" y1="180" x2="560" y2="44" stroke="#64748b" stroke-width="2.2"/>
+          <text x="560" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#64748b">安定</text>
+        </svg>
+      </div>
+      <p class="figure-caption">図3.12の模式化：乾燥大気の静的安定性。(a) 温度分布と $\Gamma_d$ の比較、(b) 温位 $\theta$ の鉛直分布[cite: 31]。</p>
+    </section>
+
+    <section>
+      <h2>湿潤大気の静的安定性と判定条件</h2>
+      <p>
+        水蒸気で飽和している空気塊を上昇させると、温度は湿潤断熱減率 $\Gamma_m$ で下がっていきます[cite: 32]。
+        一般に $\Gamma_d &gt; \Gamma_m$ であるため、環境大気の温度減率 $\Gamma$ が $\Gamma_m &lt; \Gamma &lt; \Gamma_d$ の範囲にあるときは、飽和していれば不安定、不飽和であれば安定となります。これを<strong>条件付不安定（conditionally unstable）</strong>といいます[cite: 33]。
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">
+          $$\begin{aligned}
+          \Gamma &lt; \Gamma_m &\quad \text{ならば} \quad \text{絶対安定} \\
+          \Gamma_m &lt; \Gamma &lt; \Gamma_d &\quad \text{ならば} \quad \text{条件付不安定} \\
+          \Gamma &gt; \Gamma_d &\quad \text{ならば} \quad \text{絶対不安定}
+          \end{aligned}$$
+        </div>
+        <div class="formula-id">式 (3.62)</div>
+      </div>
+
+      <p>
+        「絶対」という言葉は、水蒸気の凝結が起こっても起こらなくても常に安定、あるいは常に不安定であることを意味します[cite: 33]。
+      </p>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col style="width: 28%;">
+              <col style="width: 30%;">
+              <col style="width: 42%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>安定度の分類<span class="unit">(成層)</span></th>
+                <th>温度減率の条件<span class="unit">($\Gamma$ の範囲)</span></th>
+                <th>不飽和・飽和空気塊のふるまい<span class="unit">(凝結の有無)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center-cell"><strong>絶対安定</strong></td>
+                <td class="center-cell">$\Gamma &lt; \Gamma_m$</td>
+                <td class="label-cell">不飽和でも飽和でも安定</td>
+              </tr>
+              <tr>
+                <td class="center-cell"><strong>条件付不安定</strong></td>
+                <td class="center-cell">$\Gamma_m &lt; \Gamma &lt; \Gamma_d$</td>
+                <td class="label-cell">不飽和なら安定、飽和していれば不安定</td>
+              </tr>
+              <tr>
+                <td class="center-cell"><strong>絶対不安定</strong></td>
+                <td class="center-cell">$\Gamma &gt; \Gamma_d$</td>
+                <td class="label-cell">不飽和でも飽和でも不安定</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">式 (3.62) および図3.13に基づく湿潤大気の静的安定度のまとめ[cite: 31, 33]。</p>
+      </div>
+
+      <div class="problem-box">
+        <p class="problem-title">確認ポイント：図3.14・図3.15の用語整理</p>
+        <p>
+          <strong>状態曲線：</strong>ある時刻に測定した気温の高度分布を表す線です。未飽和の空気塊は<strong>乾燥断熱線</strong>に沿って上昇し、<strong>持ち上げ凝結高度（LCL）</strong>で飽和すると<strong>湿潤断熱線</strong>に沿って上昇します[cite: 32]。
+        </p>
+        <p>
+          上昇する空気塊の温度が状態曲線を上回り始める高度が<strong>自由対流高度</strong>、再び下回る高度が<strong>雲頂高度</strong>です[cite: 32]。
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

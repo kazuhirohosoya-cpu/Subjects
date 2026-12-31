@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>静水圧平衡の式と海面補正の解説</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="静水圧平衡の式と海面補正の解説.html" class="appendix active">付録：静水圧・海面補正</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <span class="chapter">第3章 補足</span>
+      <h1>静水圧平衡と海面補正</h1>
+      <p>気象学における大気の力学平衡と気圧補正の理論・計算</p>
+    </header>
+
+    <main>
+      <!-- Section 1: 静水圧平衡 -->
+      <section>
+        <h2>1. 静水圧平衡（静力学平衡）</h2>
+
+        <p>
+          大気中では鉛直方向に常に<strong>重力（下向き）</strong>と<strong>気圧傾度力（上向き）</strong>が作用しています。大規模な運動の場においては、これらの力がほぼ釣り合っているとみなすことができます。この状態を<strong>静水圧平衡（静力学平衡）</strong>と呼びます。
+        </p>
+
+        <!-- 図1: 静水圧平衡の図解 -->
+        <div class="figure-wrap figure-card">
+          <p class="figure-title">【図1】鉛直方向の気圧傾度力と重力の釣り合い</p>
+
+         <img src="3.2 静水圧平衡_静水圧平衡の式と海面補正の解説.jpg"
+              alt="鉛直方向の気圧傾度力と重力の釣り合い"
+              class="figure-img-tall"
+              style="height: auto; max-height: 540px;"
+              onerror="this.style.display='none'; document.getElementById('fallback-svg').style.display='flex';">
+
+          <div id="fallback-svg" class="fallback-svg">
+            <svg width="300" height="260" viewBox="0 0 300 260">
+              <!-- Air column -->
+              <rect x="100" y="30" width="100" height="180" fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4" />
+              <!-- Air slab -->
+              <rect x="100" y="100" width="100" height="40" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+
+              <!-- Labels for height -->
+              <line x1="200" y1="100" x2="230" y2="100" stroke="#94a3b8" stroke-width="1" />
+              <text x="235" y="104" font-size="12" fill="#334155">z + Δz</text>
+
+              <line x1="200" y1="140" x2="230" y2="140" stroke="#94a3b8" stroke-width="1" />
+              <text x="235" y="144" font-size="12" fill="#334155">z</text>
+
+              <!-- Force Arrows -->
+              <!-- Pressure from top -->
+              <line x1="150" y1="60" x2="150" y2="95" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow-red)" />
+              <text x="160" y="80" font-size="12" font-weight="bold" fill="#dc2626">p + Δp</text>
+
+              <!-- Pressure from bottom -->
+              <line x1="150" y1="180" x2="150" y2="145" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow-blue)" />
+              <text x="160" y="165" font-size="12" font-weight="bold" fill="#2563eb">p</text>
+
+              <!-- Gravity force -->
+              <line x1="120" y1="100" x2="120" y2="135" stroke="#ea580c" stroke-width="3" marker-end="url(#arrow-orange)" />
+              <text x="75" y="124" font-size="12" font-weight="bold" fill="#ea580c">重力 g·ρ·Δz</text>
+
+              <!-- Markers definitions -->
+              <defs>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+                </marker>
+                <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+                </marker>
+                <marker id="arrow-orange" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+                </marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3>【基本方程式】</h3>
+          <div class="formula-box">
+            <div class="formula-main">$$\Delta p = -g \rho \Delta z$$</div>
+          </div>
+          <ul>
+            <li>$p$：気圧 $[\mathrm{Pa}]$</li>
+            <li>$\rho$：空気の密度 $[\mathrm{kg\,m^{-3}}]$</li>
+            <li>$g$：重力加速度（$g = 9.81\,\mathrm{m\,s^{-2}}$）</li>
+            <li>$z$：高度 $[\mathrm{m}]$</li>
+          </ul>
+        </div>
+
+        <p>
+          この式は、<strong>ある高度における気圧はそれより上にある大気の重さに等しい</strong>ことを示します。
+        </p>
+
+        <h3>乾燥空気の状態方程式の適用</h3>
+        <p>
+          乾燥空気の状態方程式 $p = \rho R_d T$ より密度 $\rho = \frac{p}{R_d T}$ を代入すると、気圧変化率は次のように表現できます。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$\frac{\Delta p}{\Delta z} = -\frac{p g}{R_d T}$$</div>
+        </div>
+      </section>
+
+      <!-- Section 2: 海面補正 -->
+      <section>
+        <h2>2. 海面補正の概念</h2>
+
+        <p>
+          高標高の測候所で観測した気圧（現地気圧）をそのまま天気図に記入すると、地形の高低差がそのまま気圧の差となってあらわれてしまいます。これを防ぎ、純粋な気圧配置（高気圧・低気圧）を把握するために、全観測点の気圧を<strong>海抜 $0\,\mathrm{m}$（海面）の高さの値に換算（補正）</strong>します。
+        </p>
+
+        <!-- 図2: 海面補正の概念SVG -->
+        <div class="figure-wrap figure-card">
+          <p class="figure-title">【図2】山岳測候所における海面補正の考え方</p>
+          <svg width="340" height="180" viewBox="0 0 340 180">
+            <!-- Mountain Shape -->
+            <path d="M 10 150 Q 80 150 120 90 T 200 40 Q 250 150 330 150 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2" />
+
+            <!-- Sea level line -->
+            <line x1="10" y1="150" x2="330" y2="150" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="280" y="170" font-size="12" font-weight="bold" fill="#0284c7">海面 (0 m)</text>
+
+            <!-- Station Icon -->
+            <rect x="185" y="30" width="12" height="10" fill="#475569" />
+            <line x1="191" y1="30" x2="191" y2="20" stroke="#475569" stroke-width="2" />
+
+            <!-- Measurements -->
+            <text x="205" y="32" font-size="11" font-weight="bold" fill="#1e293b">観測所 (高度 z)</text>
+            <text x="205" y="46" font-size="11" fill="#dc2626">現地気圧: p</text>
+
+            <!-- Height arrow -->
+            <line x1="170" y1="40" x2="170" y2="150" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 3" />
+            <text x="145" y="100" font-size="12" font-weight="bold" fill="#d97706">高度 Δz</text>
+
+            <!-- Sea level pressure label -->
+            <text x="205" y="140" font-size="11" font-weight="bold" fill="#0284c7">海面気圧: P_sea = p + Δp</text>
+          </svg>
+        </div>
+
+        <!-- 海面補正の計算式 -->
+        <div class="amber-box">
+          <h3>気圧差 $\Delta p$ および海面気圧 $P_{sea}$</h3>
+          <div class="formula-box">
+            <div class="formula-main">$$\Delta p = \frac{p \cdot g}{R_d \cdot \overline{T}} \Delta z$$</div>
+          </div>
+          <div class="formula-box">
+            <div class="formula-main">$$P_{sea} = p + \Delta p$$</div>
+          </div>
+          <p class="note">（$\overline{T}$：海面から観測点高度までの平均絶対温度 $[\mathrm{K}]$）</p>
+        </div>
+      </section>
+
+      <!-- Section 3: 問題解説 -->
+      <section>
+        <h2>3. 実践問題（海面補正）</h2>
+
+        <div class="problem-box">
+          <p class="problem-title">【問題】</p>
+          <p>
+            海抜 $500\,\mathrm{m}$ にある測候所で測った気圧が $940\,\mathrm{hPa}$、気温が $15^\circ\mathrm{C}$ であった。<br>
+            気温が $100\,\mathrm{m}$ につき $0.65^\circ\mathrm{C}$ の割合で低くなると仮定したとき、この地点での海面気圧を求めよ。
+          </p>
+        </div>
+
+        <h2>【計算手順と解説】</h2>
+
+        <div class="step-list">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <h3><span class="badge">Step 1</span> 海面温度の算出</h3>
+            <p>
+              海面（標高 $0\,\mathrm{m}$）に下りるにつれて標高が低くなるため、気温は高くなります。減率（$100\,\mathrm{m}$ につき $0.65^\circ\mathrm{C}$）を用いて海面温度を求めます：
+            </p>
+            <div class="formula-box">
+              <div class="formula-main">$$15 + (0.65 \times 5) = 18.25^\circ\mathrm{C}$$</div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <h3><span class="badge">Step 2</span> 平均気温（$\overline{T}$）の算出</h3>
+            <p>
+              海面から $500\,\mathrm{m}$ までの空気層全体の平均気温を計算し、絶対温度（$\mathrm{K}$）に変換します：
+            </p>
+            <div class="formula-box">
+              <div class="formula-main">$$\text{平均気温} = \frac{15 + 18.25}{2} = 16.625^\circ\mathrm{C}$$</div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-main">$$\overline{T} = 16.625 + 273.15 = 289.775\,\mathrm{K} \approx 289.8\,\mathrm{K}$$</div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <h3><span class="badge">Step 3</span> 気圧差（$\Delta p$）の計算</h3>
+            <p>
+              海面補正の公式を用いて、海面と観測所高度の間の気圧差 $\Delta p$ を算出します：
+            </p>
+            <div class="sub-card">
+              <ul>
+                <li>$p = 940\,\mathrm{hPa} = 940 \times 10^2\,\mathrm{Pa}$（現地の気圧）</li>
+                <li>$g = 9.81\,\mathrm{m/s^2}$（重力加速度）</li>
+                <li>$\Delta z = 500\,\mathrm{m}$（高度差）</li>
+                <li>$R_d = 287\,\mathrm{J/(kg \cdot K)}$（乾燥空気の比気体定数）</li>
+                <li>$\overline{T} = 289.8\,\mathrm{K}$（平均絶対温度）</li>
+              </ul>
+            </div>
+            <div class="formula-box">
+              <div class="formula-main">$$\Delta p = \frac{940 \times 10^2 \times 9.81 \times 500}{287 \times 289.8} \approx 55.43\,\mathrm{hPa}$$</div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-card step-card-accent">
+            <h3><span class="badge badge-accent">Step 4</span> 海面気圧（$P_{sea}$）の導出</h3>
+            <p>
+              現地気圧に気圧差を足し合わせることで、求める海面気圧が算出されます：
+            </p>
+            <div class="formula-box">
+              <div class="formula-main">$$P_{sea} = 940 + 55.43 = \mathbf{995.4\,\mathrm{hPa}}$$</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>気象学基礎ノート - 静水圧平衡と海面補正</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相当温位の物理的意味と計算方法の解説</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_湿潤断熱減率の導出解説.html" class="appendix">付録：導出解説</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_相当温位の物理的意味と計算方法の解説.html" class="appendix active">付録：相当温位</a>
+      <a href="../Appendix/3.8_湿潤断熱減率_エマグラム上の熱力学関係と曲線（p–T 関数）.html" class="appendix">付録：エマグラム</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <span class="chapter">気象学・大気熱力学 概念ガイド</span>
+      <h1>相当温位（$\theta_e$）の物理的意味と計算法</h1>
+      <p>
+        気象学における重要な指標である<strong>「相当温位（そうとうおんい、$\theta_e$）」の物理的な意味と計算法</strong>についての解説です。
+      </p>
+    </header>
+
+    <main>
+      <div class="highlight-box">
+        <p class="problem-title">【核心の要約】</p>
+        <p>
+          「空気塊に含まれる水蒸気がすべて雨として凝結・落下し、その際に発生した潜熱（熱エネルギー）で空気自体の温度が上がった状態のまま、基準の気圧（1,000 hPa）まで戻したときの温度」のことです。
+        </p>
+      </div>
+
+      <!-- 1. 飽和している空気塊の場合の物理的意味 -->
+      <section>
+        <h2><span class="badge">1</span> 飽和している空気塊の場合の物理的意味</h2>
+        <p>すでに水蒸気でいっぱいの（飽和した）空気塊を例に、相当温位になるまでのプロセスを説明しています。</p>
+        <ol>
+          <li><strong>断熱上昇と凝結：</strong> 飽和した空気塊を上空へ持ち上げます（断熱上昇）。気圧と温度が下がると、空気中の水蒸気が水滴や氷の粒に変わります（凝結）。</li>
+          <li><strong>潜熱の放出：</strong> 水蒸気が水に変わるとき、隠されていた熱（<strong>潜熱</strong>）が放出され、空気塊を温めます。</li>
+          <li><strong>降水による水分除去：</strong> 凝結してできた水滴や氷は、雨や雪（降水）として空気塊からすべて外に落ちてしまいます。</li>
+          <li><strong>乾燥断熱圧縮：</strong> 水蒸気が完全にゼロ（$w_s \to 0$）になり、乾燥した空気塊を、今度は逆に基準面である <strong>1,000 hPa の高さまで引き下げます</strong>（断熱圧縮）。下がるときに温度が急激に上がります。</li>
+        </ol>
+        <p>
+          この<strong>「水蒸気をすべて絞り出して温まり、1,000 hPaまで戻ってきたとき」の最終的な温度</strong>が、その空気塊の「相当温位（$\theta_e$）」です。
+        </p>
+
+        <div class="visual-box">
+          <svg class="diagram-svg" width="550" height="400" viewBox="0 0 550 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="相当温位を求める空気塊の軌跡（概念図）">
+            <g stroke="#eee" stroke-width="1">
+              <line x1="80" y1="50" x2="500" y2="50" />
+              <line x1="80" y1="130" x2="500" y2="130" />
+              <line x1="80" y1="220" x2="500" y2="220" />
+              <line x1="80" y1="320" x2="500" y2="320" />
+              <line x1="150" y1="50" x2="150" y2="320" />
+              <line x1="250" y1="50" x2="250" y2="320" />
+              <line x1="350" y1="50" x2="350" y2="320" />
+              <line x1="450" y1="50" x2="450" y2="320" />
+            </g>
+            <line x1="80" y1="320" x2="500" y2="320" stroke="#333" stroke-width="2" />
+            <line x1="80" y1="50" x2="80" y2="320" stroke="#333" stroke-width="2" />
+            <text x="290" y="360" text-anchor="middle" font-size="14" fill="#333">温度 (°C)</text>
+            <text x="30" y="185" text-anchor="middle" font-size="14" fill="#333" transform="rotate(-90,30,185)">高度 (気圧低下)</text>
+            <text x="80" y="340" text-anchor="middle" font-size="12">低</text>
+            <text x="500" y="340" text-anchor="middle" font-size="12">高</text>
+            <text x="70" y="324" text-anchor="end" font-size="12">1,000hPa</text>
+            <text x="70" y="55" text-anchor="end" font-size="12">上空</text>
+            <path d="M 250 320 L 170 220" stroke="#2980b9" stroke-width="3" stroke-dasharray="5,5" fill="none" />
+            <path d="M 170 220 Q 130 130 110 80" stroke="#27ae60" stroke-width="3" fill="none" />
+            <path d="M 110 80 L 400 320" stroke="#c0392b" stroke-width="3" fill="none" />
+            <circle cx="250" cy="320" r="5" fill="#2980b9" />
+            <text x="260" y="325" font-size="12" fill="#2980b9">① 初期状態(未飽和)</text>
+            <circle cx="170" cy="220" r="5" fill="#27ae60" />
+            <text x="180" y="215" font-size="12" fill="#27ae60">② 飽和 (水蒸気を絞り出す)</text>
+            <circle cx="400" cy="320" r="6" fill="#c0392b" />
+            <text x="410" y="315" font-size="13" font-weight="bold" fill="#c0392b">相当温位 (θe)</text>
+          </svg>
+          <p class="caption">図：相当温位をもとめる空気塊の軌跡（概念図）</p>
+        </div>
+      </section>
+
+      <!-- 2. 飽和していない（未飽和の）空気塊の場合と数式 -->
+      <section>
+        <h2><span class="badge badge-accent">2</span> 飽和していない（未飽和の）空気塊の場合と数式</h2>
+        <p>
+          まだ湿度が100%に達していない空気塊の場合、上昇させて飽和（湿度100%）に達した瞬間の高度における温度 $T$、温位 $\theta$、飽和混合比 $w_s$ を計測し、以下の数式から相当温位を割り出します。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-main">$$\theta_e = \theta \exp\!\left(\frac{L w_s}{C_p T}\right) \qquad \text{(3.55)}$$</div>
+        </div>
+
+        <p>この式（3.55）の両辺の自然対数をとって変形すると、以下の関係式（3.61）が導かれます。</p>
+
+        <div class="formula-box">
+          <div class="formula-main">$$-\frac{L w_s}{C_p T} = \ln\!\left(\frac{\theta}{\theta_e}\right) \qquad \text{(3.61)}$$</div>
+        </div>
+      </section>
+
+      <!-- 3. 温位と相当温位の違い -->
+      <section>
+        <h2><span class="badge">3</span> 温位（$\theta$）と相当温位（$\theta_e$）の違い</h2>
+        <p>
+          温位と相当温位の最大の違いは、<strong>「空気の中にある水蒸気（湿気）が持つ熱エネルギー」を計算に入れているかどうか</strong>です。
+        </p>
+
+        <div class="table-wrap wide">
+          <table class="table-auto">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>温位（$\theta$）</th>
+                <th>相当温位（$\theta_e$）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-cell">対象の空気</td>
+                <td>乾燥した空気として仮定</td>
+                <td>水蒸気を含んだリアルな空気</td>
+              </tr>
+              <tr>
+                <td class="label-cell">含むエネルギー</td>
+                <td>本体の温度 ＋ 気圧変化による影響</td>
+                <td>本体の温度 ＋ 気圧変化 ＋ <strong>水蒸気の潜熱（エネルギー）</strong></td>
+              </tr>
+              <tr>
+                <td class="label-cell">数値の大きさ</td>
+                <td>常に 相当温位 より <strong>低い</strong></td>
+                <td>常に 温位 より <strong>高い</strong>（水分のエネルギーが上乗せされるため）</td>
+              </tr>
+              <tr>
+                <td class="label-cell">主な用途</td>
+                <td>一般的な大気の安定度解析</td>
+                <td><strong>集中豪雨・台風の予測</strong>、前線や暖湿流の追跡</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- まとめ -->
+      <section>
+        <h2><span class="badge badge-accent">まとめ</span></h2>
+        <div class="accent-box">
+          <p>
+            相当温位は、空気塊が「どれだけの総熱量（温度＋水蒸気のエネルギー）」をポテンシャルとして持っているかを表すパラメータです。水蒸気が雲や雨に変わるときの熱も含めて評価できるため、<strong>大気の安定度を厳密に調べたり、集中豪雨をもたらす危険な「暖湿流」を追跡したりする際</strong>に非常に重宝されます。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>気象学基礎ノート - 相当温位の物理的意味と計算方法の解説</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気体の状態方程式の解説（モル・モル質量・比容）</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../Appendix/3.1_理想気体の状態方程式_気体の状態方程式の解説（モル・モル質量・比容）.html" class="appendix active">付録：導出まとめ</a>
+      <a href="../Appendix/3.1_理想気体の状態方程式_気体定数（Gas Constant）の解説.html" class="appendix">付録：気体定数</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <span class="chapter">付録 1・第3章 補足</span>
+      <h1>気体の状態方程式表現と気体定数の導出まとめ</h1>
+      <p>物質量・モル質量・比容・密度による記述形式と、混合気体から乾燥空気の $R_d$ 算出まで</p>
+    </header>
+
+    <main>
+      <section>
+        <p>
+          気体の状態方程式（Ideal Gas Law）は、表現したい視点（物質量、質量、単位質量あたりなど）に応じて変数の置き換えを行うことで、さまざまな形で記述できます。また、大気のような混合気体ではダルトンの法則を経て比気体定数が導かれます。それぞれの特徴と各物理量の意味を解説します。
+        </p>
+      </section>
+
+      <!-- Section 0: 気体定数の基礎 -->
+      <section>
+        <h2>0. 気体定数の基礎知識</h2>
+        <p>
+          気体定数には、すべての気体に共通する「普遍気体定数」と、気体の種類（分子量）によって決まる「比気体定数」があります。
+        </p>
+        <div class="grid-2">
+          <div class="sub-card">
+            <span class="badge">基礎定数</span>
+            <h3>普遍気体定数 $R^*$</h3>
+            <p>すべての理想気体に共通する定数です。</p>
+            <div class="formula-box">
+              <div class="formula-main">$$R^* \approx 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$$</div>
+            </div>
+          </div>
+          <div class="sub-card accent-card">
+            <span class="badge badge-accent">単位質量あたり</span>
+            <h3>比気体定数 $\overline{R}$ （$R_{gas}$）</h3>
+            <p>単位質量あたりの定数で、平均分子量 $\overline{M}$ で割って求めます。</p>
+            <div class="formula-box">
+              <div class="formula-main">$$\overline{R} = \frac{R^*}{\overline{M}}$$</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case 1: モル -->
+      <section>
+        <span class="badge">Case 1</span>
+        <h2>モル（物質量 $n$）を用いたケース</h2>
+        <p>
+          化学や一般的な物理学で最も頻繁に使われる、最も基本となる形態です。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-main">$$P V = n R^* T$$</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>各変数の意味</h3>
+            <ul>
+              <li>$P$ ： 気体の圧力 $[\mathrm{Pa}]$</li>
+              <li>$V$ ： 気体の体積 $[\mathrm{m^3}]$</li>
+              <li>$n$ ： 気体の物質量 $[\mathrm{mol}]$</li>
+              <li>$R^*$ ： <strong>普遍気体定数</strong> $\approx 8.314 \ \mathrm{J/(mol \cdot K)}$</li>
+              <li>$T$ ： 絶対温度 $[\mathrm{K}]$</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h3>特徴・用途</h3>
+            <p>
+              気体の種類によらず、分子の個数（モル数 $n$）に依存して状態が決まります。気体種に関係なく普遍気体定数 $R^*$ をそのまま利用できます。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case 2: モル質量 -->
+      <section>
+        <span class="badge badge-accent">Case 2</span>
+        <h2>モル質量（分子量 $M$）を用いたケース</h2>
+        <p>
+          気体の<strong>質量 $m$</strong> を直接扱いたい場合に用いられます。物質量 $n = \frac{m}{M}$ （$m$：質量、$M$：モル質量）を代入して導出します。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-main">$$P V = \frac{m}{M} R^* T$$</div>
+        </div>
+        <p class="note">
+          または 比気体定数 $R_{gas} = \frac{R^*}{M}$ と置くことで以下のように表現されます：
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$P V = m R_{gas} T$$</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>各変数の意味</h3>
+            <ul>
+              <li>$m$ ： 気体の質量 $[\mathrm{kg}]$</li>
+              <li>$M$ ： 気体のモル質量 $[\mathrm{kg/mol}]$</li>
+              <li>$R_{gas}$ ： <strong>比気体定数</strong>（乾燥空気：$\approx 287 \ \mathrm{J/(kg \cdot K)}$）</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h3>特徴・用途</h3>
+            <p>
+              気体の重さ（質量 $m$）が判明している場面で役立ちます。気体の種類によってモル質量 $M$ が異なるため、気体ごとに固有の定数 $R_{gas}$ を使用します。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case 3: 比容 -->
+      <section>
+        <span class="badge">Case 3</span>
+        <h2>比容（単位質量あたりの体積 $\alpha$）を用いたケース</h2>
+        <p>
+          気象学や熱力学・流体力学で最も多用される形態です。比容 $\alpha$ は単位質量（$1\,\mathrm{kg}$）あたりの体積であり、密度 $\rho$ の逆数（$\alpha = \frac{V}{m} = \frac{1}{\rho}$）として定義されます。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-main">$$P \alpha = R_{gas} T$$</div>
+          <div class="formula-id">比容形</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-main">$$P = \rho R_{gas} T \quad \left( \text{または } \rho = \frac{P}{R_{gas}T} \right)$$</div>
+          <div class="formula-id">密度形</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>各変数の意味</h3>
+            <ul>
+              <li>$P$ ： 気圧・圧力 $[\mathrm{Pa}]$</li>
+              <li>$\alpha$（または $v$） ： 比容 $[\mathrm{m^3/kg}]$</li>
+              <li>$\rho$ ： 密度 $[\mathrm{kg/m^3}]$</li>
+              <li>$R_{gas}$ ： 比気体定数 $[\mathrm{J/(kg \cdot K)}]$</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h3>特徴・用途</h3>
+            <p>
+              全体の体積 $V$ や全質量 $m$ に依存せず、気体の「一点における状態」を定義できるため、気象学における静水圧平衡などの理論解析で必須の基本式となります。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: 混合気体と乾燥空気の Rd 算出プロセス -->
+      <section>
+        <h2>補足：混合気体と乾燥空気の比気体定数 ($R_d$) の導出</h2>
+        <p>
+          乾燥空気は複数の気体の混合気体であり、ダルトンの法則（全圧力は各分圧の和）に基づきます。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$p = \sum_{i} p_i$$</div>
+        </div>
+
+        <p>
+          成分気体の質量 $m_i$ と分子量 $M_i$ を用いて、平均分子量 $\overline{M}$ と比気体定数 $\overline{R}$ が定義されます。大気の主要成分の質量比から乾燥空気の平均分子量 $M_d$ を求めると以下のようになります。
+        </p>
+        <div class="formula-box">
+          <div class="formula-main">$$M_d = \frac{1}{\frac{0.755}{28} + \frac{0.231}{32} + \frac{0.013}{40}} = 28.96$$</div>
+        </div>
+
+        <p>
+          これにより、乾燥空気の比気体定数 $R_d$ が算出されます。
+        </p>
+        <div class="problem-box">
+          <div class="formula-box">
+            <div class="formula-main">$$R_d = \frac{R^*}{M_d} = 287\,\mathrm{J\,K^{-1}\,kg^{-1}}$$</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Table -->
+      <section>
+        <h2>比較まとめ一覧</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ケース</th>
+                <th scope="col">方程式</th>
+                <th scope="col">定数</th>
+                <th scope="col">主な分野</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-cell"><strong>モル</strong></td>
+                <td class="center-cell">$P V = n R^* T$</td>
+                <td class="label-cell">普遍気体定数 $R^*$</td>
+                <td class="label-cell">化学、基礎物理</td>
+              </tr>
+              <tr>
+                <td class="label-cell"><strong>モル質量</strong></td>
+                <td class="center-cell">$P V = \frac{m}{M} R^* T$</td>
+                <td class="label-cell">普遍気体定数 $R^*$ / モル質量 $M$</td>
+                <td class="label-cell">質量計算、機械工学</td>
+              </tr>
+              <tr>
+                <td class="label-cell"><strong>比容・密度</strong></td>
+                <td class="center-cell">$P \alpha = R_{gas} T$ または $P = \rho R_{gas} T$</td>
+                <td class="label-cell">比気体定数 $R_{gas} = \frac{R^*}{M}$</td>
+                <td class="label-cell">気象学、熱力学、流体力学</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>気体の状態方程式 解説ノート</p>
+    </footer>
+  </div>
+</body>
+</html>
