@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界高層気象観測網ラジオゾンデ完全ガイド</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../Appendix/3.3_高層気象観測と高層天気図_世界高層気象観測網（ラジオゾンデ）完全ガイド .html" class="appendix active">付録：ゾンデ観測網</a>
+      <a href="../Appendix/3.3_高層気象観測と高層天気図_気象観測の基準と指標ガイド（気象予報士試験対策）.html" class="appendix">付録：観測基準</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <span class="chapter">気象学・高層気象観測 ガイド</span>
+      <h1>世界高層気象観測網</h1>
+      <p>ラジオゾンデが繋ぐ地球規模の観測データ</p>
+    </header>
+
+    <main>
+      <!-- 観測網の全体像 ＆ 世界の観測点数 -->
+      <div class="grid-2">
+        <section>
+          <h2><span class="badge">1</span> 観測網の全体像</h2>
+          <p>
+            世界気象機関（WMO）の計画に基づき、地球の大気状態を立体的に把握するため、全地球規模の緊密なネットワークが構築されています。高度約30kmまでの気温、湿度、気圧、風向・風速が同時に測定され、世界中の天気予報や気候変動予測の基礎データとして共有されています。
+          </p>
+        </section>
+
+        <section>
+          <h2><span class="badge badge-accent">2</span> 世界の観測点数</h2>
+          <p>定常的にデータを報告しているアクティブな拠点は世界全体で次の規模に達します。</p>
+          <div class="highlight-number">800 〜 900<span class="highlight-unit">箇所</span></div>
+          <p class="note">
+            ※ 移動船舶や歴史的な拠点、一時的なサイト等を含むWMO登録上の全Launch Siteは約1,300箇所にのぼります。
+          </p>
+        </section>
+      </div>
+
+      <!-- 放球のタイミング -->
+      <section>
+        <h2><span class="badge">3</span> 放球のタイミング</h2>
+        <p>
+          地球全体の大気を一斉にシミュレーションするため、世界中の全拠点が<strong>完全に同期したタイミング</strong>で気球を放球します。
+        </p>
+        <div class="highlight-box">
+          <ul>
+            <li><strong>基準時刻（世界一斉）：</strong> 協定世界時（UTC）の <strong>00:00</strong> および <strong>12:00</strong> の<strong>1日2回（12時間置き）</strong></li>
+            <li><strong>日本時間（JST）の場合：</strong> 午前 <strong>09:00</strong> と 午後 <strong>21:00</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 地域別の主な内訳 -->
+      <section>
+        <h2><span class="badge badge-accent">4</span> 地域別の主な内訳</h2>
+        <p>WMOの地域分類に基づいた、定期的に観測報告を行っているアクティブな観測所の数（目安）です。</p>
+        <div class="region-grid">
+          <div class="region-item"><span>アジア</span><span class="region-count">約300</span></div>
+          <div class="region-item"><span>北アメリカ・カリブ</span><span class="region-count">約150</span></div>
+          <div class="region-item"><span>ヨーロッパ</span><span class="region-count">約150</span></div>
+          <div class="region-item"><span>南西太平洋</span><span class="region-count">約90</span></div>
+          <div class="region-item"><span>南アメリカ</span><span class="region-count">約55</span></div>
+          <div class="region-item"><span>アフリカ</span><span class="region-count">約43</span></div>
+          <div class="region-item"><span>南極</span><span class="region-count">約15</span></div>
+        </div>
+        <div class="accent-box">
+          <p>
+            <strong>日本国内の状況：</strong>
+            <a href="https://www.data.jma.go.jp/developer/weatherdataguide/appendix/1-2-a.html" target="_blank" rel="noopener">気象庁</a>は全国16か所の気象官署と、南極・昭和基地の計17拠点でこの定時観測を行っています。現在はより高精度なGPSゾンデが主流です。
+          </p>
+        </div>
+      </section>
+
+      <!-- 放球箇所に印をつけた地図 -->
+      <section>
+        <h2><span class="badge">5</span> 放球箇所に印をつけた地図</h2>
+        <p>
+          リアルタイムに変動する世界規模の地図や、気象庁の公式観測網マップがインターネット上に公開されており、誰でも自由に閲覧できます。
+        </p>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>1. 世界のリアルタイム放球マップ（SondeHub Tracker）</h3>
+            <p>
+              世界中の有志や気象機関のデータを集約した最も有名なライブ地図です。今まさに上空を飛行しているゾンデの軌跡や、世界中に点在する放球拠点（Launch Sites）のピンをインタラクティブに確認できます。
+            </p>
+          </div>
+          <div class="sub-card">
+            <h3>2. 日本国内の高層気象観測網マップ（気象庁）</h3>
+            <p>
+              気象庁の公式Webサイトでは、自動放球装置（ABL）を導入している全国16拠点の正確な位置が日本地図上にわかりやすくマッピングされています。
+            </p>
+          </div>
+        </div>
+
+        <div class="map-buttons">
+          <a href="https://sondehub.org" target="_blank" rel="noopener" class="btn">世界の放球マップ (SondeHub) を開く</a>
+          <a href="https://www.jma.go.jp/jma/kishou/know/upper/kaisetsu.html" target="_blank" rel="noopener" class="btn btn-outline">気象庁の観測網マップを開く</a>
+        </div>
+      </section>
+
+      <!-- 海洋・山岳の観測の穴とデータ保管 -->
+      <section>
+        <h2><span class="badge badge-accent">6</span> 海洋や山岳の「観測の穴」を埋める仕組みとデータ保管</h2>
+        <p>
+          ラジオゾンデの観測点は陸地に集中しており、広大な海洋や険しい山岳地帯にはどうしても「観測の空白域（穴）」が生じます。世界気象機関（WMO）と各国気象庁は、この課題を高度な代替技術と地球規模の通信ネットワークで解決しています。
+        </p>
+
+        <div class="sub-card">
+          <h3>1. 観測の穴を埋める3つの代替システム</h3>
+          <p>宇宙、上空、海上の各レイヤーから多角的にデータを収集し、ゾンデのないエリアを補完しています。</p>
+          <ul>
+            <li><strong>気象衛星によるリモートセンシング：</strong> 「ひまわり」などの静止気象衛星や極軌道衛星が、24時間体制で地球全体の雲の動き、水蒸気量、大気温度の垂直分布を観測しています。</li>
+            <li><strong>民間航空機（AMDAR計画）：</strong> 世界中の旅客機が飛行中に気温や風向・風速を自動計測し、リアルタイムに報告しています。洋上や山岳の上空を飛ぶ機体が、実質的なゾンデの役割を果たします。</li>
+            <li><strong>海洋気象ブイ・観測船：</strong> 人が行けない絶海域には自動気象ブイを配置し、気圧や海水温、海上風を測定。専門の気象観測船も洋上からゾンデを放球しています。</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>2. データの集約と超高速通信「WIS 2.0」</h3>
+          <p>収集された世界中のデータは、バラバラに保管されるのではなく、国際的な超高速ネットワークで一元管理されます。</p>
+          <ul>
+            <li><strong>国際気象通信網（WIS 2.0）：</strong> WMOが運用する次世代情報システムを介し、衛星や航空機のデータが1分1秒を争うスピードで世界中に瞬時に共有されます（日本の気象庁もアジアの基幹ハブとして貢献しています）。</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>3. スパコンによる「データ同化」と半永久アーカイブ</h3>
+          <p>集められたデータは最新の科学技術で処理され、未来の気候研究のために厳重に蓄積されます。</p>
+          <ul>
+            <li><strong>データ同化（穴埋め技術）：</strong> 各国のスーパーコンピュータが、観測の穴があるエリアを「周囲の衛星データ」や「物理法則の数理計算」によって高精度に穴埋めし、地球全体が網羅された均一な大気データ（全球解析値）を作り出します。</li>
+            <li><strong>世界データセンターでの保管：</strong> 観測された生のデータと、スパコンが解析した地球全体の大気データは、米国環境情報センター（NCEI）や欧州中期気象予報センター（ECMWF）などの国際機関にバックアップされ、地球温暖化や気候変動予測のために半永久的に保存されています。</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>4. 航空機が観測した経路を地図で確認する方法</h3>
+          <p>
+            航空機が実際に気温や風向・風速を計測しながら飛んでいるルートや、リアルタイムの測定値は以下のオンライン地図で確認できます（<a href="https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/wmo-iata-collaborative-amdar-programme/what-amdar" target="_blank" rel="noopener">WMO AMDAR 公式資料</a>）。
+          </p>
+          <ul>
+            <li><strong>個別フライトのリアルタイム計測値（Flightradar24）：</strong> <a href="https://www.flightradar24.com/" target="_blank" rel="noopener">Flightradar24</a> で飛行中の機体をタップすると、詳細パネルにその高度で自動計測された現在の「Wind（風）」や「Temperature（気温）」がリアルタイム表示されます。</li>
+            <li><strong>地球規模のデータ送信フライト分布図（WMO公式）：</strong> <a href="https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/aircraft-based-observations/aircraft-based-observations-data-statistics" target="_blank" rel="noopener">WMO観測データ統計ページ</a> では、世界中で気象データを報告している航空機の24時間の飛行経路を重ね合わせた、世界規模のAMDAR観測網マップを閲覧できます。</li>
+            <li><strong>絶海域の自動気象ブイ配置図（WMO OceanOPS）：</strong> <a href="https://oceanops.org" target="_blank" rel="noopener">OceanOPS 全球海洋観測マップ</a> では、人間が行けない外洋や極域の海に浮かぶ数千個の「漂流ブイ」や「係留ブイ」のリアルタイムな位置と、観測データを地球儀型の地図で網羅できます。</li>
+            <li><strong>日本周辺の海洋気象ブイ（気象庁）：</strong> <a href="https://www.data.jma.go.jp/kaiyou/db/vessel_obs/data-report/html/buoy/buoy.php" target="_blank" rel="noopener">気象庁 海洋気象ブイ観測データ</a> では、日本近海や南方海域に設置されたブイの現在地と、台風予測などに直結する最新の「気圧・風速・海水温」の推移グラフを確認できます。</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>データ提供・参考: 世界気象機関 (WMO) / 気象庁公式データ</p>
+    </footer>
+  </div>
+</body>
+</html>
