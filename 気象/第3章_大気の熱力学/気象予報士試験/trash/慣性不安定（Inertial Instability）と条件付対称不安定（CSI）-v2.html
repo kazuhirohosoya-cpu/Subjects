@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慣性不安定（Inertial Instability）と条件付対称不安定（CSI）</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf8ff;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --tip-bg: #fffaf0;
+      --tip-border: #ed8936;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+      margin: 28px 0 12px 0;
+    }
+    .lead-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #bee3f8;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .eq-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .figure-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #f8fafc;
+      padding: 16px;
+      margin: 16px 0 22px 0;
+      text-align: center;
+    }
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 12px;
+      text-align: left;
+      line-height: 1.6;
+      background-color: #ffffff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.93rem;
+      min-width: 760px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #edf2f7;
+      color: var(--primary);
+      text-align: left;
+      font-weight: bold;
+    }
+    .cond {
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: 0.98rem;
+    }
+    .sub-note {
+      display: block;
+      font-weight: normal;
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    ul {
+      margin: 4px 0 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 5px; }
+    li:last-child { margin-bottom: 0; }
+    .tip-box {
+      background-color: var(--tip-bg);
+      border: 1px solid #fbd38d;
+      border-left: 5px solid var(--tip-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .btn { display: none; }
+      table { min-width: auto; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>慣性不安定（Inertial Instability）と斜め対流（CSI）</h1>
+    <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <div class="lead-box">
+    <strong>慣性不安定の定義：</strong><br>
+    水平方向（主に南北方向）に空気塊をわずかに動かしたとき、元の位置へ戻ろうとする復元力（コリオリ力と気圧傾度力のバランス）が働かず、<strong>そのまま水平方向に加速して離れていってしまう大気の状態</strong>です。
+  </div>
+
+  <h2>1. 発生の条件式（絶対渦度 $\zeta_a < 0$）</h2>
+  <p>北半球では地球の自転による渦度（惑星渦度 $f$）が正であるため、通常の大気は水平変位に対して復元力が働く「慣性安定」の状態にあります。しかし、<strong>極めて強い水平シアー</strong>により負の相対渦度が $f$ を上回ると不安定化します。</p>
+
+  <div class="eq-box">
+    $$\zeta_a = \zeta + f < 0 \quad \Longleftrightarrow \quad f - \frac{\partial U}{\partial y} < 0$$
+  </div>
+  <p style="font-size: 0.92rem; color: var(--muted);">
+    （※ $f$: コリオリパラメータ、$\zeta = -\frac{\partial U}{\partial y}$: 相対渦度、$U$: 東西風速、$y$: 北向きの距離）<br>
+    北へ行くほど西風が強まる領域（$\frac{\partial U}{\partial y} > 0$）、すなわち<strong>強いジェット気流の南側（低緯度側・高気圧性シアー領域）</strong>で風速シアーが $f$ を超えるほど大きい場合に条件を満たします。
+  </p>
+
+  <h2>2. 水平の力の不均衡と斜め対流（CSI）の模式図</h2>
+  <p>左図は水平面（上から見た図）で空気塊が南へ加速する仕組みを、右図は鉛直の安定性と組み合わさって生じる<strong>条件付対称不安定（CSI：斜め対流）</strong>の断面を示しています。</p>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 820 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 820px;" aria-label="慣性不安定と条件付対称不安定の模式図">
+      <defs>
+        <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/>
+        </marker>
+      </defs>
+
+      <!-- 左パネル -->
+      <rect x="10" y="10" width="390" height="260" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="205" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">① 慣性不安定の仕組み（水平面・北半球）</text>
+      <text x="32" y="58" font-size="11" font-weight="bold" fill="#475569">北（高気圧側・強風）</text>
+      <text x="32" y="254" font-size="11" font-weight="bold" fill="#475569">南（低気圧側・弱風）</text>
+
+      <line x1="50" y1="76" x2="350" y2="76" stroke="#90cdf4" stroke-width="3" marker-end="url(#arrow-blue)"/>
+      <text x="355" y="80" font-size="10.5" fill="#2b6cb0" text-anchor="end">強い西風 U(y)</text>
+
+      <line x1="50" y1="168" x2="220" y2="168" stroke="#90cdf4" stroke-width="2" marker-end="url(#arrow-blue)"/>
+      <text x="365" y="172" font-size="10.5" fill="#2b6cb0" text-anchor="end">弱い西風（∂U/∂y &gt; f）</text>
+
+      <circle cx="155" cy="95" r="11" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="155" y="62" font-size="10.5" fill="#1a365d" text-anchor="middle">元の空気塊（地衡風平衡）</text>
+
+      <path d="M 155 108 L 155 152" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+      <text x="145" y="134" font-size="10.5" fill="#475569" text-anchor="end">南へ少しずらす</text>
+
+      <circle cx="155" cy="168" r="12" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+      <line x1="155" y1="154" x2="155" y2="128" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+      <text x="172" y="138" font-size="10.5" font-weight="bold" fill="#2b6cb0">気圧傾度力（小）</text>
+
+      <line x1="155" y1="182" x2="155" y2="232" stroke="#c53030" stroke-width="3" marker-end="url(#arrow-red)"/>
+      <text x="172" y="212" font-size="10.5" font-weight="bold" fill="#c53030">コリオリ力（大）</text>
+      <text x="172" y="226" font-size="10" fill="#c53030">（速い東向き運動量を保持）</text>
+
+      <rect x="235" y="88" width="150" height="54" rx="4" fill="#fff5f5" stroke="#feb2b2"/>
+      <text x="310" y="106" font-size="10.5" font-weight="bold" fill="#9b2c2c" text-anchor="middle">コリオリ力 &gt; 気圧傾度力</text>
+      <text x="310" y="122" font-size="10" fill="#2d3748" text-anchor="middle">元の位置へ戻らず</text>
+      <text x="310" y="135" font-size="10" fill="#2d3748" text-anchor="middle">さらに南へ水平加速！</text>
+
+      <!-- 右パネル -->
+      <rect x="420" y="10" width="390" height="260" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="615" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">② 条件付対称不安定（CSI：南北-鉛直断面）</text>
+
+      <line x1="455" y1="235" x2="455" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+      <text x="455" y="48" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">高度 z</text>
+      <line x1="455" y1="235" x2="785" y2="235" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+      <text x="775" y="250" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="end">南（暖気側） →</text>
+      <text x="462" y="250" font-size="10.5" font-weight="bold" fill="#475569">← 北（寒気側）</text>
+
+      <line x1="470" y1="115" x2="760" y2="215" stroke="#ed8936" stroke-width="2" stroke-dasharray="5,3"/>
+      <line x1="470" y1="80" x2="760" y2="180" stroke="#ed8936" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="765" y="176" font-size="10.5" font-weight="bold" fill="#c05621" text-anchor="end">等飽和相当温位面 (θe*)</text>
+
+      <line x1="510" y1="60" x2="660" y2="230" stroke="#2b6cb0" stroke-width="2"/>
+      <line x1="575" y1="60" x2="725" y2="230" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="515" y="72" font-size="10.5" font-weight="bold" fill="#1a365d">等絶対角運動量面 (M)</text>
+
+      <path d="M 675 205 L 545 105" stroke="#2f855a" stroke-width="3.5" marker-end="url(#arrow-green)"/>
+      <ellipse cx="605" cy="150" rx="52" ry="18" transform="rotate(37 605 150)" fill="#c6f6d5" fill-opacity="0.6" stroke="#2f855a" stroke-width="1.5"/>
+
+      <rect x="615" y="65" width="182" height="58" rx="4" fill="#f0fff4" stroke="#9ae6b4"/>
+      <text x="706" y="82" font-size="10.5" font-weight="bold" fill="#276749" text-anchor="middle">斜め上昇気流（スラントワイズ対流）</text>
+      <text x="706" y="97" font-size="10" fill="#2d3748" text-anchor="middle">M面とθe*面の間の角度へ</text>
+      <text x="706" y="111" font-size="10" fill="#2d3748" text-anchor="middle">斜めに加速 → 帯状降水帯を形成</text>
+
+      <text x="410" y="290" font-size="11.5" fill="#1a365d" text-anchor="middle">※ 鉛直方向・水平方向がそれぞれ単独では安定でも、両者が組み合わさると斜め方向に不安定化（CSI）する</text>
+    </svg>
+
+    <div class="figure-caption">
+      <strong>図の解説：</strong>（①）北半球のジェット気流南側などで西風の水平シアーが極端に強いと、南へずれた空気塊に働く南向きのコリオリ力が北向きの気圧傾度力を上回り、水平方向に加速します。（②）実際の気象では、水平の慣性安定度と鉛直の対流安定度が組み合わさることで、等絶対角運動量面（$M$面）と等飽和相当温位面（$\theta_e^*$面）の間の<strong>斜め方向（スラントワイズ対流）</strong>に空気塊が加速し、細長い帯状降水帯（レインバンド）を形成します。
+    </div>
+  </div>
+
+  <h2>3. 他の不安定との比較まとめ</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">不安定の種類</th>
+          <th style="width: 26%;">空気の動く方向と判定式</th>
+          <th style="width: 50%;">主な発生場所と気象現象</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cond">
+            慣性不安定
+            <span class="sub-note">Inertial Instability</span>
+          </td>
+          <td>
+            <strong>水平方向（南北）に加速</strong><br>
+            絶対渦度 $\zeta_a = f - \frac{\partial U}{\partial y} < 0$
+          </td>
+          <td>
+            <ul>
+              <li><strong>ジェット気流の南側（高気圧性シアー域）：</strong>強い水平シアーを解消するため横方向の激しい混合が起こる。</li>
+              <li><strong>低緯度・赤道付近：</strong>コリオリパラメータ $f$ が小さいため条件を満たしやすく、熱帯の循環調整に関与。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="cond">
+            条件付対称不安定
+            <span class="sub-note">CSI（斜め対流）</span>
+          </td>
+          <td>
+            <strong>斜め方向に加速</strong><br>
+            （慣性安定度＋対流安定度の複合）<br>
+            $M$面より $\theta_e^*$面の傾きが急
+          </td>
+          <td>
+            <ul>
+              <li><strong>温帯低気圧の温暖前線付近・ジェット気流南側：</strong>通常の積乱雲よりも背が低い、幅の狭い<strong>帯状の強い降水帯（レインバンド）</strong>や局地的な大雪をもたらす。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="cond">
+            順圧不安定
+            <span class="sub-note">Barotropic Instability</span>
+          </td>
+          <td>
+            <strong>水平面内で渦が巻き上がる</strong><br>
+            $\beta - \frac{\partial^2 U}{\partial y^2} = 0$
+          </td>
+          <td>
+            <ul>
+              <li><strong>シアーライン（JPCZなど）・熱帯の偏東風波動：</strong>水平シアーから波動が増幅し、独立した渦（低気圧）へと成長する。</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <strong>【試験での押さえどころ】</strong>
+    <ul>
+      <li><strong>慣性不安定</strong>は「水平方向の力学的バランス崩れ（$\zeta_a < 0$）」、<strong>CSI</strong>は「鉛直の安定度と水平の慣性安定度が組み合わさった斜め方向（スラントワイズ）の加速」と切り分けて整理します。</li>
+      <li>北半球のジェット気流南側では、高気圧性シアーによって慣性安定度が低下し、帯状降水帯の背景になりやすい点を押さえておきましょう。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

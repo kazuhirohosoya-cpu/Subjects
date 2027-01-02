@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>順圧不安定（Barotropic Instability）のメカニズムと図解</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf8ff;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --tip-bg: #fffaf0;
+      --tip-border: #ed8936;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+      margin: 28px 0 12px 0;
+    }
+    .lead-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #bee3f8;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .eq-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .figure-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #f8fafc;
+      padding: 16px;
+      margin: 16px 0 22px 0;
+      text-align: center;
+    }
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 12px;
+      text-align: left;
+      line-height: 1.6;
+      background-color: #ffffff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.93rem;
+      min-width: 760px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #edf2f7;
+      color: var(--primary);
+      text-align: left;
+      font-weight: bold;
+    }
+    .cond {
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: 0.98rem;
+    }
+    .sub-note {
+      display: block;
+      font-weight: normal;
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    ul {
+      margin: 4px 0 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 5px; }
+    li:last-child { margin-bottom: 0; }
+    .tip-box {
+      background-color: var(--tip-bg);
+      border: 1px solid #fbd38d;
+      border-left: 5px solid var(--tip-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .btn { display: none; }
+      table { min-width: auto; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>順圧不安定（Barotropic Instability）のメカニズムと図解</h1>
+    <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <div class="lead-box">
+    <strong>順圧不安定の定義：</strong><br>
+    温度差（密度差）による位置エネルギーではなく、気流の<strong>「水平シアー（場所による風速・風向の急激な違い）」が持つ運動エネルギー</strong>を源として、波動や渦が自発的に発達する流体力学的な不安定のことです。
+  </div>
+
+  <h2>1. 水平シアーから渦が巻き上がるプロセス（模式図）</h2>
+  <p>水平方向に急激な風速差（水平シアー）がある流れにわずかな波（擾乱）が加わると、風速差による回転力（シアー渦度）が集中し、やがて独立した渦へと巻き上がります。</p>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 820 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 820px;" aria-label="順圧不安定の模式図">
+      <defs>
+        <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+        </marker>
+        <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+        </marker>
+      </defs>
+
+      <!-- ステップ1：強い水平シアー -->
+      <rect x="10" y="10" width="245" height="200" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="132" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">① 強い水平シアーの存在</text>
+
+      <line x1="35" y1="62" x2="225" y2="62" stroke="#2b6cb0" stroke-width="3" marker-end="url(#arrow-blue)"/>
+      <line x1="35" y1="84" x2="210" y2="84" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+      <text x="132" y="52" font-size="11" fill="#2b6cb0" text-anchor="middle">強い東向きの流れ（風速 大）</text>
+
+      <line x1="25" y1="112" x2="240" y2="112" stroke="#e53e3e" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="132" y="106" font-size="10.5" font-weight="bold" fill="#c53030" text-anchor="middle">シアーライン（風速急変帯）</text>
+
+      <line x1="65" y1="142" x2="145" y2="142" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+      <line x1="195" y1="168" x2="95" y2="168" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-teal)"/>
+      <text x="132" y="192" font-size="11" fill="#475569" text-anchor="middle">弱い流れ・逆向きの流れ（風速 小）</text>
+
+      <!-- 遷移矢印 1->2 -->
+      <path d="M 262 112 L 280 112" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+      <!-- ステップ2：波動の発生と増幅 -->
+      <rect x="287" y="10" width="245" height="200" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="409" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">② 波動のうねり（擾乱の増幅）</text>
+
+      <line x1="312" y1="60" x2="495" y2="60" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+      <path d="M 300 112 Q 355 72, 410 112 T 520 112" fill="none" stroke="#c53030" stroke-width="2.5"/>
+      <path d="M 392 108 A 18 18 0 1 1 424 118" fill="none" stroke="#ed8936" stroke-width="2" marker-end="url(#arrow-red)"/>
+      <text x="410" y="148" font-size="11" fill="#c53030" text-anchor="middle">シアー渦度の集中・波の増幅</text>
+
+      <line x1="475" y1="172" x2="365" y2="172" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-teal)"/>
+      <text x="409" y="194" font-size="10.5" fill="#475569" text-anchor="middle">基本流から運動エネルギーを吸収</text>
+
+      <!-- 遷移矢印 2->3 -->
+      <path d="M 539 112 L 557 112" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+      <!-- ステップ3：渦の巻き上がり -->
+      <rect x="564" y="10" width="245" height="200" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="686" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">③ 渦の巻き上がり（低気圧化）</text>
+
+      <g transform="translate(632, 112)">
+        <path d="M 0 0 C 8 -14, 24 -10, 22 6 C 20 22, -4 26, -18 10 C -30 -4, -22 -28, 2 -30 C 24 -32, 38 -12, 35 12" fill="none" stroke="#c53030" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+        <circle cx="0" cy="0" r="3" fill="#c53030"/>
+      </g>
+
+      <g transform="translate(742, 112)">
+        <path d="M 0 0 C 8 -14, 24 -10, 22 6 C 20 22, -4 26, -18 10 C -30 -4, -22 -28, 2 -30 C 24 -32, 38 -12, 35 12" fill="none" stroke="#c53030" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+        <circle cx="0" cy="0" r="3" fill="#c53030"/>
+      </g>
+
+      <text x="686" y="168" font-size="11" font-weight="bold" fill="#c53030" text-anchor="middle">独立した渦（波動・低気圧）の形成</text>
+      <text x="686" y="192" font-size="10.5" fill="#475569" text-anchor="middle">例：偏東風波動、JPCZ上のメソ低気圧</text>
+
+      <text x="410" y="236" font-size="11.5" fill="#1a365d" text-anchor="middle">※ 水平面内（上から見た図）での風の速度差（水平シアー）のみから渦が成長する様子</text>
+    </svg>
+
+    <div class="figure-caption">
+      <strong>図の解説：</strong>南北方向に風速が大きく変化する領域（①）に微小な波が生じると、風速差による回転成分（シアー渦度）が特定の場所に集まり波の振幅が増大します（②）。最終的に流れが巻き込まれて明瞭な渦列を形成します（③）。この過程では温度差（傾圧性）を必要としません。
+    </div>
+  </div>
+
+  <h2>2. 順圧不安定の発生条件（レイリー・クオの必要条件）</h2>
+  <p>順圧不安定が発生するためには、基本流（東西風 $U(y)$）の<strong>絶対渦度の南北勾配が領域内で符号を変える（極値を持つ）こと</strong>が必要です。</p>
+
+  <div class="eq-box">
+    $$\frac{\partial}{\partial y} \left( f - \frac{\partial U}{\partial y} \right) = \beta - \frac{\partial^2 U}{\partial y^2} = 0$$
+  </div>
+  <p style="font-size: 0.92rem; color: var(--muted);">
+    （※ $f$: コリオリパラメータ、$\beta = \frac{\partial f}{\partial y}$: ベータ効果、$U$: 東西風速、$y$: 南北距離）<br>
+    単調な風速勾配ではなく、ジェット気流の軸やシアーラインのように<strong>風速分布の曲率（$\frac{\partial^2 U}{\partial y^2}$）が極めて大きく、惑星渦度の南北変化（$\beta$）を打ち消すほどの強いシアー構造</strong>があるときに不安定化します。
+  </p>
+
+  <h2>3. 実際の気象現象と他の不安定との比較</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">不安定の種類</th>
+          <th style="width: 28%;">エネルギー源と発生条件</th>
+          <th style="width: 50%;">実際の気象現象の例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cond">
+            順圧不安定
+            <span class="sub-note">水平シアーによる渦の成長</span>
+          </td>
+          <td>
+            <strong>基本流の運動エネルギー</strong><br>
+            （風の水平シアー：$\beta - \frac{\partial^2 U}{\partial y^2} = 0$）
+          </td>
+          <td>
+            <ul>
+              <li><strong>熱帯の偏東風波動（台風のタネ）：</strong>温度差が小さい熱帯のモンスーントラフ付近で水平シアーから渦が発達。</li>
+              <li><strong>日本海のメソ低気圧（JPCZ）：</strong>朝鮮半島北部の山脈で分流した風が日本海上で再合流するシアーライン上で小さな渦が連続発生。</li>
+              <li><strong>ジェット気流の蛇行：</strong>強風軸付近の水平シアーによる波動増幅。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="cond">
+            傾圧不安定
+            <span class="sub-note">南北温度差による低気圧発達</span>
+          </td>
+          <td>
+            <strong>有効位置エネルギー</strong><br>
+            （南北の温度勾配・鉛直シアー）
+          </td>
+          <td>
+            <ul>
+              <li><strong>温帯低気圧・移動性高気圧の発達：</strong>中緯度偏西風帯において、南北の寒気と暖気が入れ替わることで低気圧が発達する。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="cond">
+            慣性不安定
+            <span class="sub-note">水平方向への力学的加速</span>
+          </td>
+          <td>
+            <strong>基本流の運動エネルギー</strong><br>
+            （極端な水平シアー：絶対渦度 $f - \frac{\partial U}{\partial y} < 0$）
+          </td>
+          <td>
+            <ul>
+              <li><strong>ジェット気流の南側（高気圧側）での水平混合：</strong>空気塊が南北方向に押し流され、条件付対称不安定（CSI）の一部として帯状降水帯に関与。</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <strong>【試験での押さえどころ】</strong>
+    <ul>
+      <li>「基本流」とは、時間平均・東西平均などをして取り出した<strong>背景の大きな流れ</strong>を指し、そこに重なる波や渦（擾乱）へ運動エネルギーを受け渡す関係を押さえておくと理解しやすくなります。</li>
+      <li>温度差（傾圧）が主役の<strong>傾圧不安定</strong>と対比して、<strong>順圧不安定＝水平風速シアーの運動エネルギー</strong>とセットで覚えましょう。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

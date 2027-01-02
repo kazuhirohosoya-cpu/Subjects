@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>温位の鉛直勾配（∂θ/∂z）の導出と大気の安定度</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf8ff;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --tip-bg: #fffaf0;
+      --tip-border: #ed8936;
+      --ok-bg: #c6f6d5;
+      --ok-text: #22543d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      background: #ffffff;
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--accent-soft);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+      margin: 30px 0 12px 0;
+    }
+    .note-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #bee3f8;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin: 16px 0 24px 0;
+    }
+    .eq-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #edf2f7;
+      color: var(--primary);
+      text-align: left;
+    }
+    .cond {
+      font-weight: bold;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .sub-note {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: normal;
+      margin-top: 4px;
+    }
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .step-header {
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 9px 16px;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .step-body {
+      padding: 14px 18px;
+    }
+    .step-body p {
+      margin: 0 0 8px 0;
+    }
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+    ul, ol {
+      margin: 6px 0 12px 0;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 6px; }
+    .tip-box {
+      background-color: var(--tip-bg);
+      border: 1px solid #fbd38d;
+      border-left: 5px solid var(--tip-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .question-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 9px 16px;
+      font-weight: bold;
+    }
+    .question-body {
+      padding: 16px 18px;
+      background-color: #f8fafc;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+    summary {
+      padding: 11px 18px;
+      font-weight: bold;
+      color: var(--accent);
+      cursor: pointer;
+      background-color: #f8fafc;
+      user-select: none;
+    }
+    summary:hover {
+      background-color: #edf2f7;
+    }
+    .answer-content {
+      padding: 16px 18px;
+      border-top: 1px dashed var(--border);
+    }
+    .answer-badge {
+      display: inline-block;
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 4px;
+      border-left: 4px solid #38a169;
+      margin-bottom: 10px;
+    }
+    .sign-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+    .pill-stable { background: #e6fffa; color: #234e52; }
+    .pill-neutral { background: #edf2f7; color: #2d3748; }
+    .pill-unstable { background: #fff5f5; color: #9b2c2c; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .toolbar { display: none; }
+      details { open: true; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>温位の鉛直勾配（$\partial \theta / \partial z$）の導出と大気の安定度</h1>
+    <div class="toolbar">
+      <button type="button" class="btn" onclick="toggleAllDetails(true)">解説をすべて開く</button>
+      <button type="button" class="btn" onclick="toggleAllDetails(false)">解説をすべて閉じる</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">印刷 / PDF</button>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>関係式の結論（乾燥空気）：</strong><br>
+    温位 $\theta$ の鉛直勾配と環境気温減率 $\Gamma$・乾燥断熱減率 $\Gamma_d$ の間には次の関係が成り立ちます。
+    <div class="eq-box">
+      $$\frac{1}{\theta}\frac{\partial \theta}{\partial z} = \frac{1}{T}\left(\frac{\partial T}{\partial z} + \Gamma_d\right) = \frac{\Gamma_d - \Gamma}{T} \quad \Longleftrightarrow \quad \frac{\partial \theta}{\partial z} = \frac{\theta}{T}(\Gamma_d - \Gamma)$$
+    </div>
+    絶対温度 $T > 0$、温位 $\theta > 0$ は常に正であるため、<strong>$\dfrac{\partial \theta}{\partial z}$ の符号は $(\Gamma_d - \Gamma)$ の符号と完全に一致</strong>します。
+  </div>
+
+  <h2>1. 関係式の導出プロセス</h2>
+  <p>導出には、気象熱力学の4つの基本式を使用します（$p_0 = 1000\text{ hPa}$、$R_d$：乾燥空気の気体定数、$c_p$：定圧比熱、$\rho$：空気密度、$g$：重力加速度）。</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">使用する基本式</th>
+        <th style="width: 66%;">数式と記号の意味</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cond">1. ポアソンの式（温位の定義）</td>
+        <td>$\theta = T\left(\dfrac{p_0}{p}\right)^{\frac{R_d}{c_p}}$</td>
+      </tr>
+      <tr>
+        <td class="cond">2. 静力学平衡の式</td>
+        <td>$\dfrac{\partial p}{\partial z} = -\rho g$</td>
+      </tr>
+      <tr>
+        <td class="cond">3. 理想気体の状態方程式</td>
+        <td>$p = \rho R_d T \iff \rho = \dfrac{p}{R_d T}$</td>
+      </tr>
+      <tr>
+        <td class="cond">4. 気温減率の定義</td>
+        <td>$\Gamma = -\dfrac{\partial T}{\partial z}, \quad \Gamma_d = \dfrac{g}{c_p}$</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="step-card">
+    <div class="step-header">ステップ1：温位の定義式の両辺の自然対数（$\ln$）をとる</div>
+    <div class="step-body">
+      <p>$p_0$ は定数なので、対数微分で見通しよく整理します。</p>
+      <div class="eq-box">$$\ln \theta = \ln T + \frac{R_d}{c_p}(\ln p_0 - \ln p)$$</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-header">ステップ2：高度 $z$ で偏微分する</div>
+    <div class="step-body">
+      <p>$\ln p_0$ の微分は $0$ になります。</p>
+      <div class="eq-box">$$\frac{1}{\theta}\frac{\partial \theta}{\partial z} = \frac{1}{T}\frac{\partial T}{\partial z} - \frac{R_d}{c_p}\frac{1}{p}\frac{\partial p}{\partial z}$$</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-header">ステップ3：静力学平衡と状態方程式を代入する</div>
+    <div class="step-body">
+      <p>$\dfrac{\partial p}{\partial z} = -\rho g = -\dfrac{p g}{R_d T}$ を代入すると、$p$ と $R_d$ が約分されて消えます。</p>
+      <div class="eq-box">$$\frac{1}{\theta}\frac{\partial \theta}{\partial z} = \frac{1}{T}\frac{\partial T}{\partial z} - \frac{R_d}{c_p}\frac{1}{p}\left(-\frac{p g}{R_d T}\right) = \frac{1}{T}\left(\frac{\partial T}{\partial z} + \frac{g}{c_p}\right)$$</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-header">ステップ4：$\Gamma$ と $\Gamma_d$ の定義に書き換える</div>
+    <div class="step-body">
+      <p>$\dfrac{\partial T}{\partial z} = -\Gamma$、$\dfrac{g}{c_p} = \Gamma_d$ を代入して両辺に $\theta$ を掛けます。</p>
+      <div class="eq-box">$$\frac{1}{\theta}\frac{\partial \theta}{\partial z} = \frac{\Gamma_d - \Gamma}{T} \implies \frac{\partial \theta}{\partial z} = \frac{\theta}{T}(\Gamma_d - \Gamma)$$</div>
+    </div>
+  </div>
+
+  <h2>2. 温位の鉛直勾配と大気の安定度の対応表</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">温位の鉛直勾配</th>
+        <th style="width: 18%;">気温減率との関係</th>
+        <th style="width: 16%;">判定</th>
+        <th style="width: 44%;">大気の安定度と特徴（乾燥空気）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cond">$\dfrac{\partial \theta}{\partial z} > 0$</td>
+        <td>$\Gamma < \Gamma_d$</td>
+        <td><span class="sign-pill pill-stable">安定</span></td>
+        <td>高度とともに温位が増加。上下変位に対して復元力が働き、逆転層や安定成層で見られる。</td>
+      </tr>
+      <tr>
+        <td class="cond">$\dfrac{\partial \theta}{\partial z} = 0$</td>
+        <td>$\Gamma = \Gamma_d$</td>
+        <td><span class="sign-pill pill-neutral">中立</span></td>
+        <td>温位が高度によらず一定。乱流でよくかき混ぜられた混合層に対応する。</td>
+      </tr>
+      <tr>
+        <td class="cond">$\dfrac{\partial \theta}{\partial z} < 0$</td>
+        <td>$\Gamma > \Gamma_d$</td>
+        <td><span class="sign-pill pill-unstable">絶対不安定</span></td>
+        <td>高度とともに温位が減少。超断熱減率となり、正の浮力で対流・乱流混合が加速する。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip-box">
+    <strong>【試験での注意：対流不安定との区別】</strong>
+    <ul>
+      <li><strong>静的安定度（$\partial \theta / \partial z$）</strong>：空気塊1個の微小変位に対する復元力・不安定性。</li>
+      <li><strong>対流不安定（$\partial \theta_e / \partial z < 0$）</strong>：湿潤な気層全体をまとめて持ち上げたときに不安定化する性質。記号と対象を混同しないよう注意します。</li>
+    </ul>
+  </div>
+
+  <h2>3. 追加：確認練習問題（計算・判定）</h2>
+
+  <div class="question-card">
+    <div class="question-header">問1：温位勾配の符号と気温減率の比較</div>
+    <div class="question-body">
+      乾燥断熱減率を $\Gamma_d = 9.8\text{ K/km}$ とする。ある気層の気温減率 $\Gamma$ が $11.2\text{ K/km}$ のとき、$\dfrac{\partial \theta}{\partial z}$ の符号と乾燥空気に対する安定度を答えよ。
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：$\dfrac{\partial \theta}{\partial z} < 0$（乾燥空気に対して不安定／超断熱減率）</div>
+        <p>$\Gamma_d - \Gamma = 9.8 - 11.2 = -1.4\text{ K/km} < 0$ であるため、$\dfrac{\partial \theta}{\partial z} = \dfrac{\theta}{T}(\Gamma_d - \Gamma) < 0$ となります。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="question-card">
+    <div class="question-header">問2：導出の途中確認（気体定数の扱い）</div>
+    <div class="question-body">
+      $\dfrac{1}{\theta}\dfrac{\partial \theta}{\partial z}$ の導出において、静力学平衡と状態方程式を代入した際に乾燥空気の気体定数 $R_d$ が消える理由を簡潔に説明せよ。
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：ポアソン指数の $R_d$ と、$\dfrac{1}{p}\dfrac{\partial p}{\partial z} = -\dfrac{g}{R_d T}$ の分母の $R_d$ が約分されるため</div>
+        <p>$-\dfrac{R_d}{c_p}\left(-\dfrac{g}{R_d T}\right) = +\dfrac{g}{c_p T}$ となり、乾燥断熱減率 $\Gamma_d = \dfrac{g}{c_p}$ が現れます。</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+  function toggleAllDetails(openState) {
+    document.querySelectorAll('details').forEach(el => {
+      el.open = openState;
+    });
+  }
+</script>
+</body>
+</html>

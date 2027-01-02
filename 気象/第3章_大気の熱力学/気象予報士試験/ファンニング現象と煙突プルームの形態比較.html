@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ファンニング現象と煙突プルームの形態比較</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf8ff;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --tip-bg: #fffaf0;
+      --tip-border: #ed8936;
+      --warn-bg: #fff5f5;
+      --warn-border: #e53e3e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+      margin: 28px 0 12px 0;
+    }
+    .lead-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #bee3f8;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+    ul {
+      margin: 6px 0 0 0;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #edf2f7;
+      color: var(--primary);
+      text-align: left;
+    }
+    .plume-name {
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .svg-cell {
+      width: 190px;
+      text-align: center;
+      background-color: #f8fafc;
+    }
+    .photo-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid #90cdf4;
+    }
+    .photo-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tip-box {
+      background-color: var(--tip-bg);
+      border: 1px solid #fbd38d;
+      border-left: 5px solid var(--tip-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+    .note-small {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>ファンニング現象と煙突プルームの形態比較</h1>
+    <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <div class="lead-box">
+    <strong>ファンニング現象（fanning plume）</strong>とは、大気が非常に安定している（逆転層が形成されている）ときに、煙突などから排出された煙が上下方向にはほとんど広がらず、風下に<strong>扇形・帯状に水平へたなびく拡散形態</strong>のことです。
+  </div>
+
+  <h2>1. 発生しやすい気象条件</h2>
+  <div class="card">
+    <ul>
+      <li><strong>大気の成層</strong>：強い静的安定度（逆転層が煙の高さを含む、またはその付近に存在）。</li>
+      <li><strong>時間帯・天候</strong>：晴天・弱風の夜間〜早朝（放射冷却による接地逆転層が発達しやすい時間帯）。</li>
+      <li><strong>物理的理由</strong>：鉛直方向の乱流混合や対流が抑えられるため、浮力・沈降による上下拡散が起きにくく、水平風によって遠方までそのまま運ばれます。</li>
+    </ul>
+  </div>
+
+  <h2>2. 大気汚染・実務上の特徴</h2>
+  <div class="card">
+    <ul>
+      <li>煙が逆転層内に留まっている間は、ただちに地上へ降りにくく、局所的な着地濃度は抑えられるケースがあります。</li>
+      <li>一方で、水平方向に長く残存するため、<strong>地形（丘陵・山腹）に衝突する場所</strong>や、<strong>朝の昇温で下層が不安定化して煙が一気に地上へ引き込まれるフュミゲーション（fumigation）へ移行するタイミング</strong>では高濃度汚染につながりやすくなります。</li>
+    </ul>
+  </div>
+
+  <h2>3. 他の代表的な煙突プルームとの比較</h2>
+  <p class="note-small">※各形態の模式図（SVG）とあわせて、実写の写真を確認できる検索リンクを添えています。</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 16%;">形態</th>
+        <th style="width: 24%;">成層・条件の目安</th>
+        <th style="width: 28%;">煙の動き・特徴</th>
+        <th style="width: 32%;">模式図 ＆ 実写写真リンク</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- ファンニング -->
+      <tr>
+        <td class="plume-name">ファンニング<br><span style="font-weight:normal; font-size:0.85em; color:#64748b;">(Fanning)</span></td>
+        <td>強い安定<br>（逆転層）</td>
+        <td>上下に広がらず水平・扇形に流れる。</td>
+        <td class="svg-cell">
+          <svg width="170" height="58" viewBox="0 0 170 58" xmlns="http://www.w3.org/2000/svg" aria-label="ファンニングの模式図">
+            <line x1="0" y1="52" x2="170" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="18" y="26" width="8" height="26" fill="#475569"/>
+            <polygon points="26,28 164,25 164,33 26,30" fill="#64748b" opacity="0.7"/>
+          </svg><br>
+          <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=fanning+plume+smoke+stack+photo" target="_blank" rel="noopener noreferrer">📷 ファンニングの写真を検索 ↗</a>
+        </td>
+      </tr>
+      <!-- ルーピング -->
+      <tr>
+        <td class="plume-name">ルーピング<br><span style="font-weight:normal; font-size:0.85em; color:#64748b;">(Looping)</span></td>
+        <td>強い不安定<br>（日中の加熱など）</td>
+        <td>激しい上下動で波打つように拡散。</td>
+        <td class="svg-cell">
+          <svg width="170" height="58" viewBox="0 0 170 58" xmlns="http://www.w3.org/2000/svg" aria-label="ルーピングの模式図">
+            <line x1="0" y1="52" x2="170" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="18" y="26" width="8" height="26" fill="#475569"/>
+            <path d="M26,29 Q48,4 68,29 T110,29 T152,29" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+          </svg><br>
+          <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=looping+plume+smoke+stack+photo" target="_blank" rel="noopener noreferrer">📷 ルーピングの写真を検索 ↗</a>
+        </td>
+      </tr>
+      <!-- コニング -->
+      <tr>
+        <td class="plume-name">コニング<br><span style="font-weight:normal; font-size:0.85em; color:#64748b;">(Coning)</span></td>
+        <td>中立付近<br>（曇天・風ありなど）</td>
+        <td>上下・左右へ均等に円錐状に広がる。</td>
+        <td class="svg-cell">
+          <svg width="170" height="58" viewBox="0 0 170 58" xmlns="http://www.w3.org/2000/svg" aria-label="コニングの模式図">
+            <line x1="0" y1="52" x2="170" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="18" y="26" width="8" height="26" fill="#475569"/>
+            <polygon points="26,28 164,8 164,46 26,30" fill="#64748b" opacity="0.7"/>
+          </svg><br>
+          <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=coning+plume+smoke+stack+photo" target="_blank" rel="noopener noreferrer">📷 コニングの写真を検索 ↗</a>
+        </td>
+      </tr>
+      <!-- ロフティング -->
+      <tr>
+        <td class="plume-name">ロフティング<br><span style="font-weight:normal; font-size:0.85em; color:#64748b;">(Lofting)</span></td>
+        <td>下が安定・<br>上が不安定</td>
+        <td>上方へは拡散しやすく、地上へは届きにくい。</td>
+        <td class="svg-cell">
+          <svg width="170" height="58" viewBox="0 0 170 58" xmlns="http://www.w3.org/2000/svg" aria-label="ロフティングの模式図">
+            <line x1="0" y1="52" x2="170" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="0" y1="30" x2="170" y2="30" stroke="#e53e3e" stroke-width="1" stroke-dasharray="4,3"/>
+            <rect x="18" y="26" width="8" height="26" fill="#475569"/>
+            <polygon points="26,28 164,4 164,29 26,29" fill="#64748b" opacity="0.7"/>
+          </svg><br>
+          <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=lofting+plume+smoke+stack+photo" target="_blank" rel="noopener noreferrer">📷 ロフティングの写真を検索 ↗</a>
+        </td>
+      </tr>
+      <!-- フュミゲーション -->
+      <tr>
+        <td class="plume-name">フュミゲーション<br><span style="font-weight:normal; font-size:0.85em; color:#64748b;">(Fumigation)</span></td>
+        <td>上が安定・<br>下が不安定化</td>
+        <td>滞留していた汚染物質が地上へ急速に降下。</td>
+        <td class="svg-cell">
+          <svg width="170" height="58" viewBox="0 0 170 58" xmlns="http://www.w3.org/2000/svg" aria-label="フュミゲーションの模式図">
+            <line x1="0" y1="52" x2="170" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="0" y1="24" x2="170" y2="24" stroke="#e53e3e" stroke-width="1" stroke-dasharray="4,3"/>
+            <rect x="18" y="26" width="8" height="26" fill="#475569"/>
+            <polygon points="26,27 164,25 164,51 26,30" fill="#64748b" opacity="0.7"/>
+          </svg><br>
+          <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=fumigation+plume+smoke+stack+photo" target="_blank" rel="noopener noreferrer">📷 フュミゲーションの写真を検索 ↗</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip-box">
+    <strong>4. 静的安定度ノートとのつながり</strong><br>
+    温位勾配（$\partial\theta/\partial z$）の視点で見ると、ファンニングは<strong>逆転層（$\partial T/\partial z > 0$、$\partial\theta/\partial z \gg 0$）</strong>によって鉛直変位が強く抑えられた極端な安定側の現象として位置づけられます。
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主要な4種類の逆転層の比較</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf8ff;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --tip-bg: #fffaf0;
+      --tip-border: #ed8936;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .lead-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #bee3f8;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.93rem;
+      min-width: 820px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #edf2f7;
+      color: var(--primary);
+      text-align: left;
+      font-weight: bold;
+    }
+    .inv-name {
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: 1rem;
+    }
+    .inv-en {
+      display: block;
+      font-weight: normal;
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .phenom-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .phenom-list li {
+      margin-bottom: 4px;
+    }
+    .svg-cell {
+      width: 215px;
+      text-align: center;
+      background-color: #f8fafc;
+      vertical-align: middle;
+    }
+    .photo-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid #90cdf4;
+    }
+    .photo-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tip-box {
+      background-color: var(--tip-bg);
+      border: 1px solid #fbd38d;
+      border-left: 5px solid var(--tip-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+    .note-small {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .btn { display: none; }
+      table { min-width: auto; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>主要な4種類の逆転層の比較</h1>
+    <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <div class="lead-box">
+    通常は高度が上がるほど気温が下がりますが、逆に<strong>高度とともに気温が上昇する（$\partial T/\partial z > 0$）層</strong>を<strong>逆転層</strong>といいます。強い安定成層であり、鉛直方向の対流や混合を抑え込みます。
+  </div>
+
+  <p class="note-small">※各行の右列には、鉛直分布や発生構造の模式図（SVG）と、実写写真を確認できる検索リンクを添えています。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%;">種類</th>
+          <th style="width: 16%;">形成される高度</th>
+          <th style="width: 24%;">主な発生メカニズム</th>
+          <th style="width: 23%;">発生する主な気象状況・現象</th>
+          <th style="width: 23%;">模式図 ＆ 実写写真リンク</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 接地逆転層 -->
+        <tr>
+          <td class="inv-name">
+            接地逆転層
+            <span class="inv-en">(Surface / Radiation inversion)</span>
+          </td>
+          <td>地表面〜数百m<br><span style="font-size:0.86em; color:#64748b;">（地面に接している）</span></td>
+          <td>夜間の放射冷却により地面が急激に冷やされ、地表に接した空気から順に冷えることで形成される。</td>
+          <td>
+            <ul class="phenom-list">
+              <li>晴れて風の弱い夜間〜早朝</li>
+              <li>放射霧（朝霧）、霜の発生</li>
+              <li>盆地での冷気湖、大気汚染の滞留</li>
+            </ul>
+          </td>
+          <td class="svg-cell">
+            <svg width="190" height="86" viewBox="0 0 190 86" xmlns="http://www.w3.org/2000/svg" aria-label="接地逆転層の模式図">
+              <!-- Ground -->
+              <rect x="0" y="72" width="190" height="14" fill="#cbd5e0"/>
+              <line x1="0" y1="72" x2="190" y2="72" stroke="#475569" stroke-width="1.5"/>
+              <!-- Axes -->
+              <line x1="28" y1="72" x2="28" y2="8" stroke="#64748b" stroke-width="1.2"/>
+              <text x="6" y="16" font-size="9" fill="#475569">高度</text>
+              <text x="155" y="82" font-size="9" fill="#475569">気温 →</text>
+              <!-- Inversion highlight -->
+              <rect x="29" y="46" width="150" height="26" fill="#fed7d7" opacity="0.5"/>
+              <!-- Temp profile -->
+              <polyline points="55,72 115,46 65,12" fill="none" stroke="#c53030" stroke-width="2.5" stroke-linejoin="round"/>
+              <text x="118" y="61" font-size="9" fill="#9b2c2c" font-weight="bold">逆転層</text>
+              <text x="108" y="25" font-size="8.5" fill="#2b6cb0">通常の減率</text>
+              <!-- Cooling arrows -->
+              <path d="M90,71 L90,62 M87,65 L90,62 L93,65" stroke="#2b6cb0" stroke-width="1.2" fill="none"/>
+              <text x="34" y="68" font-size="8" fill="#2b6cb0">放射冷却</text>
+            </svg><br>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=radiation+fog+ground+inversion+layer+photo" target="_blank" rel="noopener noreferrer">📷 放射霧・接地逆転層の写真を検索 ↗</a>
+          </td>
+        </tr>
+
+        <!-- 沈降逆転層 -->
+        <tr>
+          <td class="inv-name">
+            沈降逆転層
+            <span class="inv-en">(Subsidence inversion)</span>
+          </td>
+          <td>上空（高度1〜3km付近が多い）<br><span style="font-size:0.86em; color:#64748b;">（地面から離れている）</span></td>
+          <td>高気圧圏内でのゆっくりとした下降気流（沈降）により、空気が断熱圧縮されて昇温することで形成される。</td>
+          <td>
+            <ul class="phenom-list">
+              <li>移動性高気圧や太平洋高気圧の圏内</li>
+              <li>広範囲の晴れ、または層積雲（うね雲）</li>
+              <li>都市部のスモッグ（上空の蓋の役割）</li>
+            </ul>
+          </td>
+          <td class="svg-cell">
+            <svg width="190" height="86" viewBox="0 0 190 86" xmlns="http://www.w3.org/2000/svg" aria-label="沈降逆転層の模式図">
+              <rect x="0" y="72" width="190" height="14" fill="#cbd5e0"/>
+              <line x1="0" y1="72" x2="190" y2="72" stroke="#475569" stroke-width="1.5"/>
+              <line x1="28" y1="72" x2="28" y2="8" stroke="#64748b" stroke-width="1.2"/>
+              <text x="6" y="16" font-size="9" fill="#475569">高度</text>
+              <!-- Inversion band -->
+              <rect x="29" y="28" width="150" height="18" fill="#fed7d7" opacity="0.55"/>
+              <!-- Temp profile -->
+              <polyline points="120,72 80,46 112,28 72,8" fill="none" stroke="#c53030" stroke-width="2.5" stroke-linejoin="round"/>
+              <text x="118" y="40" font-size="9" fill="#9b2c2c" font-weight="bold">沈降逆転層</text>
+              <!-- Subsidence arrows -->
+              <path d="M150,12 L150,24 M147,21 L150,24 L153,21" stroke="#ed8936" stroke-width="1.5" fill="none"/>
+              <path d="M168,12 L168,24 M165,21 L168,24 L171,21" stroke="#ed8936" stroke-width="1.5" fill="none"/>
+              <text x="132" y="64" font-size="8.5" fill="#475569">混合層(蓋の下)</text>
+            </svg><br>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=subsidence+inversion+stratocumulus+smog+photo" target="_blank" rel="noopener noreferrer">📷 層積雲・スモッグの写真を検索 ↗</a>
+          </td>
+        </tr>
+
+        <!-- 移流逆転層 -->
+        <tr>
+          <td class="inv-name">
+            移流逆転層
+            <span class="inv-en">(Advection inversion)</span>
+          </td>
+          <td>地表・海面付近〜下層</td>
+          <td>暖かい空気が冷たい地表面や海面の上に水平移動（移流）し、下層だけが冷やされることで形成される。</td>
+          <td>
+            <ul class="phenom-list">
+              <li>春〜初夏の冷たい海面への暖気流入（三陸沖などの海霧・やませ）</li>
+              <li>雪面の上への暖気流入</li>
+            </ul>
+          </td>
+          <td class="svg-cell">
+            <svg width="190" height="86" viewBox="0 0 190 86" xmlns="http://www.w3.org/2000/svg" aria-label="移流逆転層の模式図">
+              <!-- Cold sea surface -->
+              <rect x="0" y="70" width="190" height="16" fill="#bee3f8"/>
+              <line x1="0" y1="70" x2="190" y2="70" stroke="#2b6cb0" stroke-width="1.5"/>
+              <text x="64" y="81" font-size="8.5" fill="#1a365d">冷たい海面・雪面</text>
+              <!-- Warm air advection arrows -->
+              <path d="M12,26 L62,26 M57,22 L62,26 L57,30" stroke="#e53e3e" stroke-width="2.2" fill="none"/>
+              <path d="M12,42 L88,42 M83,38 L88,42 L83,46" stroke="#dd6b20" stroke-width="2" fill="none"/>
+              <text x="14" y="18" font-size="9" fill="#c53030" font-weight="bold">暖かい空気の移流</text>
+              <!-- Sea fog / cooled layer -->
+              <ellipse cx="132" cy="60" rx="44" ry="9" fill="#94a3b8" opacity="0.45"/>
+              <ellipse cx="115" cy="56" rx="28" ry="8" fill="#cbd5e0" opacity="0.65"/>
+              <text x="116" y="63" font-size="8.5" fill="#1e293b" font-weight="bold">海霧</text>
+            </svg><br>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=advection+fog+sea+fog+photo" target="_blank" rel="noopener noreferrer">📷 海霧・移流霧の写真を検索 ↗</a>
+          </td>
+        </tr>
+
+        <!-- 前線性逆転層 -->
+        <tr>
+          <td class="inv-name">
+            前線性逆転層
+            <span class="inv-en">(Frontal inversion)</span>
+          </td>
+          <td>前線面付近<br><span style="font-size:0.86em; color:#64748b;">（地上付近〜上空へ傾斜）</span></td>
+          <td>寒気団と暖気団が接する境界（前線面）で、冷たい空気の上に暖かい空気が乗り上げることで形成される。</td>
+          <td>
+            <ul class="phenom-list">
+              <li>温暖前線や寒冷前線、停滞前線の付近</li>
+              <li>層状の雲（乱層雲・高層雲）と持続的な雨</li>
+            </ul>
+          </td>
+          <td class="svg-cell">
+            <svg width="190" height="86" viewBox="0 0 190 86" xmlns="http://www.w3.org/2000/svg" aria-label="前線性逆転層の模式図">
+              <rect x="0" y="72" width="190" height="14" fill="#cbd5e0"/>
+              <line x1="0" y1="72" x2="190" y2="72" stroke="#475569" stroke-width="1.5"/>
+              <!-- Cold air wedge -->
+              <polygon points="10,72 155,72 185,20 185,72" fill="#bee3f8" opacity="0.55"/>
+              <!-- Frontal surface -->
+              <line x1="40" y1="72" x2="178" y2="16" stroke="#1a365d" stroke-width="2.2"/>
+              <text x="116" y="62" font-size="9.5" fill="#1e3a8a" font-weight="bold">寒気</text>
+              <!-- Warm air sliding up -->
+              <path d="M22,58 L95,28 M89,26 L95,28 L92,34" stroke="#e53e3e" stroke-width="2.2" fill="none"/>
+              <text x="18" y="34" font-size="9.5" fill="#c53030" font-weight="bold">暖気</text>
+              <!-- Layered cloud -->
+              <ellipse cx="105" cy="18" rx="46" ry="9" fill="#94a3b8" opacity="0.6"/>
+              <text x="86" y="21" font-size="8" fill="#1e293b">層状雲</text>
+            </svg><br>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=warm+front+altostratus+nimbostratus+clouds+photo" target="_blank" rel="noopener noreferrer">📷 前線性の層状雲の写真を検索 ↗</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <strong>【試験での見分けポイント】</strong>
+    <ul style="margin: 6px 0 0 0; padding-left: 20px;">
+      <li><strong>地上にくっついているか？</strong>：放射冷却なら<strong>接地逆転層</strong>、冷たい海面・雪面への暖気流入なら<strong>移流逆転層</strong>。</li>
+      <li><strong>上空にあるか？</strong>：高気圧の下降気流（断熱圧縮）なら<strong>沈降逆転層</strong>、傾いた寒気・暖気の境界なら<strong>前線性逆転層</strong>。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

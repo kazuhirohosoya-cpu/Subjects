@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 3.9節 気温減率と発生する主な気象状況・非断熱上昇｜気象学・熱力学 学習ノート</title>
+  <link rel="stylesheet" href="../style.css">
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar" aria-label="節ナビゲーション">
+      <a href="../index.html">目次</a>
+      <a href="../3.1_理想気体の状態方程式.html">3.1 状態方程式</a>
+      <a href="../3.2_静水圧平衡.html">3.2 静水圧平衡</a>
+      <a href="../3.3_高層気象観測と高層天気図.html">3.3 高層観測</a>
+      <a href="../3.4_熱力学の第一法則.html">3.4 第一法則</a>
+      <a href="../3.5_乾燥断熱減率と温位.html">3.5 乾燥断熱</a>
+      <a href="../3.6_相変化.html">3.6 相変化</a>
+      <a href="../3.7_大気中の水分.html">3.7 水分</a>
+      <a href="../3.8_湿潤断熱減率.html">3.8 湿潤断熱</a>
+      <a href="../3.9_大気の静的安定度.html">3.9 大気の安定</a>
+      <a href="../Appendix/3.9_大気の静的安定度_気温減率と発生する主な気象状況.html" class="appendix active">付録：気象状況</a>
+      <a href="../3.10_対流不安定.html">3.10 対流不安定</a>
+      <a href="../3.11_逆転層.html">3.11 逆転層</a>
+    </nav>
+
+    <header>
+      <div class="chapter">第3章 大気の鉛直構造と観測（3.9 補足）</div>
+      <h1>気温減率と発生する主な気象状況</h1>
+      <p>環境気温減率（$\Gamma$）と断熱減率（$\Gamma_d$・$\Gamma_m$）の関係による気象状況に加え、上昇する気体そのものの気温減率が $\Gamma_m$ より小さくなる非断熱過程を整理します。</p>
+    </header>
+
+    <section>
+      <h2>気温減率（$\Gamma$）の大小関係と発生する主な状況</h2>
+      <p>環境気温減率（$\Gamma$）の大小関係による成層の安定度と、それに対応する鉛直構造・具体的な気象現象は以下の通りです。</p>
+
+      <table>
+        <colgroup>
+          <col style="width: 24%;">
+          <col style="width: 28%;">
+          <col style="width: 48%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>条件式と大気の状態<span class="unit">(安定度)</span></th>
+            <th>空気の鉛直構造の特徴<span class="unit">(気温分布)</span></th>
+            <th>発生する主な状況<span class="unit">(具体例)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cond">
+              $\Gamma &lt; \Gamma_m$
+              <span class="sub-note">絶対安定<br>（飽和・未飽和ともに安定）</span>
+            </td>
+            <td class="label-cell">
+              高度が上がっても気温がほとんど下がらない（等温層）、または逆に気温が上がる（逆転層）。
+            </td>
+            <td class="label-cell">
+              <ul>
+                <li><strong>晴れた夜間〜早朝の放射冷却：</strong>地面が冷やされ、地表付近に冷たい空気が溜まる（接地逆転層）。</li>
+                <li><strong>高気圧圏内の下降気流：</strong>空気がゆっくり沈降して断熱圧縮・昇温する（沈降逆転層）。</li>
+                <li><strong>上空への暖気移流：</strong>下層の冷たい空気の上に、暖かい空気が流れ込むとき。</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="cond">
+              $\Gamma &lt; \Gamma_d$
+              <span class="sub-note">未飽和空気に対して安定<br>（$\Gamma_m &lt; \Gamma &lt; \Gamma_d$ の条件付不安定を含む）</span>
+            </td>
+            <td class="label-cell">
+              $100\text{ m}$ あたりの気温低下が約 $0.98\,^\circ\text{C}$ 未満の標準的な状態（対流圏の平均は約 $0.65\,^\circ\text{C}/100\text{ m}$）。
+            </td>
+            <td class="label-cell">
+              <ul>
+                <li><strong>普段の対流圏全般：</strong>中緯度などの一般的な大気で見られる最も標準的な状態。</li>
+                <li><strong>湿潤な下層と上空の寒気（$\Gamma_m &lt; \Gamma &lt; \Gamma_d$）：</strong>下層に暖かく湿った空気が流入し、強制上昇（前線や地形）によって飽和すると積乱雲が発達する。</li>
+                <li>※ $\Gamma &lt; \Gamma_m$ の状況もこの範囲に含まれます。</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="cond">
+              $\Gamma = \Gamma_d$
+              <span class="sub-note">乾燥中立<br>（温位が高度によらず一定）</span>
+            </td>
+            <td class="label-cell">
+              高度が $100\text{ m}$ 上がるごとに約 $0.98\,^\circ\text{C}$ ずつ気温が下がり、上下の空気がよく混ざり合っている状態。
+            </td>
+            <td class="label-cell">
+              <ul>
+                <li><strong>日中の混合層（対流境界層）：</strong>日射によって地面が温められ、対流によって下層の空気が上下に激しくかき混ぜられた午後など。</li>
+                <li><strong>強風による機械的混合：</strong>強い風が吹いて地面の摩擦により乱流が発生し、大気下層が均一に撹拌されたとき。</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="cond">
+              $\Gamma &gt; \Gamma_d$
+              <span class="sub-note">絶対不安定（超断熱減率）<br>（飽和・未飽和ともに不安定）</span>
+            </td>
+            <td class="label-cell">
+              $100\text{ m}$ あたり約 $0.98\,^\circ\text{C}$ を超える急激なペースで上空ほど冷たくなっている状態。
+            </td>
+            <td class="label-cell">
+              <ul>
+                <li><strong>真夏の強い日射（地表面の過熱）：</strong>日差しでアスファルトや地面が猛烈に熱せられ、地表付近数十 $\text{m}$ 〜数百 $\text{m}$ の空気だけが異常に高温になったとき（陽炎やつむじ風の発生）。</li>
+                <li><strong>暖かい海面への強い寒気流入：</strong>冬の日本海など、暖かい海面の上に上空から非常に冷たい寒気が流れ込んだとき。</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">環境気温減率 $\Gamma$ と乾燥・湿潤断熱減率の大小関係に基づく気象状況の対応表。</p>
+    </section>
+
+    <section>
+      <h2>上昇する気体の気温減率が湿潤断熱減率（$\Gamma_m$）より小さくなる状況</h2>
+
+      <div class="problem-box">
+        <p class="problem-title">前提の整理（断熱過程と非断熱過程）</p>
+        <p>
+          飽和した空気塊が外部と熱のやりとりをせずに上昇（断熱上昇）する場合、気温減率は必ず<strong>湿潤断熱減率（$\Gamma_m$）</strong>に従います。
+          上昇する気体そのものの温度低下が $\Gamma_m$ よりも緩やかになるのは、<strong>上昇しながら外部や内部から追加の熱を受け取る「非断熱過程」</strong>などの特殊な状況に限られます。
+        </p>
+      </div>
+
+      <h3>1. 上昇する気体の気温減率が $\Gamma_m$ より小さくなる主な実例</h3>
+      <table>
+        <colgroup>
+          <col style="width: 26%;">
+          <col style="width: 34%;">
+          <col style="width: 40%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>状況・現象<span class="unit">(分類)</span></th>
+            <th>熱が加わるメカニズム<span class="unit">(非断熱要因)</span></th>
+            <th>実際の気象・自然現象の例<span class="unit">(具体例)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cond">
+              過冷却水滴の凍結を伴う上昇気流
+              <span class="sub-note">（氷飽和断熱減率など）</span>
+            </td>
+            <td class="label-cell">
+              水蒸気が水になる「凝結の潜熱」に加え、過冷却水滴が氷になる<strong>「凝固の潜熱（融解熱）」</strong>がさらに放出され、空気塊を温めるため。
+            </td>
+            <td class="label-cell">
+              <ul>
+                <li><strong>発達中の積乱雲の内部（$0\,^\circ\text{C} \sim -40\,^\circ\text{C}$ 層）：</strong>強い上昇気流の中で過冷却水滴が急速に凍結し、氷晶や霰（あられ）に成長する領域。</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="cond">
+              地表面・海面から熱を受けながらの上昇
+              <span class="sub-note">（非断熱加熱を伴う対流）</span>
+            </td>
+            <td class="label-cell">
+              断熱膨張による冷却の一部を、下からの強い熱放射や顕熱輸送（接触による加熱）がリアルタイムで打ち消しながら上昇するため。
+            </td>
+            <td class="label-cell">
+              <ul>
+                <li><strong>真夏の強く熱せられたアスファルト上：</strong>地面付近の過熱された空気塊が、下層から熱供給を受けつつ上昇する対流の初期段階。</li>
+                <li><strong>暖かい海面上の寒気移流：</strong>冬の日本海や黒潮上など、暖かい海面から熱と水蒸気を連続的に受け取りながら上昇する気流。</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="cond">
+              燃焼・高温粒子を伴う上昇気流
+              <span class="sub-note">（プルーム・熱対流）</span>
+            </td>
+            <td class="label-cell">
+              上昇する気体の中で化学反応（燃焼）が続いていたり、高温の灰やススなどの微粒子から空気へ熱が供給され続けたりするため。
+            </td>
+            <td class="label-cell">
+              <ul>
+                <li><strong>大規模な山火事・火災旋風：</strong>燃焼熱が持続的に供給されながら立ち昇る激しい上昇気流。</li>
+                <li><strong>火山の噴煙・工場の排煙：</strong>高温の火山灰や排気ガスが熱源となり、周囲と混合・加熱しながら上昇する気柱。</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">非断熱加熱や相変化（凍結）によって、通常の湿潤断熱上昇より温度低下が緩やかになる事例。</p>
+
+      <h3>2. 用語の区別まとめ</h3>
+      <table>
+        <colgroup>
+          <col style="width: 32%;">
+          <col style="width: 23%;">
+          <col style="width: 45%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>対象となる気温減率<span class="unit">(比較対象)</span></th>
+            <th>条件式<span class="unit">(大小関係)</span></th>
+            <th>意味と状態<span class="unit">(解釈)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cond">周囲の大気（環境）の傾き</td>
+            <td class="center-cell">$\Gamma &lt; \Gamma_m$</td>
+            <td class="label-cell"><strong>絶対安定：</strong>上空ほど暖かい（逆転層など）ため、空気塊は自力で上昇できない状態（朝霧・高気圧の沈降など）。</td>
+          </tr>
+          <tr>
+            <td class="cond">上昇する気体（空気塊）の変化率</td>
+            <td class="center-cell">$\Gamma_{\text{parcel}} &lt; \Gamma_m$</td>
+            <td class="label-cell"><strong>非断熱的な加熱・相変化：</strong>外部からの熱供給や凝固熱の放出により、通常の湿潤断熱上昇よりも冷えにくい状態。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">環境気温減率 $\Gamma$ と上昇気体自身の変化率 $\Gamma_{\text{parcel}}$ の混同を防ぐための整理。</p>
+    </section>
+  </div>
+</body>
+</html>

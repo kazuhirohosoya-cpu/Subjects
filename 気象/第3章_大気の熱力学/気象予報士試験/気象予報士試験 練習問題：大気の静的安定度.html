@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気象予報士試験 練習問題：大気の静的安定度</title>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f4f7f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #1a365d;
+      border-bottom: 3px solid #2b6cb0;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    .common-note {
+      background-color: #edf2f7;
+      border-left: 5px solid #4a5568;
+      padding: 12px 18px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+    .question-card {
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+    .question-header {
+      background-color: #2b6cb0;
+      color: #fff;
+      padding: 10px 20px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .question-body {
+      padding: 20px;
+      background-color: #ebf8ff;
+    }
+    .question-body p {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .choices {
+      margin: 0;
+      padding-left: 20px;
+      font-weight: bold;
+    }
+    .choices li {
+      margin-bottom: 4px;
+    }
+    details {
+      background-color: #fff;
+      border-top: 1px solid #cbd5e0;
+    }
+    summary {
+      padding: 12px 20px;
+      font-weight: bold;
+      color: #2b6cb0;
+      cursor: pointer;
+      background-color: #f8fafc;
+      user-select: none;
+    }
+    summary:hover {
+      background-color: #edf2f7;
+    }
+    .answer-content {
+      padding: 20px;
+      border-top: 1px dashed #cbd5e0;
+    }
+    .answer-badge {
+      display: inline-block;
+      background-color: #c6f6d5;
+      color: #22543d;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 6px 16px;
+      border-radius: 4px;
+      border-left: 5px solid #38a169;
+      margin-bottom: 15px;
+    }
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .step-list > li {
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-weight: bold;
+      color: #2d3748;
+    }
+    .formula {
+      background-color: #edf2f7;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: "Consolas", "Meiryo", monospace;
+      font-weight: bold;
+      display: inline-block;
+      margin: 3px 0;
+    }
+    .tip-box {
+      background-color: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-left: 4px solid #ed8936;
+      padding: 10px 15px;
+      border-radius: 4px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>気象予報士試験 練習問題：大気の静的安定度</h1>
+
+  <div class="common-note">
+    <strong>【前提条件】</strong><br>
+    乾燥断熱減率を <strong>Γd</strong>（約 10 K/km）、湿潤断熱減率を <strong>Γw</strong>（約 5〜6 K/km 程度、一般に Γd &gt; Γw）、環境気温減率を <strong>γ ＝ -dT/dz</strong> とします。
+  </div>
+
+  <!-- 第1問 -->
+  <div class="question-card">
+    <div class="question-header">第1問：気温減率の大小による安定度判定</div>
+    <div class="question-body">
+      <p>
+        ある気層の気温減率 γ が 7.5 K/km であった。この気層の静的安定度として最も適切なものはどれか。
+      </p>
+      <ol class="choices">
+        <li>絶対安定</li>
+        <li>条件付不安定</li>
+        <li>絶対不安定</li>
+        <li>対流中立</li>
+      </ol>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：2. 条件付不安定</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">環境気温減率 γ と断熱減率の大小関係を比べる</span><br>
+            ・<span class="formula">γ ＜ Γw</span>：絶対安定（未飽和でも飽和でも下降・上昇を抑える）<br>
+            ・<span class="formula">Γw ＜ γ ＜ Γd</span>：<strong>条件付不安定</strong>（未飽和では安定、飽和すると不安定）<br>
+            ・<span class="formula">γ ＞ Γd</span>：絶対不安定（未飽和でも飽和でも不安定）
+          </li>
+          <li>
+            <span class="step-title">判定</span><br>
+            7.5 K/km は Γw と Γd の間に入るため、条件付不安定です。
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第2問 -->
+  <div class="question-card">
+    <div class="question-header">第2問：温位の鉛直分布と静的安定度</div>
+    <div class="question-body">
+      <p>
+        乾燥空気からなる大気において、高度とともに温位 θ が減少している層（∂θ/∂z ＜ 0）について、正しい記述はどれか。
+      </p>
+      <ol class="choices">
+        <li>乾燥断熱減率より気温減率が小さい（絶対安定）</li>
+        <li>乾燥断熱減率と気温減率が等しい（中立）</li>
+        <li>乾燥断熱減率より気温減率が大きい（静的・対流的に不安定）</li>
+        <li>放射平衡状態にあり、鉛直対流は起こらない</li>
+      </ol>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：3. 乾燥断熱減率より気温減率が大きい（静的・対流的に不安定）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">温位 θ の鉛直勾配による判定</span><br>
+            温位 θ は乾燥断熱変化で保存される量です。<br>
+            ・<span class="formula">∂θ/∂z ＞ 0</span>：安定（気温減率 ＜ 乾燥断熱減率）<br>
+            ・<span class="formula">∂θ/∂z ＝ 0</span>：中立<br>
+            ・<span class="formula">∂θ/∂z ＜ 0</span>：不安定（気温減率 ＞ 乾燥断熱減率）
+          </li>
+          <li>
+            <span class="step-title">物理的な意味</span><br>
+            空気塊を断熱的に持ち上げたとき、周囲より高温（低密度）になりやすいため浮力を得て上昇しやすくなります。
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第3問 -->
+  <div class="question-card">
+    <div class="question-header">第3問：逆転層と静的安定度・鉛直混合</div>
+    <div class="question-body">
+      <p>
+        晴天の放射冷却によって地上に接地逆転層が形成されたときの記述として、最も不適切なものはどれか。
+      </p>
+      <ol class="choices">
+        <li>逆転層内では高度とともに気温が上昇するため、静的安定度は非常に高い。</li>
+        <li>鉛直方向の乱流混合が抑制され、煙や汚染物質が拡散しにくくなる。</li>
+        <li>下層の空気が強制的に持ち上げられても、強い復元力が働いて元の高度に戻りやすい。</li>
+        <li>接地逆転層が存在する間は、積乱雲が発達しやすい対流不安定な状態となる。</li>
+      </ol>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：4. 接地逆転層が存在する間は、積乱雲が発達しやすい対流不安定な状態となる。</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">逆転層の性質</span><br>
+            逆転層（<span class="formula">dT/dz ＞ 0</span>、すなわち <span class="formula">γ ＜ 0</span>）は<strong>極めて安定</strong>な層であり、鉛直対流や積乱雲の発達を抑え込みます。
+          </li>
+          <li>
+            <span class="step-title">実技での結びつけ</span><br>
+            夜間〜早朝の霧や大気汚染の滞留と結びつけて理解しておくと実技試験でも役立ちます。
+          </li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- 第4問 -->
+  <div class="question-card">
+    <div class="question-header">第4問：相当温位の鉛直分布と対流不安定</div>
+    <div class="question-body">
+      <p>
+        気層全体を乾燥断熱的に持ち上げたとき、下層ほど気温が下がりにくく、上層との温位差が縮まってやがて全体が飽和・凝結する（∂θe/∂z ＜ 0）ような鉛直構造を何と呼ぶか。
+      </p>
+      <ol class="choices">
+        <li>順圧不安定</li>
+        <li>対流不安定（位置エネルギー不安定）</li>
+        <li>慣性不安定</li>
+        <li>傾圧不安定</li>
+      </ol>
+    </div>
+    <details>
+      <summary>解答・解説を表示する</summary>
+      <div class="answer-content">
+        <div class="answer-badge">正解：2. 対流不安定（位置エネルギー不安定）</div>
+        <ol class="step-list">
+          <li>
+            <span class="step-title">対流不安定の定義</span><br>
+            気層全体をまとめて持ち上げたときに不安定化する性質が<strong>対流不安定</strong>です。湿潤大気では相当温位 θe が高度とともに減少する層（<span class="formula">∂θe/∂z ＜ 0</span>）で生じやすく、山越えや前線面での強制上昇をきっかけに積乱雲が組織化する背景になります。
+          </li>
+        </ol>
+        <div class="tip-box">
+          <strong>【復習のワンポイント】</strong>「<strong>静的安定度</strong>（空気塊1個の微小変位に対する復元力）」と「<strong>対流不安定</strong>（気層全体の持ち上げによる不安定化）」は混同しやすいので、前者は <span class="formula">θ</span> や <span class="formula">Γd / Γw</span>、後者は <span class="formula">θe</span> の鉛直勾配とセットで整理しておくと安心です。
+        </div>
+      </div>
+    </details>
+  </div>
+
+</div>
+
+</body>
+</html>

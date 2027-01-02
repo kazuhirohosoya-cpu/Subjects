@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>対流不安定（Convective Instability / 潜在不安定）のメカニズムと図解</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf8ff;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --tip-bg: #fffaf0;
+      --tip-border: #ed8936;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+      margin: 28px 0 12px 0;
+    }
+    .lead-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #bee3f8;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .eq-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .figure-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #f8fafc;
+      padding: 16px;
+      margin: 16px 0 22px 0;
+      text-align: center;
+    }
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 12px;
+      text-align: left;
+      line-height: 1.6;
+      background-color: #ffffff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.93rem;
+      min-width: 760px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #edf2f7;
+      color: var(--primary);
+      text-align: left;
+      font-weight: bold;
+    }
+    .cond {
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: 0.98rem;
+    }
+    .sub-note {
+      display: block;
+      font-weight: normal;
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    ul {
+      margin: 4px 0 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 5px; }
+    li:last-child { margin-bottom: 0; }
+    .tip-box {
+      background-color: var(--tip-bg);
+      border: 1px solid #fbd38d;
+      border-left: 5px solid var(--tip-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .btn { display: none; }
+      table { min-width: auto; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>対流不安定（Convective Instability / 潜在不安定）</h1>
+    <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <div class="lead-box">
+    <strong>対流不安定の定義：</strong><br>
+    下層に暖かく湿った空気、上層に冷たく乾燥した空気が重なっている気層が、<strong>層全体として強制的に持ち上げられることで不安定化し、激しい対流（積乱雲・集中豪雨など）を引き起こす大気の状態</strong>です。
+  </div>
+
+  <h2>1. 発生の条件式（相当温位 $\theta_e$ の鉛直勾配）</h2>
+  <p>水蒸気の凝結熱（潜熱）も考慮した指標である<strong>相当温位（$\theta_e$）</strong>を用い、高度とともに $\theta_e$ が減少していることが条件となります。</p>
+
+  <div class="eq-box">
+    $$\frac{\partial \theta_e}{\partial z} < 0$$
+  </div>
+  <p style="font-size: 0.92rem; color: var(--muted);">
+    ・<strong>下層の空気：</strong>暖かく水蒸気量が多いため、相当温位 $\theta_e$ が<strong>高い</strong>（高相当温位）<br>
+    ・<strong>上層の空気：</strong>冷たく乾燥しているため、相当温位 $\theta_e$ が<strong>低い</strong>（低相当温位）
+  </p>
+
+  <h2>2. 気層持ち上げの仕組みとエマグラム構造（模式図）</h2>
+  <p>左図は気層全体が強制上昇したときに上下の温度差が拡大するプロセスを、右図は<strong>エマグラム（状態曲線）上での典型的な対流不安定の構造</strong>を示しています。</p>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 820 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 820px;" aria-label="対流不安定の仕組みとエマグラム構造">
+      <defs>
+        <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/>
+        </marker>
+      </defs>
+
+      <!-- 左パネル：気層全体の強制上昇 -->
+      <rect x="10" y="10" width="390" height="270" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="205" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">① 気層全体の持ち上げによる不安定化</text>
+
+      <rect x="35" y="155" width="125" height="95" rx="4" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.5"/>
+      <line x1="35" y1="202" x2="160" y2="202" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="97" y="146" font-size="11" font-weight="bold" fill="#1a365d" text-anchor="middle">持ち上げ前（安定）</text>
+      <text x="97" y="176" font-size="10.5" font-weight="bold" fill="#2b6cb0" text-anchor="middle">上部：乾燥（低 θe）</text>
+      <text x="97" y="191" font-size="9.5" fill="#475569" text-anchor="middle">未飽和のまま上昇</text>
+      <text x="97" y="222" font-size="10.5" font-weight="bold" fill="#c53030" text-anchor="middle">下部：湿潤（高 θe）</text>
+      <text x="97" y="237" font-size="9.5" fill="#475569" text-anchor="middle">すぐ飽和し潜熱放出</text>
+
+      <path d="M 168 180 L 222 125" stroke="#2f855a" stroke-width="3" marker-end="url(#arrow-green)"/>
+      <text x="182" y="132" font-size="10.5" font-weight="bold" fill="#276749" text-anchor="middle">前線・地形で</text>
+      <text x="182" y="146" font-size="10.5" font-weight="bold" fill="#276749" text-anchor="middle">層全体が上昇</text>
+
+      <rect x="235" y="55" width="145" height="115" rx="4" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+      <line x1="235" y1="112" x2="380" y2="112" stroke="#c53030" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="307" y="48" font-size="11" font-weight="bold" fill="#c53030" text-anchor="middle">持ち上げ後（不安定化！）</text>
+
+      <text x="307" y="75" font-size="10.5" font-weight="bold" fill="#2b6cb0" text-anchor="middle">上部：Γd（約1℃/100m）</text>
+      <text x="307" y="90" font-size="10" fill="#2d3748" text-anchor="middle">急激に冷えて低温化</text>
+      <text x="307" y="103" font-size="9.5" fill="#2b6cb0" text-anchor="middle">（大きく冷却）</text>
+
+      <text x="307" y="131" font-size="10.5" font-weight="bold" fill="#c53030" text-anchor="middle">下部：Γm（約0.5℃/100m）</text>
+      <text x="307" y="146" font-size="10" fill="#2d3748" text-anchor="middle">凝結熱であまり冷えない</text>
+      <text x="307" y="159" font-size="9.5" fill="#c53030" text-anchor="middle">（高温を維持）</text>
+
+      <rect x="185" y="185" width="198" height="65" rx="4" fill="#fffaf0" stroke="#fbd38d"/>
+      <text x="284" y="203" font-size="10.5" font-weight="bold" fill="#c05621" text-anchor="middle">上下の温度差が急拡大！</text>
+      <text x="284" y="219" font-size="10" fill="#2d3748" text-anchor="middle">気温減率 Γ が急増（Γ &gt; Γm）し</text>
+      <text x="284" y="234" font-size="10" font-weight="bold" fill="#c53030" text-anchor="middle">積乱雲・激しい対流が発生</text>
+
+      <!-- 右パネル：エマグラム（状態曲線）での特徴 -->
+      <rect x="420" y="10" width="390" height="270" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="615" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">② エマグラム（状態曲線）上の特徴</text>
+
+      <line x1="460" y1="240" x2="460" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+      <text x="460" y="48" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">高度 z（気圧減少）</text>
+      <line x1="460" y1="240" x2="785" y2="240" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+      <text x="780" y="255" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="end">気温 T →</text>
+
+      <line x1="650" y1="235" x2="540" y2="65" stroke="#cbd5e0" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="710" y1="235" x2="600" y2="65" stroke="#cbd5e0" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <text x="535" y="62" font-size="9.5" fill="#64748b" text-anchor="middle">低 θe</text>
+      <text x="605" y="62" font-size="9.5" fill="#64748b" text-anchor="middle">高 θe</text>
+
+      <path d="M 730 230 L 620 70" fill="none" stroke="#c53030" stroke-width="3"/>
+      <text x="632" y="82" font-size="11" font-weight="bold" fill="#c53030">気温線 T</text>
+
+      <path d="M 712 230 Q 640 165, 505 70" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-dasharray="6,3"/>
+      <text x="502" y="88" font-size="11" font-weight="bold" fill="#2b6cb0">露点温度線 Td</text>
+
+      <path d="M 714 215 L 726 215" stroke="#2f855a" stroke-width="2"/>
+      <rect x="655" y="182" width="142" height="40" rx="4" fill="#f0fff4" stroke="#9ae6b4"/>
+      <text x="726" y="198" font-size="10" font-weight="bold" fill="#276749" text-anchor="middle">下層：T と Td が接近</text>
+      <text x="726" y="212" font-size="9.5" fill="#2d3748" text-anchor="middle">湿潤・高相当温位（高 θe）</text>
+
+      <path d="M 525 95 L 635 95" stroke="#ed8936" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <rect x="472" y="108" width="150" height="40" rx="4" fill="#fffaf0" stroke="#fbd38d"/>
+      <text x="547" y="124" font-size="10" font-weight="bold" fill="#c05621" text-anchor="middle">上層：T と Td が大きく離れる</text>
+      <text x="547" y="138" font-size="9.5" fill="#2d3748" text-anchor="middle">乾燥・低相当温位（低 θe）</text>
+
+      <text x="410" y="302" font-size="11.5" fill="#1a365d" text-anchor="middle">※ 上層ほど気温線と露点線の間隔が広がる（乾燥する）プロファイルは典型的な対流不安定（∂θe/∂z &lt; 0）を示す</text>
+    </svg>
+
+    <div class="figure-caption">
+      <strong>図の解説：</strong>（①）下層が湿潤で上層が乾燥している気層全体が持ち上げられると、下部はすぐに飽和して湿潤断熱減率（$\Gamma_m$）で緩やかに冷える一方、上部は未飽和のまま乾燥断熱減率（$\Gamma_d$）で急激に冷えるため、気層全体の気温減率が急増して不安定化します。（②）エマグラム上では、下層で気温線（$T$）と露点温度線（$T_d$）が近く、上空に行くほど両者の間隔（湿数）が大きく広がる構造として現れます。
+    </div>
+  </div>
+
+  <h2>3. 他の不安定との比較まとめ</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">不安定の種類</th>
+          <th style="width: 26%;">判定の基準と条件式</th>
+          <th style="width: 50%;">不安定になるきっかけと気象現象</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cond">
+            対流不安定
+            <span class="sub-note">潜在不安定<br>（Convective Instability）</span>
+          </td>
+          <td>
+            <strong>相当温位の鉛直勾配</strong><br>
+            $\frac{\partial \theta_e}{\partial z} < 0$<br>
+            （下層が湿潤・上層が乾燥）
+          </td>
+          <td>
+            <ul>
+              <li><strong>きっかけ：</strong>前線や地形などにより<strong>気層全体が強制的に持ち上げられること</strong>。</li>
+              <li><strong>現象：</strong>梅雨末期や台風暖域の暖湿流流入時に、線状降水帯や激しい積乱雲・集中豪雨を引き起こす。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="cond">
+            条件付不安定
+            <span class="sub-note">Conditional Instability</span>
+          </td>
+          <td>
+            <strong>環境気温減率の大小</strong><br>
+            $\Gamma_m < \Gamma < \Gamma_d$
+          </td>
+          <td>
+            <ul>
+              <li><strong>きっかけ：</strong><strong>空気塊単体</strong>が持ち上げられて飽和（LCL）し、さらに自由対流高度（LFC）を超えること。</li>
+              <li><strong>現象：</strong>夏の日射による熱雷や、前線付近での積雲・積乱雲の発達。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="cond">
+            絶対不安定
+            <span class="sub-note">Absolute Instability</span>
+          </td>
+          <td>
+            <strong>環境気温減率・温位勾配</strong><br>
+            $\Gamma > \Gamma_d$（$\frac{\partial \theta}{\partial z} < 0$）
+          </td>
+          <td>
+            <ul>
+              <li><strong>きっかけ：</strong>すでに不安定な状態にあるため、<strong>わずかな刺激</strong>で直ちに対流が始まる。</li>
+              <li><strong>現象：</strong>真夏の強く熱せられたアスファルト直上（陽炎・つむじ風）や、暖かい海面への強い寒気流入直後。</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <strong>【試験での押さえどころ】</strong>
+    <ul>
+      <li><strong>静的安定度（$\partial \theta / \partial z$）</strong>は空気塊1個の微小変位に対する復元力、<strong>対流不安定（$\partial \theta_e / \partial z < 0$）</strong>は気層全体の強制上昇による不安定化を指します。</li>
+      <li>エマグラムで下層が湿潤・上層が乾燥（湿数が上空で急増）しているときは、強制上昇の引き金が引かれると線状降水帯や豪雨につながりやすくなります。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

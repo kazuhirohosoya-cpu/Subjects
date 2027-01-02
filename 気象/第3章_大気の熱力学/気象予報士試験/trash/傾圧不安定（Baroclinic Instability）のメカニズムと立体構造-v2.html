@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>傾圧不安定（Baroclinic Instability）のメカニズムと立体構造</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf8ff;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --tip-bg: #fffaf0;
+      --tip-border: #ed8936;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+      margin: 28px 0 12px 0;
+    }
+    .lead-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #bee3f8;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .eq-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .figure-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #f8fafc;
+      padding: 16px;
+      margin: 16px 0 22px 0;
+      text-align: center;
+    }
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 12px;
+      text-align: left;
+      line-height: 1.6;
+      background-color: #ffffff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.93rem;
+      min-width: 760px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #edf2f7;
+      color: var(--primary);
+      text-align: left;
+      font-weight: bold;
+    }
+    .cond {
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: 0.98rem;
+    }
+    .sub-note {
+      display: block;
+      font-weight: normal;
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    ul {
+      margin: 4px 0 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 5px; }
+    li:last-child { margin-bottom: 0; }
+    .tip-box {
+      background-color: var(--tip-bg);
+      border: 1px solid #fbd38d;
+      border-left: 5px solid var(--tip-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .btn { display: none; }
+      table { min-width: auto; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>傾圧不安定（Baroclinic Instability）と温帯低気圧の発達</h1>
+    <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <div class="lead-box">
+    <strong>傾圧不安定の定義：</strong><br>
+    中緯度の大気における<strong>「南北の温度差（有効位置エネルギー）」</strong>をエネルギー源として、偏西風帯の波動や渦が自発的に発達し、<strong>温帯低気圧や移動性高気圧を形成・成長させる流体力学的な不安定</strong>のことです。
+  </div>
+
+  <h2>1. 傾圧大気と温度風の関係</h2>
+  <p>等圧面と等温面（等密度面）が交差する「傾圧大気」では、南北の温度傾度（$\frac{\partial T}{\partial y} < 0$）に応じて、高度とともに西風が強まる<strong>鉛直シアー（温度風）</strong>が存在します。</p>
+
+  <div class="eq-box">
+    $$\frac{\partial U_g}{\partial z} = -\frac{g}{f T} \frac{\partial T}{\partial y} > 0$$
+  </div>
+  <p style="font-size: 0.92rem; color: var(--muted);">
+    （※ $U_g$: 地衡風の東西成分、$g$: 重力加速度、$f$: コリオリパラメータ、$T$: 気温、$y$: 北向きの距離）<br>
+    南北の温度差が大きいほど上空の偏西風の鉛直シアーが強まり、波長 数千km（総観規模）の波動が最も不安定化しやすくなります。
+  </p>
+
+  <h2>2. 温帯低気圧が発達する立体構造（模式図）</h2>
+  <p>傾圧不安定によって低気圧が発達するとき、<strong>気圧の谷（トラフ）や尾根（リッジ）の軸が高度とともに西へ傾く</strong>ことで、上下の気流が噛み合い渦が急発達します。</p>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 820 325" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 820px;" aria-label="傾圧不安定による温帯低気圧の立体構造">
+      <defs>
+        <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/>
+        </marker>
+      </defs>
+
+      <!-- 外枠 -->
+      <rect x="10" y="10" width="800" height="282" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="410" y="34" font-size="13.5" font-weight="bold" fill="#1a365d" text-anchor="middle">傾圧不安定による温帯低気圧の立体構造（東西-鉛直断面イメージ）</text>
+
+      <!-- 東西ラベル -->
+      <text x="45" y="58" font-size="11.5" font-weight="bold" fill="#475569">← 西（寒気側・上流）</text>
+      <text x="775" y="58" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="end">東（暖気側・下流） →</text>
+
+      <!-- 上層面（500hPa付近） -->
+      <rect x="60" y="75" width="700" height="48" rx="4" fill="#ebf8ff" stroke="#90cdf4" stroke-width="1.5"/>
+      <text x="72" y="95" font-size="11" font-weight="bold" fill="#2b6cb0">上層（500hPa付近）</text>
+
+      <!-- 上層の波動（偏西風） -->
+      <path d="M 140 85 Q 250 120, 340 98 T 540 84 T 710 105" fill="none" stroke="#2b6cb0" stroke-width="3" marker-end="url(#arrow-blue)"/>
+      <text x="275" y="116" font-size="11" font-weight="bold" fill="#2b6cb0" text-anchor="middle">上空のトラフ（気圧の谷）</text>
+      <text x="530" y="72" font-size="11" font-weight="bold" fill="#c53030" text-anchor="middle">上空のリッジ（気圧の尾根）</text>
+
+      <!-- 上空の発散・収束 -->
+      <g transform="translate(435, 96)">
+        <line x1="-12" y1="0" x2="-32" y2="0" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow-green)"/>
+        <line x1="12" y1="0" x2="32" y2="0" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow-green)"/>
+        <text x="0" y="-10" font-size="10.5" font-weight="bold" fill="#276749" text-anchor="middle">上空の発散（空気の吸い上げ）</text>
+      </g>
+
+      <!-- 地表面（1000hPa付近） -->
+      <rect x="60" y="225" width="700" height="52" rx="4" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="72" y="245" font-size="11" font-weight="bold" fill="#1a365d">地上（1000hPa付近）</text>
+
+      <!-- 地上低気圧と高気圧 -->
+      <circle cx="435" cy="252" r="16" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+      <text x="435" y="257" font-size="13" font-weight="bold" fill="#c53030" text-anchor="middle">低</text>
+      <text x="435" y="287" font-size="10.5" font-weight="bold" fill="#c53030" text-anchor="middle">地上低気圧（収束・発達）</text>
+
+      <circle cx="210" cy="252" r="15" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="210" y="257" font-size="12" font-weight="bold" fill="#2b6cb0" text-anchor="middle">高</text>
+
+      <circle cx="655" cy="252" r="15" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="655" y="257" font-size="12" font-weight="bold" fill="#2b6cb0" text-anchor="middle">高</text>
+
+      <!-- 西へ傾くトラフ軸（赤破線） -->
+      <line x1="435" y1="235" x2="275" y2="122" stroke="#c53030" stroke-width="2.5" stroke-dasharray="6,4"/>
+      <rect x="215" y="155" width="135" height="42" rx="4" fill="#fff5f5" stroke="#feb2b2"/>
+      <text x="282" y="172" font-size="10.5" font-weight="bold" fill="#9b2c2c" text-anchor="middle">トラフ軸が西へ傾く</text>
+      <text x="282" y="187" font-size="9.5" fill="#2d3748" text-anchor="middle">（発達の必須条件）</text>
+
+      <!-- 地上低気圧の鉛直上昇気流 -->
+      <path d="M 435 232 L 435 112" stroke="#2f855a" stroke-width="3.5" marker-end="url(#arrow-green)"/>
+      <text x="445" y="175" font-size="10.5" font-weight="bold" fill="#276749">強い上昇気流</text>
+
+      <!-- 寒気移流（西側・下降） -->
+      <path d="M 355 135 Q 365 185, 395 235" fill="none" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+      <text x="355" y="212" font-size="10.5" font-weight="bold" fill="#2b6cb0" text-anchor="end">寒気移流（冷たく重い）</text>
+
+      <!-- 暖気移流（東側・上昇） -->
+      <path d="M 480 235 Q 515 185, 530 128" fill="none" stroke="#ed8936" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+      <text x="532" y="175" font-size="10.5" font-weight="bold" fill="#c05621">暖気移流（暖かく軽い）</text>
+      <text x="532" y="190" font-size="9.5" fill="#475569">上空の気圧面を押し上げる</text>
+
+      <!-- 下部注釈 -->
+      <text x="410" y="314" font-size="11.5" fill="#1a365d" text-anchor="middle">※ 暖気の上昇と寒気の下降により大気の重心が下がり、有効位置エネルギーが低気圧の運動エネルギーへ変換される</text>
+    </svg>
+
+    <div class="figure-caption">
+      <strong>図の解説：</strong>地上低気圧の東側では南からの<strong>暖気移流</strong>により気柱が膨張して上空にリッジ（尾根）ができ、西側では北からの<strong>寒気移流</strong>により気柱が収縮して上空にトラフ（谷）ができます。この結果、トラフの軸は高度とともに<strong>西へ傾き</strong>、上空トラフ前面の「発散」の真下に地上低気圧が位置することで上昇気流と低気圧の発達が持続します。
+    </div>
+  </div>
+
+  <h2>3. 他の主要な大気不安定との比較まとめ</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">不安定の種類</th>
+          <th style="width: 26%;">エネルギー源と条件式</th>
+          <th style="width: 50%;">現象のスケールと主な気象現象</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cond">
+            傾圧不安定
+            <span class="sub-note">Baroclinic Instability</span>
+          </td>
+          <td>
+            <strong>有効位置エネルギー</strong><br>
+            （南北の水平温度差・鉛直シアー）<br>
+            トラフ軸が西へ傾く構造
+          </td>
+          <td>
+            <ul>
+              <li><strong>スケール：</strong>数千km（総観規模・シノプティックスケール）。</li>
+              <li><strong>現象：</strong>中緯度偏西風帯の<strong>温帯低気圧・移動性高気圧</strong>の発達（冬〜春の爆弾低気圧など）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="cond">
+            順圧不安定
+            <span class="sub-note">Barotropic Instability</span>
+          </td>
+          <td>
+            <strong>基本流の運動エネルギー</strong><br>
+            （風の水平シアー）<br>
+            $\beta - \frac{\partial^2 U}{\partial y^2} = 0$
+          </td>
+          <td>
+            <ul>
+              <li><strong>スケール：</strong>数十〜数千km。</li>
+              <li><strong>現象：</strong>熱帯の偏東風波動（台風のタネ）や、冬季日本海のシアーライン（JPCZ）上のメソ低気圧の発生。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="cond">
+            対流不安定
+            <span class="sub-note">潜在不安定<br>（Convective Instability）</span>
+        </td>
+          <td>
+            <strong>水蒸気の凝結熱（潜熱）</strong><br>
+            （下層湿潤・上層乾燥）<br>
+            $\frac{\partial \theta_e}{\partial z} < 0$
+          </td>
+          <td>
+            <ul>
+              <li><strong>スケール：</strong>数km〜数百km（メソスケール）。</li>
+              <li><strong>現象：</strong>気層全体の強制上昇による積乱雲・集中豪雨・線状降水帯の発生。</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <strong>【試験での押さえどころ】</strong>
+    <ul>
+      <li><strong>トラフ軸の西への傾き</strong>は、温帯低気圧が発達し続けるための立体構造上の重要ポイントです。</li>
+      <li>南北温度差（有効位置エネルギー）が主役の<strong>傾圧不安定</strong>と、水平シアー（運動エネルギー）が主役の<strong>順圧不安定</strong>を対比して整理しておきましょう。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

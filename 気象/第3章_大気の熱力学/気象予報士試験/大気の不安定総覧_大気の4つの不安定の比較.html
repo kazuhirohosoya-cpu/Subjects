@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大気の不安定総覧（対流・順圧・慣性・傾圧・CSI）</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf8ff;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --tip-bg: #fffaf0;
+      --tip-border: #ed8936;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      line-height: 1.78;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 34px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 1.55rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .toc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .toc-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: bold;
+      color: var(--primary);
+      background: #f8fafc;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      padding: 6px 11px;
+      white-space: nowrap;
+    }
+    .toc-nav a:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    h2 {
+      font-size: 1.24rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 11px;
+      margin: 34px 0 14px 0;
+      scroll-margin-top: 66px;
+    }
+    h3 {
+      font-size: 1.06rem;
+      color: var(--primary);
+      margin: 20px 0 8px 0;
+    }
+    .lead-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #bee3f8;
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 22px;
+    }
+    .eq-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .phenomena-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 16px 0 22px 0;
+    }
+    .phenomena-box h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.04rem;
+      color: var(--primary);
+    }
+    .figure-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #f8fafc;
+      padding: 16px;
+      margin: 16px 0 22px 0;
+      text-align: center;
+    }
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 12px;
+      text-align: left;
+      line-height: 1.65;
+      background-color: #ffffff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.92rem;
+      min-width: 820px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #edf2f7;
+      color: var(--primary);
+      text-align: left;
+      font-weight: bold;
+    }
+    .inst-name, .cond {
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: 0.97rem;
+    }
+    .sub-note, .inst-en {
+      display: block;
+      font-weight: normal;
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .svg-cell {
+      width: 210px;
+      text-align: center;
+      background-color: #f8fafc;
+      vertical-align: middle;
+    }
+    .photo-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid #90cdf4;
+    }
+    .photo-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    ul {
+      margin: 4px 0 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 7px; }
+    li:last-child { margin-bottom: 0; }
+    .tip-box {
+      background-color: var(--tip-bg);
+      border: 1px solid #fbd38d;
+      border-left: 5px solid var(--tip-border);
+      padding: 15px 20px;
+      border-radius: 6px;
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 34px 0;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .btn, .toc-nav { display: none; }
+      h2 { break-after: avoid; }
+      .figure-box, .phenomena-box, .tip-box { break-inside: avoid; }
+      table { min-width: auto; font-size: 0.83rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <div>
+      <h1>大気の不安定総覧（対流・順圧・慣性・傾圧・CSI）</h1>
+      <div class="subtitle">気象予報士試験 力学・熱力学 統合ノート（比較表・模式図・条件式・気象現象の詳細）</div>
+    </div>
+    <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <nav class="toc-nav" aria-label="セクション移動">
+    <a href="#sec-overview">0. 4大不安定の比較</a>
+    <a href="#sec-convective">1. 対流不安定（潜在不安定）</a>
+    <a href="#sec-barotropic">2. 順圧不安定</a>
+    <a href="#sec-inertial">3. 慣性不安定とCSI</a>
+    <a href="#sec-baroclinic">4. 傾圧不安定</a>
+    <a href="#sec-summary">5. 総括・見分け方</a>
+  </nav>
+
+  <div class="lead-box">
+    <strong>本ノートの目的：</strong><br>
+    大気の不安定を「比較一覧」と「各メカニズムの詳細図解・条件式・気象現象」の双方から統合整理した完全版ノートです。<strong>「何をエネルギー源にして、どの空間スケールの擾乱（じょうらん）を育てるか」</strong>を軸に、試験で混同しやすいポイントを網羅しています。
+  </div>
+
+  <!-- 0. 比較一覧 -->
+  <h2 id="sec-overview">0. 大気の4つの不安定の比較一覧</h2>
+  <p>各不安定のエネルギー源・支配条件・スケールを俯瞰し、右列の模式図と写真検索リンクから直感的に結びつけられるようにしています。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">不安定の種類</th>
+          <th style="width: 21%;">主なエネルギー源</th>
+          <th style="width: 22%;">支配的な場・条件</th>
+          <th style="width: 19%;">代表的な現象・スケール</th>
+          <th style="width: 23%;">模式図 ＆ 実写写真リンク</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="inst-name">
+            対流不安定
+            <span class="inst-en">（位置エネルギー不安定）<br>Convective instability</span>
+          </td>
+          <td>鉛直方向の温位・水蒸気分布（潜熱を含む位置エネルギー）</td>
+          <td>下層ほど相当温位 $\theta_e$ が高い層（$\partial\theta_e/\partial z < 0$）を丸ごと持ち上げるとき</td>
+          <td>積乱雲・線状降水帯の組織化（メソスケール）</td>
+          <td class="svg-cell">
+            <svg width="190" height="86" viewBox="0 0 190 86" xmlns="http://www.w3.org/2000/svg" aria-label="対流不安定の模式図">
+              <rect x="0" y="72" width="190" height="14" fill="#cbd5e0"/>
+              <line x1="0" y1="72" x2="190" y2="72" stroke="#475569" stroke-width="1.5"/>
+              <rect x="28" y="42" width="110" height="24" rx="4" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.2" opacity="0.8"/>
+              <text x="36" y="57" font-size="8.5" fill="#1a365d">湿潤層 (∂θe/∂z &lt; 0)</text>
+              <path d="M55,40 L55,22 M52,26 L55,22 L58,26" stroke="#c53030" stroke-width="1.8" fill="none"/>
+              <path d="M85,40 L85,18 M82,22 L85,18 L88,22" stroke="#c53030" stroke-width="1.8" fill="none"/>
+              <path d="M115,40 L115,24 M112,28 L115,24 L118,28" stroke="#c53030" stroke-width="1.8" fill="none"/>
+              <path d="M148,50 C142,50 140,38 148,34 C150,20 166,18 172,26 C180,26 184,38 178,46 Z" fill="#94a3b8" opacity="0.75"/>
+              <text x="148" y="62" font-size="8.5" fill="#334155">積乱雲</text>
+            </svg><br>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=cumulonimbus+thunderstorm+cloud+photo" target="_blank" rel="noopener noreferrer">📷 積乱雲・対流雲を検索 ↗</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="inst-name">
+            順圧不安定
+            <span class="inst-en">Barotropic instability</span>
+          </td>
+          <td>水平シアー（風速の水平勾配）に伴う運動エネルギー</td>
+          <td>等温面と等圧面がほぼ平行な流れで、水平シアーが強いとき（$\beta - \frac{\partial^2 U}{\partial y^2} = 0$）</td>
+          <td>偏東風波動、JPCZ上のメソ低気圧、ジェット蛇行</td>
+          <td class="svg-cell">
+            <svg width="190" height="86" viewBox="0 0 190 86" xmlns="http://www.w3.org/2000/svg" aria-label="順圧不安定の模式図">
+              <path d="M16,20 L110,20 M104,16 L110,20 L104,24" stroke="#2b6cb0" stroke-width="2.5" fill="none"/>
+              <text x="116" y="23" font-size="8.5" fill="#1a365d">速い流れ</text>
+              <path d="M16,66 L64,66 M58,62 L64,66 L58,70" stroke="#64748b" stroke-width="1.8" fill="none"/>
+              <text x="70" y="69" font-size="8.5" fill="#475569">遅い流れ</text>
+              <path d="M14,44 Q42,26 70,44 T126,44 T176,44" fill="none" stroke="#ed8936" stroke-width="2.2"/>
+              <circle cx="98" cy="44" r="5" fill="#fbd38d" stroke="#c05621" stroke-width="1.2"/>
+              <text x="58" y="34" font-size="8" fill="#c05621">水平シアーの波動</text>
+            </svg><br>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=kelvin+helmholtz+clouds+shear+instability+photo" target="_blank" rel="noopener noreferrer">📷 波状雲・シアーを検索 ↗</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="inst-name">
+            慣性不安定
+            <span class="inst-en">Inertial instability</span>
+          </td>
+          <td>回転系での遠心力・コリオリ力のバランス崩れ（基本流の運動エネルギー）</td>
+          <td>北半球のジェット南側・高気圧縁辺など、絶対渦度 $\zeta_a = f - \frac{\partial U}{\partial y} < 0$ の場</td>
+          <td>帯状・ロール状対流、CSI（斜め対流）の背景</td>
+          <td class="svg-cell">
+            <svg width="190" height="86" viewBox="0 0 190 86" xmlns="http://www.w3.org/2000/svg" aria-label="慣性不安定の模式図">
+              <circle cx="95" cy="45" r="28" fill="#fffaf0" stroke="#ed8936" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <text x="89" y="49" font-size="11" fill="#c05621" font-weight="bold">H</text>
+              <path d="M95,17 L95,6 M92,10 L95,6 L98,10" stroke="#c53030" stroke-width="1.8" fill="none"/>
+              <path d="M123,45 L146,45 M141,41 L146,45 L141,49" stroke="#c53030" stroke-width="1.8" fill="none"/>
+              <text x="12" y="18" font-size="8.2" fill="#9b2c2c">復元力喪失</text>
+              <text x="108" y="80" font-size="8" fill="#475569">発散・増幅</text>
+              <path d="M74,30 A25,25 0 0,1 116,30" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
+              <path d="M112,26 L116,30 L110,32" fill="none" stroke="#2b6cb0" stroke-width="1.4"/>
+            </svg><br>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=tropical+cyclone+outflow+cirrus+bands+satellite+photo" target="_blank" rel="noopener noreferrer">📷 帯状雲・台風外側を検索 ↗</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="inst-name">
+            傾圧不安定
+            <span class="inst-en">Baroclinic instability</span>
+          </td>
+          <td>傾圧帯の有効位置エネルギー（南北温度差・鉛直シアー）</td>
+          <td>等温面と等圧面が交差（傾圧）し、トラフ軸が西へ傾く立体構造</td>
+          <td>中緯度の温帯低気圧・移動性高気圧の発達（総観スケール）</td>
+          <td class="svg-cell">
+            <svg width="190" height="86" viewBox="0 0 190 86" xmlns="http://www.w3.org/2000/svg" aria-label="傾圧不安定の模式図">
+              <rect x="0" y="72" width="190" height="14" fill="#cbd5e0"/>
+              <line x1="0" y1="72" x2="190" y2="72" stroke="#475569" stroke-width="1.5"/>
+              <line x1="12" y1="28" x2="178" y2="28" stroke="#2b6cb0" stroke-width="1.3" stroke-dasharray="4,3"/>
+              <line x1="12" y1="50" x2="178" y2="50" stroke="#2b6cb0" stroke-width="1.3" stroke-dasharray="4,3"/>
+              <text x="142" y="24" font-size="8" fill="#2b6cb0">等圧面</text>
+              <line x1="30" y1="68" x2="115" y2="12" stroke="#c53030" stroke-width="2"/>
+              <line x1="80" y1="68" x2="165" y2="12" stroke="#c53030" stroke-width="2"/>
+              <text x="12" y="64" font-size="8" fill="#1a365d" font-weight="bold">寒気</text>
+              <text x="150" y="64" font-size="8" fill="#c53030" font-weight="bold">暖気</text>
+              <text x="58" y="18" font-size="8" fill="#9b2c2c">交差（傾圧）</text>
+            </svg><br>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=extratropical+cyclone+satellite+comma+cloud+photo" target="_blank" rel="noopener noreferrer">📷 温帯低気圧を検索 ↗</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- 1. 対流不安定 -->
+  <h2 id="sec-convective">1. 対流不安定（Convective Instability / 潜在不安定）</h2>
+  <div class="lead-box">
+    <strong>定義：</strong>下層に暖かく湿った空気、上層に冷たく乾燥した空気が重なっている気層が、<strong>層全体として強制的に持ち上げられることで不安定化し、激しい対流（積乱雲・集中豪雨・線状降水帯）を引き起こす大気の状態</strong>です。
+  </div>
+
+  <div class="eq-box">
+    $$\frac{\partial \theta_e}{\partial z} < 0$$
+  </div>
+  <p style="font-size: 0.92rem; color: var(--muted);">
+    ・<strong>下層の空気：</strong>暖かく水蒸気量が多いため、相当温位 $\theta_e$ が<strong>高い</strong>（高相当温位）<br>
+    ・<strong>上層の空気：</strong>冷たく乾燥しているため、相当温位 $\theta_e$ が<strong>低い</strong>（低相当温位）
+  </p>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 820 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 820px;" aria-label="対流不安定の仕組みとエマグラム構造">
+      <defs>
+        <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/>
+        </marker>
+      </defs>
+
+      <rect x="10" y="10" width="390" height="270" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="205" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">① 気層全体の持ち上げによる不安定化</text>
+
+      <rect x="35" y="155" width="125" height="95" rx="4" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.5"/>
+      <line x1="35" y1="202" x2="160" y2="202" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="97" y="146" font-size="11" font-weight="bold" fill="#1a365d" text-anchor="middle">持ち上げ前（安定）</text>
+      <text x="97" y="176" font-size="10.5" font-weight="bold" fill="#2b6cb0" text-anchor="middle">上部：乾燥（低 θe）</text>
+      <text x="97" y="191" font-size="9.5" fill="#475569" text-anchor="middle">未飽和のまま上昇</text>
+      <text x="97" y="222" font-size="10.5" font-weight="bold" fill="#c53030" text-anchor="middle">下部：湿潤（高 θe）</text>
+      <text x="97" y="237" font-size="9.5" fill="#475569" text-anchor="middle">すぐ飽和し潜熱放出</text>
+
+      <path d="M 168 180 L 222 125" stroke="#2f855a" stroke-width="3" marker-end="url(#arrow-green)"/>
+      <text x="182" y="132" font-size="10.5" font-weight="bold" fill="#276749" text-anchor="middle">前線・地形で</text>
+      <text x="182" y="146" font-size="10.5" font-weight="bold" fill="#276749" text-anchor="middle">層全体が上昇</text>
+
+      <rect x="235" y="55" width="145" height="115" rx="4" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+      <line x1="235" y1="112" x2="380" y2="112" stroke="#c53030" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="307" y="48" font-size="11" font-weight="bold" fill="#c53030" text-anchor="middle">持ち上げ後（不安定化！）</text>
+      <text x="307" y="75" font-size="10.5" font-weight="bold" fill="#2b6cb0" text-anchor="middle">上部：Γd（約1℃/100m）</text>
+      <text x="307" y="90" font-size="10" fill="#2d3748" text-anchor="middle">急激に冷えて低温化</text>
+      <text x="307" y="131" font-size="10.5" font-weight="bold" fill="#c53030" text-anchor="middle">下部：Γm（約0.5℃/100m）</text>
+      <text x="307" y="146" font-size="10" fill="#2d3748" text-anchor="middle">凝結熱であまり冷えない</text>
+
+      <rect x="185" y="185" width="198" height="65" rx="4" fill="#fffaf0" stroke="#fbd38d"/>
+      <text x="284" y="203" font-size="10.5" font-weight="bold" fill="#c05621" text-anchor="middle">上下の温度差が急拡大！</text>
+      <text x="284" y="219" font-size="10" fill="#2d3748" text-anchor="middle">気温減率 Γ が急増（Γ &gt; Γm）し</text>
+      <text x="284" y="234" font-size="10" font-weight="bold" fill="#c53030" text-anchor="middle">積乱雲・激しい対流が発生</text>
+
+      <rect x="420" y="10" width="390" height="270" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="615" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">② エマグラム（状態曲線）上の特徴</text>
+      <line x1="460" y1="240" x2="460" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+      <text x="460" y="48" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">高度 z（気圧減少）</text>
+      <line x1="460" y1="240" x2="785" y2="240" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+      <text x="780" y="255" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="end">気温 T →</text>
+
+      <line x1="650" y1="235" x2="540" y2="65" stroke="#cbd5e0" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="710" y1="235" x2="600" y2="65" stroke="#cbd5e0" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <text x="535" y="62" font-size="9.5" fill="#64748b" text-anchor="middle">低 θe</text>
+      <text x="605" y="62" font-size="9.5" fill="#64748b" text-anchor="middle">高 θe</text>
+
+      <path d="M 730 230 L 620 70" fill="none" stroke="#c53030" stroke-width="3"/>
+      <text x="632" y="82" font-size="11" font-weight="bold" fill="#c53030">気温線 T</text>
+      <path d="M 712 230 Q 640 165, 505 70" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-dasharray="6,3"/>
+      <text x="502" y="88" font-size="11" font-weight="bold" fill="#2b6cb0">露点温度線 Td</text>
+
+      <rect x="655" y="182" width="142" height="40" rx="4" fill="#f0fff4" stroke="#9ae6b4"/>
+      <text x="726" y="198" font-size="10" font-weight="bold" fill="#276749" text-anchor="middle">下層：T と Td が接近</text>
+      <text x="726" y="212" font-size="9.5" fill="#2d3748" text-anchor="middle">湿潤・高相当温位（高 θe）</text>
+
+      <rect x="472" y="108" width="150" height="40" rx="4" fill="#fffaf0" stroke="#fbd38d"/>
+      <text x="547" y="124" font-size="10" font-weight="bold" fill="#c05621" text-anchor="middle">上層：T と Td が大きく離れる</text>
+      <text x="547" y="138" font-size="9.5" fill="#2d3748" text-anchor="middle">乾燥・低相当温位（低 θe）</text>
+
+      <text x="410" y="302" font-size="11.5" fill="#1a365d" text-anchor="middle">※ 上層ほど気温線と露点線の間隔が広がる（乾燥する）プロファイルは典型的な対流不安定（∂θe/∂z &lt; 0）を示す</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>図の解説：</strong>下層が湿潤で上層が乾燥した気層が強制上昇すると、下部は湿潤断熱減率（$\Gamma_m$）で緩やかに冷え、上部は乾燥断熱減率（$\Gamma_d$）で急激に冷えるため、層全体の気温減率が急増して対流が激化します。静的安定度（空気塊1個の微小変位）と区別して押さえます。
+    </div>
+  </div>
+
+  <div class="phenomena-box">
+    <h3>発生する主な気象状況・現象（対流不安定）</h3>
+    <ul>
+      <li><strong>梅雨末期・秋雨前線付近の集中豪雨・線状降水帯：</strong>太平洋高気圧縁辺から下層へ暖かく湿った気流が流入し、中〜上層に乾いた寒気が重なると $\partial\theta_e/\partial z < 0$ となり、前線帯の収束で層全体が持ち上げられて積乱雲が次々と発生・組織化します。</li>
+      <li><strong>台風本体のレインバンド・暖域の突発的豪雨：</strong>台風周辺の下層湿潤空気と中層乾燥空気（ドライスロット周辺）が接する領域で対流不安定が強まり、激しい雨や雷雨・突風をもたらします。</li>
+      <li><strong>地形性強制上昇による局地豪雨：</strong>山脈や丘陵の風上斜面へ湿潤層が吹き上げられることで急激に不安定化し、短時間強雨が発生します。</li>
+      <li><strong>寒冷前線通過直前のスコールライン：</strong>前線前面の暖湿層が寒気楔によって持ち上げられ、発達した対流雲列が形成されます。</li>
+    </ul>
+  </div>
+
+  <!-- 2. 順圧不安定 -->
+  <h2 id="sec-barotropic">2. 順圧不安定（Barotropic Instability）</h2>
+  <div class="lead-box">
+    <strong>定義：</strong>温度差（密度差）による位置エネルギーではなく、気流の<strong>「水平シアー（場所による風速・風向の急激な違い）」が持つ運動エネルギー</strong>を源として、波動や渦が自発的に発達する不安定です。
+  </div>
+
+  <div class="eq-box">
+    $$\frac{\partial}{\partial y} \left( f - \frac{\partial U}{\partial y} \right) = \beta - \frac{\partial^2 U}{\partial y^2} = 0$$
+  </div>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 820 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 820px;" aria-label="順圧不安定の模式図">
+      <rect x="10" y="10" width="245" height="196" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="132" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">① 強い水平シアーの存在</text>
+      <line x1="35" y1="62" x2="225" y2="62" stroke="#2b6cb0" stroke-width="3" marker-end="url(#arrow-blue)"/>
+      <line x1="25" y1="110" x2="240" y2="110" stroke="#c53030" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="132" y="103" font-size="10.5" font-weight="bold" fill="#c53030" text-anchor="middle">シアーライン（風速急変帯）</text>
+      <line x1="195" y1="164" x2="95" y2="164" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-blue)"/>
+      <text x="132" y="188" font-size="10.5" fill="#475569" text-anchor="middle">弱い流れ・逆向きの流れ</text>
+
+      <rect x="287" y="10" width="245" height="196" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="409" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">② 波動のうねり（擾乱の増幅）</text>
+      <path d="M 300 110 Q 355 70, 410 110 T 520 110" fill="none" stroke="#c53030" stroke-width="2.5"/>
+      <path d="M 392 106 A 18 18 0 1 1 424 116" fill="none" stroke="#ed8936" stroke-width="2" marker-end="url(#arrow-red)"/>
+      <text x="409" y="188" font-size="10.5" fill="#475569" text-anchor="middle">基本流から運動エネルギーを吸収</text>
+
+      <rect x="564" y="10" width="245" height="196" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="686" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">③ 渦の巻き上がり（低気圧化）</text>
+      <g transform="translate(632, 110)">
+        <path d="M 0 0 C 8 -14, 24 -10, 22 6 C 20 22, -4 26, -18 10 C -30 -4, -22 -28, 2 -30 C 24 -32, 38 -12, 35 12" fill="none" stroke="#c53030" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+      </g>
+      <g transform="translate(742, 110)">
+        <path d="M 0 0 C 8 -14, 24 -10, 22 6 C 20 22, -4 26, -18 10 C -30 -4, -22 -28, 2 -30 C 24 -32, 38 -12, 35 12" fill="none" stroke="#c53030" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+      </g>
+      <text x="686" y="188" font-size="10.5" fill="#475569" text-anchor="middle">偏東風波動・JPCZ上のメソ低気圧</text>
+      <text x="410" y="232" font-size="11.5" fill="#1a365d" text-anchor="middle">※ レイリー・クオの必要条件を満たす強い水平シアー・曲率から渦が成長</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>図の解説：</strong>南北方向の風速変化（水平シアー）に微小な波が加わると、シアー渦度が集中して波が増幅し、独立した渦へと巻き上がります。背景の大きな流れである「基本流」から擾乱へ運動エネルギーが受け渡されます。
+    </div>
+  </div>
+
+  <div class="phenomena-box">
+    <h3>発生する主な気象状況・現象（順圧不安定）</h3>
+    <ul>
+      <li><strong>熱帯の偏東風波動（Easterly Wave）・台風のタネ：</strong>水平温度差が比較的小さい熱帯のモンスーントラフや貿易風帯において、強い水平シアーから波動が増幅し、熱帯低気圧・台風へ発達する前駆擾乱となります。</li>
+      <li><strong>冬季日本海のJPCZ（日本海寒帯気団収束帯）上のメソ低気圧：</strong>長白山脈などの地形で分流した寒気が日本海上で再合流するシアーライン上で、水平シアーによる渦が連続発生し、北陸〜山陰の局地的大雪や突風をもたらします。</li>
+      <li><strong>ジェット気流の蛇行・ブロッキング周辺の小規模渦：</strong>強風軸側面の急峻な水平シアーから波動が成長し、上空の渦度分布や下層前線帯の波動形成に関与します。</li>
+      <li><strong>沿岸・海峡付近のシアーライン擾乱：</strong>海陸風や地形効果で生じる風の急変帯で渦列が形成され、局地的な降水帯やガストを伴うことがあります。</li>
+    </ul>
+  </div>
+
+  <!-- 3. 慣性不安定とCSI -->
+  <h2 id="sec-inertial">3. 慣性不安定（Inertial Instability）と条件付対称不安定（CSI）</h2>
+  <div class="lead-box">
+    <strong>定義：</strong>水平方向（主に南北方向）に空気塊を動かしたとき、コリオリ力と気圧傾度力の復元力が働かず<strong>そのまま水平方向に加速して離れていく状態</strong>です。鉛直の安定度と組み合わさると<strong>条件付対称不安定（CSI：斜め対流）</strong>として帯状降水帯に関与します。
+  </div>
+
+  <div class="eq-box">
+    $$\zeta_a = \zeta + f < 0 \quad \Longleftrightarrow \quad f - \frac{\partial U}{\partial y} < 0$$
+  </div>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 820 295" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 820px;" aria-label="慣性不安定とCSIの模式図">
+      <rect x="10" y="10" width="390" height="255" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="205" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">① 慣性不安定（水平面・北半球）</text>
+      <line x1="50" y1="76" x2="350" y2="76" stroke="#90cdf4" stroke-width="3" marker-end="url(#arrow-blue)"/>
+      <text x="355" y="80" font-size="10.5" fill="#2b6cb0" text-anchor="end">強い西風 U(y)</text>
+      <circle cx="155" cy="168" r="12" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+      <line x1="155" y1="154" x2="155" y2="128" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+      <text x="172" y="138" font-size="10.5" font-weight="bold" fill="#2b6cb0">気圧傾度力（小）</text>
+      <line x1="155" y1="182" x2="155" y2="232" stroke="#c53030" stroke-width="3" marker-end="url(#arrow-red)"/>
+      <text x="172" y="212" font-size="10.5" font-weight="bold" fill="#c53030">コリオリ力（大）</text>
+      <rect x="235" y="96" width="150" height="52" rx="4" fill="#fff5f5" stroke="#feb2b2"/>
+      <text x="310" y="116" font-size="10.5" font-weight="bold" fill="#9b2c2c" text-anchor="middle">コリオリ力 &gt; 気圧傾度力</text>
+      <text x="310" y="134" font-size="10" fill="#2d3748" text-anchor="middle">南へ水平加速！</text>
+
+      <rect x="420" y="10" width="390" height="255" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="615" y="34" font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle">② 条件付対称不安定（CSI：南北-鉛直断面）</text>
+      <line x1="455" y1="235" x2="455" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+      <line x1="455" y1="235" x2="785" y2="235" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+      <line x1="470" y1="115" x2="760" y2="215" stroke="#ed8936" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="765" y="176" font-size="10.5" font-weight="bold" fill="#c05621" text-anchor="end">等飽和相当温位面 (θe*)</text>
+      <line x1="510" y1="60" x2="660" y2="230" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="515" y="72" font-size="10.5" font-weight="bold" fill="#1a365d">等絶対角運動量面 (M)</text>
+      <path d="M 675 205 L 545 105" stroke="#2f855a" stroke-width="3.5" marker-end="url(#arrow-green)"/>
+      <rect x="615" y="65" width="182" height="54" rx="4" fill="#f0fff4" stroke="#9ae6b4"/>
+      <text x="706" y="86" font-size="10.5" font-weight="bold" fill="#276749" text-anchor="middle">斜め上昇気流（CSI）</text>
+      <text x="706" y="105" font-size="10" fill="#2d3748" text-anchor="middle">帯状降水帯を形成</text>
+      <text x="410" y="286" font-size="11.5" fill="#1a365d" text-anchor="middle">※ 鉛直・水平が単独では安定でも、組み合わさると斜め方向に不安定化（CSI）</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>図の解説：</strong>ジェット気流南側などの高気圧性シアー領域では絶対渦度 $\zeta_a < 0$ となり水平加速が生じます。CSI では $M$ 面と $\theta_e^*$ 面の傾きの関係から斜め上昇流（スラントワイズ対流）が発達します。
+    </div>
+  </div>
+
+  <div class="phenomena-box">
+    <h3>発生する主な気象状況・現象（慣性不安定・CSI）</h3>
+    <ul>
+      <li><strong>温帯低気圧の温暖前線付近・ジェット南側の帯状降水帯（レインバンド）：</strong>鉛直の対流安定度（CAPEが小さい状況）でも、強い水平シアーと傾圧帯が重なるCSIによって、通常の積乱雲より背が低く幅の狭い強い降水帯・降雪帯が形成されます。</li>
+      <li><strong>冬季の局地的大雪（JPCZ周辺・南岸低気圧の雪雲バンド）：</strong>下層〜中層の暖気移流・シアー場にCSIが加わると、同一地域に帯状の雪雲がかかり続け短時間で積雪が急増します。</li>
+      <li><strong>ジェット気流南側・高気圧縁辺の横方向混合と帯状雲：</strong>高気圧性シアーにより絶対渦度が低下した領域で水平方向の流出・混合が進み、巻雲や対流雲のストリーク（帯状配列）が現れます。</li>
+      <li><strong>熱帯・赤道付近の循環調整とアウトフロー：</strong>コリオリパラメータ $f$ が小さい低緯度帯や台風上層の発散縁辺で慣性不安定が生じやすく、大規模な気流の広がりや対流活動の再配置に寄与します。</li>
+    </ul>
+  </div>
+
+  <!-- 4. 傾圧不安定 -->
+  <h2 id="sec-baroclinic">4. 傾圧不安定（Baroclinic Instability）</h2>
+  <div class="lead-box">
+    <strong>定義：</strong>中緯度の大気における<strong>「南北の温度差（有効位置エネルギー）」</strong>をエネルギー源として、偏西風帯の波動や渦が発達し、<strong>温帯低気圧や移動性高気圧を形成・成長させる不安定</strong>です。
+  </div>
+
+  <div class="eq-box">
+    $$\frac{\partial U_g}{\partial z} = -\frac{g}{f T} \frac{\partial T}{\partial y} > 0$$
+  </div>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 820 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 820px;" aria-label="傾圧不安定の立体構造">
+      <rect x="10" y="10" width="800" height="275" rx="6" fill="#ffffff" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="410" y="34" font-size="13.5" font-weight="bold" fill="#1a365d" text-anchor="middle">傾圧不安定による温帯低気圧の立体構造（東西-鉛直断面）</text>
+      <rect x="60" y="72" width="700" height="46" rx="4" fill="#ebf8ff" stroke="#90cdf4" stroke-width="1.5"/>
+      <text x="72" y="92" font-size="11" font-weight="bold" fill="#2b6cb0">上層（500hPa付近）</text>
+      <path d="M 140 84 Q 250 116, 340 96 T 540 82 T 710 102" fill="none" stroke="#2b6cb0" stroke-width="3" marker-end="url(#arrow-blue)"/>
+      <text x="275" y="112" font-size="10.5" font-weight="bold" fill="#2b6cb0" text-anchor="middle">上空のトラフ</text>
+      <text x="530" y="68" font-size="10.5" font-weight="bold" fill="#c53030" text-anchor="middle">上空のリッジ</text>
+
+      <rect x="60" y="220" width="700" height="50" rx="4" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.5"/>
+      <text x="72" y="242" font-size="11" font-weight="bold" fill="#1a365d">地上（1000hPa付近）</text>
+      <circle cx="435" cy="246" r="16" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+      <text x="435" y="251" font-size="13" font-weight="bold" fill="#c53030" text-anchor="middle">低</text>
+
+      <line x1="435" y1="230" x2="275" y2="118" stroke="#c53030" stroke-width="2.5" stroke-dasharray="6,4"/>
+      <rect x="215" y="152" width="138" height="40" rx="4" fill="#fff5f5" stroke="#feb2b2"/>
+      <text x="284" y="169" font-size="10.5" font-weight="bold" fill="#9b2c2c" text-anchor="middle">トラフ軸が西へ傾く</text>
+      <text x="284" y="184" font-size="9.5" fill="#2d3748" text-anchor="middle">（発達の必須条件）</text>
+
+      <path d="M 435 228 L 435 110" stroke="#2f855a" stroke-width="3.5" marker-end="url(#arrow-green)"/>
+      <text x="446" y="172" font-size="10.5" font-weight="bold" fill="#276749">強い上昇気流</text>
+      <path d="M 355 132 Q 365 180, 395 230" fill="none" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+      <text x="352" y="206" font-size="10" font-weight="bold" fill="#2b6cb0" text-anchor="end">寒気移流</text>
+      <path d="M 480 230 Q 515 180, 530 124" fill="none" stroke="#ed8936" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+      <text x="534" y="172" font-size="10" font-weight="bold" fill="#c05621">暖気移流</text>
+      <text x="410" y="305" font-size="11.5" fill="#1a365d" text-anchor="middle">※ 暖気上昇・寒気下降により有効位置エネルギーが運動エネルギーへ変換される</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>図の解説：</strong>地上低気圧の東側で暖気移流、西側で寒気移流が生じることでトラフ軸が高度とともに西へ傾き、上空発散の真下に地上低気圧が位置して発達が持続します。
+    </div>
+  </div>
+
+  <div class="phenomena-box">
+    <h3>発生する主な気象状況・現象（傾圧不安定）</h3>
+    <ul>
+      <li><strong>中緯度の温帯低気圧・爆弾低気圧（急速発達低気圧）：</strong>秋〜春にかけて大陸の寒気と海洋の暖気の温度差が拡大すると、総観規模（数千km）の波動が急成長し、暴風・高波・広域の雨や雪をもたらします。</li>
+      <li><strong>移動性高気圧と前線帯の交代：</strong>傾圧波の尾根側では沈降による晴天域（移動性高気圧）が形成され、谷側では温暖前線・寒冷前線を伴う天候変化が数日周期で繰り返されます。</li>
+      <li><strong>南岸低気圧・日本海低気圧の発達：</strong>東シナ海〜本州南岸や日本海で南北温度傾度と上空トラフの位相が噛み合うと、発達しながら東北東へ進み、太平洋側の降雪や日本海側の強風を伴います。</li>
+      <li><strong>閉塞（オクルージョン）と温帯低気圧の成熟〜衰弱：</strong>寒気が暖気を押し上げてトラフ軸の西への傾きが解消されると、有効位置エネルギーの供給が弱まり低気圧は最盛期を経て衰弱へ向かいます。</li>
+    </ul>
+  </div>
+
+  <!-- 5. 総括 -->
+  <h2 id="sec-summary">5. 横断比較と試験での見分け方</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">不安定の種類</th>
+          <th style="width: 28%;">判定式・構造の核</th>
+          <th style="width: 50%;">主な発生場所と現象</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cond">対流不安定<span class="sub-note">潜在不安定</span></td>
+          <td>$\frac{\partial \theta_e}{\partial z} < 0$（気層全体の強制上昇）</td>
+          <td>梅雨末期・台風暖域の暖湿流流入時の積乱雲・線状降水帯・集中豪雨</td>
+        </tr>
+        <tr>
+          <td class="cond">順圧不安定<span class="sub-note">水平シアー渦</span></td>
+          <td>$\beta - \frac{\partial^2 U}{\partial y^2} = 0$（基本流の運動エネルギー）</td>
+          <td>熱帯の偏東風波動、JPCZ上のメソ低気圧、ジェット気流の蛇行</td>
+        </tr>
+        <tr>
+          <td class="cond">慣性不安定 / CSI<span class="sub-note">水平加速・斜め対流</span></td>
+          <td>$\zeta_a = f - \frac{\partial U}{\partial y} < 0$（$M$面と $\theta_e^*$面の傾き）</td>
+          <td>ジェット南側の水平混合、温暖前線付近の帯状降水帯（レインバンド）</td>
+        </tr>
+        <tr>
+          <td class="cond">傾圧不安定<span class="sub-note">総観規模低気圧</span></td>
+          <td>$\frac{\partial U_g}{\partial z} > 0$（トラフ軸の西への傾き）</td>
+          <td>中緯度偏西風帯の温帯低気圧・移動性高気圧の発達（冬〜春の爆弾低気圧）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <strong>【試験での押さえどころ】</strong>
+    <ul>
+      <li><strong>対流不安定</strong>は「気層全体の持ち上げ・$\theta_e$ の鉛直勾配（$\partial\theta_e/\partial z < 0$）」、<strong>傾圧不安定</strong>は「南北温度差・トラフ軸の西への傾き」。</li>
+      <li><strong>順圧不安定</strong>は「水平シアーによる渦の巻き上がり（基本流の運動エネルギー）」、<strong>慣性不安定</strong>は「水平方向の力学的バランス崩れ（$\zeta_a < 0$）」、<strong>CSI</strong>は「鉛直・水平の複合による斜め上昇」。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
